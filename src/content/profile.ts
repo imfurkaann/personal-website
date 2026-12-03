@@ -34,6 +34,13 @@ export const profile = {
   ],
   experience: [
     {
+      role: "Software & AI Engineer",
+      company: "CloudSpark",
+      period: { tr: "Kasım 2026 – Devam ediyor", en: "November 2026 – Present" },
+      // TODO: Bu pozisyondaki işlerini ve sorumluluklarını ekle.
+      highlights: [] as Localized[],
+    },
+    {
       role: "Data Scientist Intern",
       company: "Nevisoft",
       period: { tr: "Aralık 2022 – Haziran 2023", en: "December 2022 – June 2023" },

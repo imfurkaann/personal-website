@@ -41,11 +41,13 @@ export default async function AboutPage({ params }: Props) {
                 </h3>
                 <p className="text-sm text-muted">{job.period[locale]}</p>
               </div>
-              <ul className="flex list-disc flex-col gap-2 pl-5 text-muted">
-                {job.highlights.map((highlight: Localized) => (
-                  <li key={highlight.en}>{highlight[locale]}</li>
-                ))}
-              </ul>
+              {job.highlights.length > 0 && (
+                <ul className="flex list-disc flex-col gap-2 pl-5 text-muted">
+                  {job.highlights.map((highlight: Localized) => (
+                    <li key={highlight.en}>{highlight[locale]}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
