@@ -1,9 +1,9 @@
-import { defineRouting } from "next-intl/routing";
+// Dil URL'de değil çerezde tutulur: adresler /hakkimda, /blog gibi sade kalır.
+export const locales = ["tr", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "tr";
+export const LOCALE_COOKIE = "NEXT_LOCALE";
 
-export const routing = defineRouting({
-  locales: ["tr", "en"],
-  defaultLocale: "tr",
-  localePrefix: "always",
-});
-
-export type Locale = (typeof routing.locales)[number];
+export function isLocale(value: string | undefined): value is Locale {
+  return !!value && (locales as readonly string[]).includes(value);
+}

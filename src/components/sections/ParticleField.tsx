@@ -12,7 +12,7 @@ import * as THREE from "three";
 
 const vertexSource = `
 attribute float aSeed;
-uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB;
+uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB, uAlpha;
 uniform vec2 uExtent, uMouse, uTextHalf;
 varying float vA;
 varying vec3 vCol;
@@ -152,7 +152,7 @@ void main(){
   vec2 ad = abs(wp.xy);
   float onText = (1.0 - smoothstep(uTextHalf.x * 0.9, uTextHalf.x * 1.2, ad.x))
                * (1.0 - smoothstep(uTextHalf.y * 0.9, uTextHalf.y * 1.2, ad.y));
-  vA = clamp(0.85 + wp.z / uExtent.y * 1.2, 0.6, 1.0) * mix(1.0, 0.45, onText);
+  vA = clamp(0.85 + wp.z / uExtent.y * 1.2, 0.6, 1.0) * mix(1.0, 0.45, onText) * uAlpha;
   // Soluk okyanus mavisi ile keten yeşili arasında geçiş; arada az sayıda kum beji nokta.
   float tone = clamp(position.z + 0.5 + sin(q.x * 2.5 + uTime * 0.3) * 0.15, 0.0, 1.0);
   vec3 ocean = vec3(0.20, 0.298, 0.376);
@@ -184,7 +184,11 @@ const MORPH_SECONDS = 3;
 
 const SHAPE_COUNT = 8; // kare, elips, sonsuzluk, üçgen, altıgen, Lissajous düğümü, yıldız, gül (shader içinde tanımlı)
 
-export default function ParticleField() {
+type Props = { calm?: boolean };
+
+// calm: iç sayfaların arka planı. Tek şekil, çok az nokta, düşük opaklık, imleç tepkisi yok;
+// hareket azaltma açıkken hiç çizilmez.
+export default function ParticleField({ calm = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -195,7 +199,8 @@ export default function ParticleField() {
     const small =
       window.matchMedia("(max-width: 47.99rem)").matches ||
       window.matchMedia("(pointer: coarse)").matches;
-    const count = small ? 2800 : 5500;
+    if (calm && reduceMotion) return;
+    const count = calm ? (small ? 260 : 650) : small ? 2800 : 5500;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -204,7 +209,7 @@ export default function ParticleField() {
       return; // WebGL yoksa parçacıklar gösterilmez; sayfa yine de eksiksiz çalışır.
     }
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setPixelRatio(calm ? 1 : Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
     const canvas = renderer.domElement;
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
     host.appendChild(canvas);
@@ -231,8 +236,9 @@ export default function ParticleField() {
       uChaos: { value: 0 },
       uHover: { value: 0 },
       uPointScale: { value: 1 },
-      uIdA: { value: 0 },
+      uIdA: { value: calm ? 1 : 0 },
       uIdB: { value: 1 },
+      uAlpha: { value: calm ? 0.4 : 1 },
       uExtent: { value: new THREE.Vector2(1, 1) },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uTextHalf: { value: new THREE.Vector2(1, 1) },
@@ -273,10 +279,12 @@ export default function ParticleField() {
       halfW = halfH * aspect;
       uniforms.uExtent.value.set(halfW * 0.88, halfH * 0.88);
       // Ortadaki yazı bloğunun yaklaşık yarı boyutu (340 x 170 piksel) dünya birimine çevrilir.
-      uniforms.uTextHalf.value.set(
-        Math.min(340, width * 0.46) * (2 * halfW) / width,
-        170 * (2 * halfH) / height,
-      );
+      if (calm) uniforms.uTextHalf.value.set(0.001, 0.001);
+      else
+        uniforms.uTextHalf.value.set(
+          Math.min(340, width * 0.46) * (2 * halfW) / width,
+          170 * (2 * halfH) / height,
+        );
       uniforms.uPointScale.value =
         (POINT_WORLD_SIZE * renderer.domElement.height) / (2 * Math.tan(fovRad / 2));
     }
@@ -303,7 +311,7 @@ export default function ParticleField() {
 
       // Belirli düzende şekil değişimi: bekle, geçiş yap, sıradaki şekle geç.
       phase += dt;
-      if (phase > HOLD_SECONDS) {
+      if (!calm && phase > HOLD_SECONDS) {
         const mix = Math.min(1, (phase - HOLD_SECONDS) / MORPH_SECONDS);
         uniforms.uMix.value = mix;
         if (mix >= 1) {
@@ -393,8 +401,10 @@ export default function ParticleField() {
     const ro = new ResizeObserver(resize);
     ro.observe(host);
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
+    if (!calm) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    }
     document.addEventListener("visibilitychange", onVisibility);
     start();
 
@@ -407,7 +417,7 @@ export default function ParticleField() {
       document.removeEventListener("visibilitychange", onVisibility);
       dispose();
     };
-  }, []);
+  }, [calm]);
 
   return <div ref={hostRef} aria-hidden="true" className="absolute inset-0" />;
 }

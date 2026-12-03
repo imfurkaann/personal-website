@@ -7,8 +7,6 @@
     "home": "Home",
     "about": "About",
     "experience": "Experience",
-    "projects": "Projects",
-    "certificates": "Certificates",
     "blog": "Blog",
     "contact": "Contact"
   },
@@ -35,29 +33,13 @@
     "metaDescription": "A short summary and skills of Furkan Çelik.",
     "skills": "Skills",
     "toExperience": "See my experience",
-    "toProjects": "See my projects"
+    "toContact": "Write to me"
   },
   "experience": {
     "title": "Experience",
     "lede": "Where I have worked and what I did there.",
     "metaDescription": "Work experience of Furkan Çelik.",
     "empty": "No experience added yet."
-  },
-  "projects": {
-    "title": "Projects",
-    "lede": "Work I have done in AI, data and software.",
-    "metaDescription": "Projects by Furkan Çelik: AI, data science and software work.",
-    "empty": "No projects added yet."
-  },
-  "projectDetail": {
-    "tech": "Technologies used",
-    "back": "All projects"
-  },
-  "certificates": {
-    "title": "Certificates",
-    "lede": "Courses I completed and certificates I earned.",
-    "metaDescription": "Certificates of Furkan Çelik.",
-    "empty": "No certificates added yet."
   },
   "blog": {
     "title": "Blog",
@@ -69,10 +51,22 @@
   },
   "contact": {
     "title": "Contact",
-    "lede": "Write to me about a project, a collaboration or a quick question.",
+    "lede": "Write to me about a project, a collaboration or a quick question. Fill in the form below or email me directly.",
     "metaDescription": "Get in touch with Furkan Çelik.",
-    "closing": "Got a project or an idea? Write to me.",
-    "allWays": "Other ways"
+    "emailTitle": "Email",
+    "emailText": "This is the most direct way. You can also copy the address and write from your own email app.",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "socials": "Social links",
+    "form": {
+      "title": "Write a message",
+      "name": "Your name",
+      "message": "Your message",
+      "placeholder": "What would you like to talk about?",
+      "send": "Open email draft",
+      "hint": "Your email app opens with a ready draft you can edit before sending.",
+      "subject": "Message from the site: {name}"
+    }
   },
   "admin": {
     "title": "Admin panel",
@@ -84,8 +78,6 @@
       "overview": "Overview",
       "profile": "Profile",
       "experience": "Experience",
-      "certificates": "Certificates",
-      "projects": "Projects",
       "posts": "Blog posts"
     },
     "menu": {
@@ -192,66 +184,6 @@
       "hints": {
         "period": "Example: June 2023 – December 2023",
         "sortOrder": "Smaller numbers appear first."
-      }
-    },
-    "certificates": {
-      "title": "Certificates",
-      "text": "Certificates you earned. Listed by order number.",
-      "new": "New certificate",
-      "empty": {
-        "title": "No certificates yet",
-        "text": "Add your first certificate; it appears on the Certificates page."
-      },
-      "deleteConfirm": "The certificate {name} will be deleted. This cannot be undone. Continue?",
-      "sections": {
-        "certificate": "Certificate"
-      },
-      "fields": {
-        "name": "Certificate name",
-        "issuer": "Issuer",
-        "year": "Year",
-        "sortOrder": "Order number"
-      },
-      "hints": {
-        "year": "Four-digit year.",
-        "sortOrder": "Smaller numbers appear first."
-      }
-    },
-    "projects": {
-      "title": "Projects",
-      "text": "The projects in your portfolio. Each shows on the Projects page and on its own page.",
-      "new": "New project",
-      "featuredPill": "On home page",
-      "empty": {
-        "title": "No projects yet",
-        "text": "Add your first project; it shows on the site right away."
-      },
-      "deleteConfirm": "The project {name} will be deleted. This cannot be undone. Continue?",
-      "sections": {
-        "content": "Content",
-        "details": "Details",
-        "image": "Image",
-        "imageText": "The image is optional. Enter an address (https://...) or a file path on the site (/image.png)."
-      },
-      "fields": {
-        "slug": "Short name (shown in the address)",
-        "title": "Title",
-        "description": "Description",
-        "tech": "Technologies",
-        "links": "Links",
-        "featured": "Feature on the home page",
-        "sortOrder": "Order number",
-        "imageSrc": "Image address",
-        "imageAlt": "Image description"
-      },
-      "hints": {
-        "slug": "Lowercase letters, digits and hyphens. Cannot be changed after saving. Example: hotel-assistant",
-        "description": "Two or three sentences: what the project does and what you did.",
-        "tech": "Separate with commas. Example: Python, FastAPI, Redis",
-        "links": "One link per line: label|https://address. The first link becomes the main button.",
-        "featured": "If checked, it joins the selected projects list on the home page.",
-        "sortOrder": "Smaller numbers appear first.",
-        "imageAlt": "A short description for visitors who cannot see the image."
       }
     },
     "posts": {

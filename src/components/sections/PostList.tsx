@@ -9,12 +9,12 @@ export async function PostList({ posts, locale }: { posts: Post[]; locale: Local
   const t = await getTranslations("blog");
 
   return (
-    <ul className="border-b border-line">
+    <ul className="flex flex-col gap-4">
       {posts.map((post) => (
-        <li key={post.slug} className="border-t border-line">
+        <li key={post.slug}>
           <Link
             href={`/blog/${post.slug}`}
-            className="group grid gap-x-10 gap-y-2 py-8 md:grid-cols-12"
+            className="group grid gap-x-10 gap-y-2 rounded-card border border-line bg-paper/80 p-6 transition-colors hover:border-accent sm:p-8 md:grid-cols-12"
           >
             <p className="text-muted md:col-span-3">
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>

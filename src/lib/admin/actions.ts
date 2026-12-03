@@ -1,8 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "@/lib/i18n/navigation";
-import { routing, type Locale } from "@/lib/i18n/routing";
+import { redirect } from "next/navigation";
 import { adminEmail } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { FormState } from "./state";
@@ -23,13 +22,6 @@ async function adminClient() {
 
 function text(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
-}
-
-function localeOf(formData: FormData): Locale {
-  const value = text(formData, "locale");
-  return (routing.locales as readonly string[]).includes(value)
-    ? (value as Locale)
-    : routing.defaultLocale;
 }
 
 function submitted(formData: FormData): Record<string, string> {
@@ -177,83 +169,7 @@ export async function saveExperience(_prev: FormState, formData: FormData): Prom
     return failed(formData, "saveFailed");
   }
   refresh();
-  redirect({ href: "/admin/experience?saved=1", locale: localeOf(formData) });
-  return saved(formData);
-}
-
-export async function saveCertificate(_prev: FormState, formData: FormData): Promise<FormState> {
-  const errors: Errors = {};
-  required(errors, formData, "name", "issuer", "year");
-  if (!errors.year && !/^\d{4}$/.test(text(formData, "year"))) errors.year = "year";
-  const sortOrder = integer(errors, formData, "sortOrder");
-  if (Object.keys(errors).length > 0) return invalid(formData, errors);
-
-  const supabase = await adminClient();
-  if (!supabase) return failed(formData, "unauthorized");
-
-  const row = {
-    name: text(formData, "name"),
-    issuer: text(formData, "issuer"),
-    year: text(formData, "year"),
-    sort_order: sortOrder,
-  };
-  const id = text(formData, "id");
-  const { error } = id
-    ? await supabase.from("certificates").update(row).eq("id", Number(id))
-    : await supabase.from("certificates").insert(row);
-  if (error) {
-    console.error("[admin] certificates:", error.message);
-    return failed(formData, "saveFailed");
-  }
-  refresh();
-  redirect({ href: "/admin/certificates?saved=1", locale: localeOf(formData) });
-  return saved(formData);
-}
-
-export async function saveProject(_prev: FormState, formData: FormData): Promise<FormState> {
-  const errors: Errors = {};
-  const slug = text(formData, "slug").toLowerCase();
-  const creating = text(formData, "mode") === "create";
-  required(errors, formData, "titleTr", "titleEn", "descriptionTr", "descriptionEn");
-  if (!slug) errors.slug = "required";
-  else if (!slugPattern.test(slug)) errors.slug = "slug";
-  const links = parseLinks(text(formData, "links"));
-  if (!links) errors.links = "linkFormat";
-  checkImage(errors, formData, "imageSrc", ["imageAltTr", "imageAltEn"]);
-  const sortOrder = integer(errors, formData, "sortOrder");
-  if (Object.keys(errors).length > 0 || !links) return invalid(formData, errors);
-
-  const supabase = await adminClient();
-  if (!supabase) return failed(formData, "unauthorized");
-
-  const imageSrc = text(formData, "imageSrc");
-  const row = {
-    title_tr: text(formData, "titleTr"),
-    title_en: text(formData, "titleEn"),
-    description_tr: text(formData, "descriptionTr"),
-    description_en: text(formData, "descriptionEn"),
-    tech: list(text(formData, "tech")),
-    links,
-    featured: formData.get("featured") === "on",
-    image_src: imageSrc || null,
-    image_alt_tr: imageSrc ? text(formData, "imageAltTr") : null,
-    image_alt_en: imageSrc ? text(formData, "imageAltEn") : null,
-    sort_order: sortOrder,
-  };
-  const { error } = creating
-    ? await supabase.from("projects").insert({ slug, ...row })
-    : await supabase.from("projects").update(row).eq("slug", slug);
-  if (error) {
-    if (error.code === UNIQUE_VIOLATION) {
-      return invalid(formData, { slug: "slugTaken" });
-    }
-    console.error("[admin] projects:", error.message);
-    return failed(formData, "saveFailed");
-  }
-  refresh();
-  if (creating) {
-    redirect({ href: `/admin/projects/${slug}?created=1`, locale: localeOf(formData) });
-  }
+  redirect("/admin/experience?saved=1");
   return saved(formData);
 }
 
@@ -307,17 +223,16 @@ export async function savePost(_prev: FormState, formData: FormData): Promise<Fo
   }
   refresh();
   if (creating) {
-    redirect({ href: `/admin/posts/${slug}?created=1`, locale: localeOf(formData) });
+    redirect(`/admin/posts/${slug}?created=1`);
   }
   return saved(formData);
 }
 
-type Table = "projects" | "posts" | "experience" | "certificates";
+type Table = "posts" | "experience";
 
 async function remove(formData: FormData, table: Table, column: "slug" | "id") {
   const supabase = await adminClient();
-  const locale = localeOf(formData);
-  if (!supabase) redirect({ href: "/admin", locale });
+  if (!supabase) redirect("/admin");
   else {
     const raw = text(formData, column);
     const { error } = await supabase
@@ -327,25 +242,19 @@ async function remove(formData: FormData, table: Table, column: "slug" | "id") {
     if (error) console.error(`[admin] delete ${table}:`, error.message);
     else refresh();
   }
-  redirect({ href: `/admin/${table}?deleted=1`, locale });
+  redirect(`/admin/${table}?deleted=1`);
 }
 
-export async function deleteProject(formData: FormData) {
-  await remove(formData, "projects", "slug");
-}
 export async function deletePost(formData: FormData) {
   await remove(formData, "posts", "slug");
 }
 export async function deleteExperience(formData: FormData) {
   await remove(formData, "experience", "id");
 }
-export async function deleteCertificate(formData: FormData) {
-  await remove(formData, "certificates", "id");
-}
 
-export async function signOut(formData: FormData) {
+export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
   refresh();
-  redirect({ href: "/admin", locale: localeOf(formData) });
+  redirect("/admin");
 }
