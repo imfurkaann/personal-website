@@ -31,5 +31,76 @@
   "contact": {
     "title": "Contact",
     "text": "Get in touch about projects or collaboration."
+  },
+  "admin": {
+    "title": "Admin panel",
+    "notConfigured": "Supabase is not configured. Fill in .env.local.",
+    "signOut": "Sign out",
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "error": "Sign-in failed. Check your details."
+    },
+    "profile": {
+      "heading": "Profile",
+      "name": "Full name",
+      "titleTr": "Title (TR)",
+      "titleEn": "Title (EN)",
+      "introTr": "Intro (TR)",
+      "introEn": "Intro (EN)",
+      "summaryTr": "About (TR)",
+      "summaryEn": "About (EN)",
+      "email": "Email",
+      "socials": "Social accounts",
+      "socialsHelp": "One account per line: label|url",
+      "skills": "Skills",
+      "skillsHelp": "Separate with commas",
+      "save": "Save profile"
+    },
+    "projects": {
+      "heading": "Projects",
+      "empty": "No projects yet.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "new": "New project",
+      "editing": "Editing",
+      "slug": "Short name (URL)",
+      "slugHelp": "Lowercase letters, numbers and hyphens. Cannot be changed later.",
+      "titleTr": "Title (TR)",
+      "titleEn": "Title (EN)",
+      "descriptionTr": "Description (TR)",
+      "descriptionEn": "Description (EN)",
+      "tech": "Technologies",
+      "techHelp": "Separate with commas",
+      "links": "Links",
+      "linksHelp": "One link per line: label|https://...",
+      "featured": "Feature on the home page",
+      "save": "Save project"
+    },
+    "experience": {
+      "heading": "Experience",
+      "empty": "No experience yet.",
+      "delete": "Delete",
+      "add": "Add experience",
+      "role": "Role",
+      "company": "Company",
+      "periodTr": "Period (TR)",
+      "periodEn": "Period (EN)",
+      "highlightsTr": "Highlights (TR)",
+      "highlightsEn": "Highlights (EN)",
+      "highlightsHelp": "One highlight per line. TR and EN must match in order.",
+      "sortOrder": "Order"
+    },
+    "certificates": {
+      "heading": "Certificates",
+      "empty": "No certificates yet.",
+      "delete": "Delete",
+      "add": "Add certificate",
+      "name": "Name",
+      "issuer": "Issuer",
+      "year": "Year",
+      "sortOrder": "Order"
+    }
   }
 }

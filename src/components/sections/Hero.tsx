@@ -1,8 +1,10 @@
 import { getLocale } from "next-intl/server";
-import { profile, type Localized } from "@/content/profile";
+import { getProfile } from "@/lib/content";
+import type { Locale } from "@/lib/i18n/routing";
 
 export async function Hero() {
-  const locale = (await getLocale()) as keyof Localized;
+  const locale = (await getLocale()) as Locale;
+  const profile = await getProfile();
 
   return (
     <section className="flex flex-col gap-6">

@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
-import { profile } from "@/content/profile";
+import { getProfile } from "@/lib/content";
 
 export async function Header() {
   const t = await getTranslations("nav");
+  const profile = await getProfile();
 
   return (
     <header className="border-b border-rule">

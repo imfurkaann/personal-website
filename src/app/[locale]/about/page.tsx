@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Tag } from "@/components/ui/Tag";
-import { profile, type Localized } from "@/content/profile";
+import { getCertificates, getExperience, getProfile } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/i18n/routing";
+import type { Localized } from "@/content/profile";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,6 +23,9 @@ export default async function AboutPage({ params }: Props) {
   const locale = raw as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("about");
+  const profile = await getProfile();
+  const experience = await getExperience();
+  const certificates = await getCertificates();
 
   return (
     <div className="flex flex-col gap-12">
@@ -33,7 +37,7 @@ export default async function AboutPage({ params }: Props) {
           {t("experience")}
         </h2>
         <ul className="flex flex-col gap-8">
-          {profile.experience.map((job) => (
+          {experience.map((job) => (
             <li key={`${job.company}-${job.role}`} className="flex flex-col gap-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h3 className="font-display text-xl">
@@ -57,11 +61,11 @@ export default async function AboutPage({ params }: Props) {
         <h2 id="certificates-heading" className="font-display text-2xl">
           {t("certificates")}
         </h2>
-        {profile.certificates.length === 0 ? (
+        {certificates.length === 0 ? (
           <p className="text-muted">{t("noCertificates")}</p>
         ) : (
           <ul className="flex flex-col gap-2">
-            {profile.certificates.map((certificate) => (
+            {certificates.map((certificate) => (
               <li key={`${certificate.issuer}-${certificate.name}`}>
                 {certificate.name}, {certificate.issuer} ({certificate.year})
               </li>

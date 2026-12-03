@@ -31,5 +31,76 @@
   "contact": {
     "title": "İletişim",
     "text": "Projeler ve iş birlikleri için benimle iletişime geçebilirsin."
+  },
+  "admin": {
+    "title": "Yönetim paneli",
+    "notConfigured": "Supabase bağlantısı yapılandırılmamış. .env.local dosyasını doldur.",
+    "signOut": "Çıkış yap",
+    "login": {
+      "email": "E-posta",
+      "password": "Şifre",
+      "submit": "Giriş yap",
+      "error": "Giriş başarısız. Bilgileri kontrol et."
+    },
+    "profile": {
+      "heading": "Profil",
+      "name": "Ad soyad",
+      "titleTr": "Unvan (TR)",
+      "titleEn": "Unvan (EN)",
+      "introTr": "Giriş metni (TR)",
+      "introEn": "Giriş metni (EN)",
+      "summaryTr": "Hakkımda (TR)",
+      "summaryEn": "Hakkımda (EN)",
+      "email": "E-posta",
+      "socials": "Sosyal hesaplar",
+      "socialsHelp": "Her satıra bir hesap: etiket|bağlantı",
+      "skills": "Yetenekler",
+      "skillsHelp": "Virgülle ayır",
+      "save": "Profili kaydet"
+    },
+    "projects": {
+      "heading": "Projeler",
+      "empty": "Henüz proje yok.",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "new": "Yeni proje",
+      "editing": "Düzenleniyor",
+      "slug": "Kısa ad (URL)",
+      "slugHelp": "Küçük harf, rakam ve tire. Sonradan değiştirilemez.",
+      "titleTr": "Başlık (TR)",
+      "titleEn": "Başlık (EN)",
+      "descriptionTr": "Açıklama (TR)",
+      "descriptionEn": "Açıklama (EN)",
+      "tech": "Teknolojiler",
+      "techHelp": "Virgülle ayır",
+      "links": "Bağlantılar",
+      "linksHelp": "Her satıra bir bağlantı: etiket|https://...",
+      "featured": "Ana sayfada öne çıksın",
+      "save": "Projeyi kaydet"
+    },
+    "experience": {
+      "heading": "Deneyim",
+      "empty": "Henüz deneyim yok.",
+      "delete": "Sil",
+      "add": "Deneyim ekle",
+      "role": "Pozisyon",
+      "company": "Şirket",
+      "periodTr": "Dönem (TR)",
+      "periodEn": "Dönem (EN)",
+      "highlightsTr": "Maddeler (TR)",
+      "highlightsEn": "Maddeler (EN)",
+      "highlightsHelp": "Her satıra bir madde. TR ve EN aynı sırada olmalı.",
+      "sortOrder": "Sıra"
+    },
+    "certificates": {
+      "heading": "Sertifikalar",
+      "empty": "Henüz sertifika yok.",
+      "delete": "Sil",
+      "add": "Sertifika ekle",
+      "name": "Ad",
+      "issuer": "Veren kurum",
+      "year": "Yıl",
+      "sortOrder": "Sıra"
+    }
   }
 }

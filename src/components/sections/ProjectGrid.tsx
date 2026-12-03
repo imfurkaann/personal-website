@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { Tag } from "@/components/ui/Tag";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/routing";
 
 export async function ProjectGrid({
@@ -11,8 +11,8 @@ export async function ProjectGrid({
 }) {
   const t = await getTranslations("projects");
   const locale = (await getLocale()) as Locale;
-
-  const items = featuredOnly ? projects.filter((p) => p.featured) : projects;
+  const all = await getProjects();
+  const items = featuredOnly ? all.filter((p) => p.featured) : all;
 
   if (items.length === 0) {
     return <p className="text-muted">{t("empty")}</p>;

@@ -7,7 +7,7 @@ Bir yazılımcının kişisel sitesi: kendini tanıtır, portföy projelerini g�
 - Next.js (App Router) + TypeScript (strict) + Tailwind CSS
 - Varsayılan olarak Server Component; `"use client"` yalnızca etkileşim gereken en küçük bileşende
 - İki dil: Türkçe ve İngilizce (`next-intl`, rotalar `/tr/...` ve `/en/...`, varsayılan `tr`)
-- İçerik depoda tutulur, veritabanı ve CMS yok
+- İçerik Supabase'de tutulur ve `/admin` paneli ile yönetilir. Supabase yapılandırılmamışsa `content/` altındaki veri kullanılır
 - Yayın: Vercel (GitHub'a push ile otomatik)
 
 ## Komutlar
@@ -27,7 +27,7 @@ src/
   app/[locale]/          sayfalar: ana sayfa, projects, projects/[slug], about
   components/ui/         genel parçalar (Button, Card, Tag): iş mantığı içermez
   components/sections/   sayfa bölümleri (Hero, ProjectGrid, Contact)
-  content/projects.ts    proje verisi (tek doğruluk kaynağı, tipli)
+  content/projects.ts    proje varsayılan verisi (Supabase yokken kullanılır, tipli)
   content/profile.ts     ad, unvan, sosyal bağlantılar, yetenekler
   messages/tr.json, en.json   arayüz metinleri
   lib/                   yardımcı fonksiyonlar
@@ -35,7 +35,7 @@ src/
 
 - Sayfalar yalnızca bölümleri dizer; görünüm bileşenlerde, veri `content/` altındadır.
 - Bileşen içine sabit metin yazılmaz: arayüz metni `messages/`, proje ve profil verisi `content/` altından gelir.
-- Yeni proje eklemek yalnızca `content/projects.ts` dosyasına bir kayıt eklemektir; bileşen değişmez.
+- Yeni proje, deneyim ve sertifika `/admin` panelinden eklenir; bileşen değişmez.
 - Her proje kaydında iki dilde başlık ve açıklama, teknoloji listesi, bağlantılar bulunur; görsel isteğe bağlıdır.
 - Bir soyutlama ancak ikinci kullanımı ortaya çıkınca eklenir. Durum yönetimi kütüphanesi ekleme.
 

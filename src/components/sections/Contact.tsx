@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { profile } from "@/content/profile";
+import { getProfile } from "@/lib/content";
 
 export async function Contact() {
   const t = await getTranslations("contact");
+  const profile = await getProfile();
 
   return (
     <section aria-labelledby="contact-heading" className="flex flex-col gap-4">
