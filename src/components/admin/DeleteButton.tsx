@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { HiddenLocale } from "./HiddenLocale";
 
 type Props = {
   action: (formData: FormData) => Promise<void>;
@@ -21,7 +20,7 @@ export function DeleteButton({ action, field, value, confirm }: Props) {
         if (!window.confirm(confirm)) event.preventDefault();
       }}
     >
-      <HiddenLocale />
+      
       <input type="hidden" name={field} value={value} />
       <button
         type="submit"

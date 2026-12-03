@@ -25,7 +25,7 @@ export async function Hero() {
         </h1>
         <p className="max-w-xl text-lede text-muted">{profile.intro[locale]}</p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/contact">{t("ctaContact")}</ButtonLink>
+          <ButtonLink href="/iletisim">{t("ctaContact")}</ButtonLink>
           <ButtonLink href="/blog" variant="secondary">
             {t("ctaBlog")}
           </ButtonLink>

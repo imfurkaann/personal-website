@@ -13,29 +13,6 @@ export type ExperienceItem = {
   sort_order: number;
 };
 
-export type CertificateItem = {
-  id: number;
-  name: string;
-  issuer: string;
-  year: string;
-  sort_order: number;
-};
-
-export type ProjectItem = {
-  slug: string;
-  title_tr: string;
-  title_en: string;
-  description_tr: string;
-  description_en: string;
-  tech: string[];
-  links: { label: string; href: string }[];
-  featured: boolean;
-  image_src: string | null;
-  image_alt_tr: string | null;
-  image_alt_en: string | null;
-  sort_order: number;
-};
-
 export type PostItem = {
   slug: string;
   title_tr: string;
@@ -68,30 +45,6 @@ export async function getExperienceItem(id: number): Promise<ExperienceItem | nu
   const supabase = await createClient();
   const { data } = await supabase.from("experience").select("*").eq("id", id).maybeSingle();
   return (data as ExperienceItem | null) ?? null;
-}
-
-export async function listCertificates(): Promise<CertificateItem[]> {
-  const supabase = await createClient();
-  const { data } = await supabase.from("certificates").select("*").order("sort_order").order("id");
-  return (data ?? []) as CertificateItem[];
-}
-
-export async function getCertificateItem(id: number): Promise<CertificateItem | null> {
-  const supabase = await createClient();
-  const { data } = await supabase.from("certificates").select("*").eq("id", id).maybeSingle();
-  return (data as CertificateItem | null) ?? null;
-}
-
-export async function listProjects(): Promise<ProjectItem[]> {
-  const supabase = await createClient();
-  const { data } = await supabase.from("projects").select("*").order("sort_order").order("slug");
-  return (data ?? []) as ProjectItem[];
-}
-
-export async function getProjectItem(slug: string): Promise<ProjectItem | null> {
-  const supabase = await createClient();
-  const { data } = await supabase.from("projects").select("*").eq("slug", slug).maybeSingle();
-  return (data as ProjectItem | null) ?? null;
 }
 
 export async function listPosts(): Promise<{ items: PostItem[]; tableMissing: boolean }> {

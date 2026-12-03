@@ -5,7 +5,6 @@ import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { signOut } from "@/lib/admin/actions";
 import { AdminNav } from "./AdminNav";
-import { HiddenLocale } from "./HiddenLocale";
 
 export async function AdminShell({ email, children }: { email: string; children: ReactNode }) {
   const t = await getTranslations("admin");
@@ -26,7 +25,6 @@ export async function AdminShell({ email, children }: { email: string; children:
         {email}
       </p>
       <form action={signOut}>
-        <HiddenLocale />
         <button
           type="submit"
           className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line font-medium hover:border-accent hover:text-accent-strong"

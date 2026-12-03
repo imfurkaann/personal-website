@@ -2,11 +2,9 @@ import { supabaseConfigured } from "@/lib/supabase/config";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   profile as fallback,
-  type Certificate,
   type Experience,
   type Localized,
 } from "@/content/profile";
-import { projects as fallbackProjects, type Project } from "@/content/projects";
 import { samplePosts, type Post } from "@/content/posts";
 
 // Veritabanı yoksa (yerel geliştirme, ilk kurulum) repodaki içerik kullanılır.
@@ -54,22 +52,6 @@ type ExperienceRow = {
   highlights: Localized[];
 };
 
-type CertificateRow = { name: string; issuer: string; year: string };
-
-type ProjectRow = {
-  slug: string;
-  title_tr: string;
-  title_en: string;
-  description_tr: string;
-  description_en: string;
-  tech: string[];
-  links: Link[];
-  featured: boolean;
-  image_src: string | null;
-  image_alt_tr: string | null;
-  image_alt_en: string | null;
-};
-
 async function query<T>(table: string, order: string[]): Promise<T[] | null> {
   if (!supabaseConfigured) return null;
   const supabase = createPublicClient();
@@ -109,42 +91,6 @@ export async function getExperience(): Promise<Experience[]> {
     period: { tr: r.period_tr, en: r.period_en },
     highlights: r.highlights,
   }));
-}
-
-export async function getCertificates(): Promise<Certificate[]> {
-  if (!supabaseConfigured) return fallback.certificates;
-  const rows = await query<CertificateRow>("certificates", ["sort_order", "id"]);
-  if (!rows) return fallback.certificates;
-  return rows.map((r) => ({ name: r.name, issuer: r.issuer, year: r.year }));
-}
-
-function toProject(r: ProjectRow): Project {
-  return {
-    slug: r.slug,
-    title: { tr: r.title_tr, en: r.title_en },
-    description: { tr: r.description_tr, en: r.description_en },
-    tech: r.tech,
-    featured: r.featured,
-    links: r.links,
-    image: r.image_src
-      ? {
-          src: r.image_src,
-          alt: { tr: r.image_alt_tr ?? "", en: r.image_alt_en ?? "" },
-        }
-      : undefined,
-  };
-}
-
-export async function getProjects(): Promise<Project[]> {
-  if (!supabaseConfigured) return fallbackProjects;
-  const rows = await query<ProjectRow>("projects", ["sort_order", "slug"]);
-  if (!rows) return fallbackProjects;
-  return rows.map(toProject);
-}
-
-export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
-  const projects = await getProjects();
-  return projects.find((p) => p.slug === slug);
 }
 
 export type PostRow = {
