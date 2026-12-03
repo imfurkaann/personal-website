@@ -30,7 +30,7 @@ export default async function HomePage({ params }: Props) {
         <h2 id="projects-heading" className="font-display text-3xl">
           {t("projects")}
         </h2>
-        <ProjectGrid />
+        <ProjectGrid featuredOnly />
       </section>
       <Contact />
     </div>

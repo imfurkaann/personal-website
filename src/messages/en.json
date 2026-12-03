@@ -13,7 +13,7 @@
   "projects": {
     "title": "Projects",
     "empty": "No projects have been added yet.",
-    "metaDescription": "TODO: projects page description"
+    "metaDescription": "All my projects: web, AI and data science work."
   },
   "projectDetail": {
     "tech": "Technologies used",

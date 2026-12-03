@@ -4,17 +4,23 @@ import { Tag } from "@/components/ui/Tag";
 import { projects } from "@/content/projects";
 import type { Locale } from "@/lib/i18n/routing";
 
-export async function ProjectGrid() {
+export async function ProjectGrid({
+  featuredOnly = false,
+}: {
+  featuredOnly?: boolean;
+}) {
   const t = await getTranslations("projects");
   const locale = (await getLocale()) as Locale;
 
-  if (projects.length === 0) {
+  const items = featuredOnly ? projects.filter((p) => p.featured) : projects;
+
+  if (items.length === 0) {
     return <p className="text-muted">{t("empty")}</p>;
   }
 
   return (
     <ul className="divide-y divide-rule border-y border-rule">
-      {projects.map((project) => (
+      {items.map((project) => (
         <li key={project.slug} className="flex flex-col gap-3 py-6">
           <Link
             href={`/projects/${project.slug}`}

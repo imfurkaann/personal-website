@@ -22,6 +22,10 @@ export const profile = {
     tr: "Software & AI Engineer",
     en: "Software & AI Engineer",
   } satisfies Localized,
+  intro: {
+    tr: "Yapay zeka destekli yazılımlar geliştiriyorum: veri analizinden büyük dil modeli uygulamalarına kadar uçtan uca.",
+    en: "I build AI-powered software, from data analysis to large language model applications, end to end.",
+  } satisfies Localized,
   summary: {
     tr: "Matematik ve Bilgisayar Bilimleri okudum. Python ile veri odaklı yazılımlar ve büyük dil modeli (LLM) uygulamaları geliştiriyorum. Sağlık, üretim ve konaklama gibi alanlarda makine öğrenmesi ve RAG tabanlı çözümler yaptım.",
     en: "I studied Mathematics and Computer Science. I build data-driven software and large language model (LLM) applications with Python. I have worked on machine learning and RAG-based solutions in healthcare, manufacturing and hospitality.",
@@ -37,8 +41,13 @@ export const profile = {
       role: "Software & AI Engineer",
       company: "CloudSpark",
       period: { tr: "Kasım 2026 – Devam ediyor", en: "November 2026 – Present" },
-      // TODO: Bu pozisyondaki işlerini ve sorumluluklarını ekle.
-      highlights: [] as Localized[],
+      // TODO: Bu pozisyondaki işleri daha ayrıntılı yaz.
+      highlights: [
+        {
+          tr: "Yazılım ve yapay zeka projelerinde geliştirme yapıyorum.",
+          en: "I develop software and AI projects.",
+        },
+      ],
     },
     {
       role: "Data Scientist Intern",
@@ -71,8 +80,10 @@ export const profile = {
       ],
     },
   ] satisfies Experience[],
-  // TODO: Sertifikaları ekle.
-  certificates: [] as Certificate[],
+  // TODO: Aşağıdaki örnek kayıtlar geçicidir; gerçek sertifikalarla değiştir.
+  certificates: [
+    { name: "Örnek Sertifika", issuer: "Örnek Kurum", year: "2026" },
+  ] satisfies Certificate[],
   skills: [
     "Python",
     "SQL",

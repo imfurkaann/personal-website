@@ -13,7 +13,7 @@
   "projects": {
     "title": "Projeler",
     "empty": "Henüz proje eklenmedi.",
-    "metaDescription": "TODO: projeler sayfası açıklaması"
+    "metaDescription": "Tüm projelerim: web, yapay zeka ve veri bilimi çalışmaları."
   },
   "projectDetail": {
     "tech": "Kullanılan teknolojiler",

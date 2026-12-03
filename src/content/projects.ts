@@ -5,6 +5,7 @@ export type Project = {
   title: Localized;
   description: Localized;
   tech: string[];
+  featured: boolean;
   links: { label: string; href: string }[];
   // TODO: Proje görselleri eklendiğinde bu alanı doldur.
   image?: { src: string; alt: Localized };
@@ -13,6 +14,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "hotel-ai",
+    featured: true,
     title: { tr: "Dosi Bot: Otel Asistanı", en: "Dosi Bot: Hotel Assistant" },
     description: {
       tr: "Oteller için sesli ve yazılı, çok dilli bir misafir asistanı. Çok ajanlı yapısı, otel dokümanları üzerinde RAG ve veritabanı entegrasyonu ile çalışır.",
@@ -23,6 +25,7 @@ export const projects: Project[] = [
   },
   {
     slug: "calorie-ai",
+    featured: true,
     title: { tr: "CaloriAI: Kalori Hesaplama API", en: "CaloriAI: Calorie Estimation API" },
     description: {
       tr: "Yemek görsellerinden kalori ve besin değeri tahmin eden bir backend. GPT-4o ile çalışır, Gemini'ye yedeklenir ve sonuçları USDA verisiyle doğrular.",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     slug: "llm-rag",
+    featured: true,
     title: {
       tr: "Doküman Analizi ve Soru-Cevap Botu",
       en: "Document Analysis and Q&A Bot",
@@ -46,6 +50,7 @@ export const projects: Project[] = [
   },
   {
     slug: "automl",
+    featured: false,
     title: { tr: "AutoML Projesi", en: "AutoML Project" },
     description: {
       tr: "Veri yüklemekten model eğitimine kadar makine öğrenmesi sürecini otomatikleştiren bir web arayüzü. İstatistik, grafik ve performans metrikleri üretir.",
@@ -56,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multiple-disease-detection",
+    featured: false,
     title: {
       tr: "Çoklu Hastalık Risk Tahmini",
       en: "Multiple Disease Risk Prediction",

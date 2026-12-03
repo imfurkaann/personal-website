@@ -10,7 +10,7 @@ export async function Hero() {
         {profile.name}
       </h1>
       <p className="text-xl text-muted">{profile.title[locale]}</p>
-      <p className="max-w-[60ch]">{profile.summary[locale]}</p>
+      <p className="max-w-[60ch]">{profile.intro[locale]}</p>
     </section>
   );
 }
