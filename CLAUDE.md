@@ -36,7 +36,7 @@ src/
 - Sayfalar yalnızca bölümleri dizer; görünüm bileşenlerde, veri `content/` altındadır.
 - Bileşen içine sabit metin yazılmaz: arayüz metni `messages/`, proje ve profil verisi `content/` altından gelir.
 - Yeni proje eklemek yalnızca `content/projects.ts` dosyasına bir kayıt eklemektir; bileşen değişmez.
-- Her proje kaydında iki dilde başlık ve açıklama, teknoloji listesi, bağlantılar ve görsel bulunur.
+- Her proje kaydında iki dilde başlık ve açıklama, teknoloji listesi, bağlantılar bulunur; görsel isteğe bağlıdır.
 - Bir soyutlama ancak ikinci kullanımı ortaya çıkınca eklenir. Durum yönetimi kütüphanesi ekleme.
 
 ## Tasarım
