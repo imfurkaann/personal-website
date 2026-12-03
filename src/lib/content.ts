@@ -1,5 +1,5 @@
 import { supabaseConfigured } from "@/lib/supabase/config";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import {
   profile as fallback,
   type Certificate,
@@ -71,7 +71,7 @@ type ProjectRow = {
 
 async function query<T>(table: string, order: string[]): Promise<T[] | null> {
   if (!supabaseConfigured) return null;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   let q = supabase.from(table).select("*");
   for (const column of order) q = q.order(column, { ascending: true });
   const { data, error } = await q;
