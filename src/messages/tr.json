@@ -12,23 +12,17 @@
     "blog": "Blog",
     "contact": "İletişim"
   },
-  "theme": { "toggle": "Koyu ve açık tema arasında geçiş yap" },
-  "locale": { "label": "Dil", "tr": "Türkçe", "en": "English" },
+  "locale": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  },
   "footer": {
     "tagline": "Yapay zeka destekli yazılımlar geliştiriyorum.",
     "nav": "Alt menü",
     "rights": "© {year} {name}"
   },
   "hero": {
-    "question": "{name} ne üzerine çalışıyor?",
-    "sourcesLabel": "Kaynaklar",
-    "sources": {
-      "projects": "{count} proje",
-      "experience": "{count} deneyim",
-      "certificates": "{count} sertifika",
-      "posts": "{count} yazı",
-      "about": "Hakkımda"
-    },
     "ctaProjects": "Projeleri gör",
     "ctaContact": "İletişime geç"
   },
@@ -100,7 +94,11 @@
       "projects": "Projeler",
       "posts": "Blog yazıları"
     },
-    "menu": { "label": "Yönetim menüsü", "open": "Menüyü aç", "close": "Menüyü kapat" },
+    "menu": {
+      "label": "Yönetim menüsü",
+      "open": "Menüyü aç",
+      "close": "Menüyü kapat"
+    },
     "login": {
       "title": "Yönetici girişi",
       "text": "Yalnızca site sahibi giriş yapabilir.",
@@ -154,7 +152,11 @@
     "profile": {
       "title": "Profil",
       "text": "Ana sayfada, Hakkımda ve İletişim sayfalarında görünen bilgiler.",
-      "sections": { "identity": "Kimlik", "texts": "Metinler", "links": "Bağlantılar ve yetenekler" },
+      "sections": {
+        "identity": "Kimlik",
+        "texts": "Metinler",
+        "links": "Bağlantılar ve yetenekler"
+      },
       "fields": {
         "name": "Ad soyad",
         "title": "Unvan",
@@ -175,7 +177,10 @@
       "title": "Deneyim",
       "text": "Çalıştığın yerler. Sıra numarasına göre listelenir.",
       "new": "Yeni deneyim",
-      "empty": { "title": "Henüz deneyim yok", "text": "İlk iş deneyimini ekle; Deneyim sayfasında zaman çizgisi olarak görünür." },
+      "empty": {
+        "title": "Henüz deneyim yok",
+        "text": "İlk iş deneyimini ekle; Deneyim sayfasında zaman çizgisi olarak görünür."
+      },
       "deleteConfirm": "{name} deneyimi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
       "sections": {
         "job": "İş",
@@ -199,18 +204,34 @@
       "title": "Sertifikalar",
       "text": "Aldığın sertifikalar. Sıra numarasına göre listelenir.",
       "new": "Yeni sertifika",
-      "empty": { "title": "Henüz sertifika yok", "text": "İlk sertifikanı ekle; Sertifikalar sayfasında görünür." },
+      "empty": {
+        "title": "Henüz sertifika yok",
+        "text": "İlk sertifikanı ekle; Sertifikalar sayfasında görünür."
+      },
       "deleteConfirm": "{name} sertifikası silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
-      "sections": { "certificate": "Sertifika" },
-      "fields": { "name": "Sertifika adı", "issuer": "Veren kurum", "year": "Yıl", "sortOrder": "Sıra numarası" },
-      "hints": { "year": "Dört haneli yıl.", "sortOrder": "Küçük sayı önce görünür." }
+      "sections": {
+        "certificate": "Sertifika"
+      },
+      "fields": {
+        "name": "Sertifika adı",
+        "issuer": "Veren kurum",
+        "year": "Yıl",
+        "sortOrder": "Sıra numarası"
+      },
+      "hints": {
+        "year": "Dört haneli yıl.",
+        "sortOrder": "Küçük sayı önce görünür."
+      }
     },
     "projects": {
       "title": "Projeler",
       "text": "Portföyündeki projeler. Her biri Projeler sayfasında ve kendi sayfasında görünür.",
       "new": "Yeni proje",
       "featuredPill": "Ana sayfada",
-      "empty": { "title": "Henüz proje yok", "text": "İlk projeni ekle; sitede hemen görünür." },
+      "empty": {
+        "title": "Henüz proje yok",
+        "text": "İlk projeni ekle; sitede hemen görünür."
+      },
       "deleteConfirm": "{name} projesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
       "sections": {
         "content": "İçerik",
@@ -245,7 +266,10 @@
       "new": "Yeni yazı",
       "published": "Yayında",
       "draft": "Taslak",
-      "empty": { "title": "Henüz yazı yok", "text": "İlk yazını taslak olarak kaydedip hazır olunca yayımlayabilirsin." },
+      "empty": {
+        "title": "Henüz yazı yok",
+        "text": "İlk yazını taslak olarak kaydedip hazır olunca yayımlayabilirsin."
+      },
       "missing": {
         "title": "Blog tablosu henüz oluşturulmamış",
         "text": "Yazı ekleyebilmek için supabase/schema.sql dosyasındaki Blog bölümünü Supabase SQL Editor'de bir kez çalıştırman gerekiyor."

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { signOut } from "@/lib/admin/actions";
 import { AdminNav } from "./AdminNav";
@@ -15,7 +14,6 @@ export async function AdminShell({ email, children }: { email: string; children:
     <div className="flex flex-col gap-4 border-t border-line px-3 pt-4">
       <div className="flex items-center gap-2">
         <LocaleSwitcher />
-        <ThemeToggle />
       </div>
       <Link
         href="/"

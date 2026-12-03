@@ -1,45 +1,17 @@
 @import "tailwindcss";
 
-/* Renkler: açık tema varsayılan; koyu tema sistem tercihini ya da kullanıcı seçimini (data-theme) izler. */
+/* Renkler: yalnızca açık, kurumsal tema. */
 :root {
-  --paper: #f5f7fb;
+  --paper: #f8fafc;
   --surface: #ffffff;
-  --ink: #101626;
-  --muted: #536076;
-  --line: #dce1ec;
-  --accent: #1d3fd0;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --accent: #0066cc;
   --accent-ink: #ffffff;
-  --accent-soft: #e4e9fb;
-  --danger: #b4231c;
-  --success: #17703f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0d1322;
-    --surface: #141c30;
-    --ink: #e9edf7;
-    --muted: #9ba7c0;
-    --line: #243049;
-    --accent: #f2b84b;
-    --accent-ink: #0d1322;
-    --accent-soft: #2a2718;
-    --danger: #ff8a80;
-    --success: #6fd49b;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #0d1322;
-  --surface: #141c30;
-  --ink: #e9edf7;
-  --muted: #9ba7c0;
-  --line: #243049;
-  --accent: #f2b84b;
-  --accent-ink: #0d1322;
-  --accent-soft: #2a2718;
-  --danger: #ff8a80;
-  --success: #6fd49b;
+  --accent-soft: #e0f2fe;
+  --danger: #b91c1c;
+  --success: #15803d;
 }
 
 @theme inline {
@@ -54,7 +26,7 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
 
-  --font-display: var(--f-display), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-body), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--f-body), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;
@@ -89,15 +61,6 @@
     color-scheme: light;
     scroll-padding-top: 6rem;
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-    }
-  }
-
   body {
     font-family: var(--font-body);
     line-height: 1.65;
@@ -166,25 +129,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Tema düğmesindeki simgeler: koyuda güneş, açıkta ay görünür. */
-.when-dark {
-  display: none;
-}
-:root[data-theme="dark"] .when-dark {
-  display: inline-block;
-}
-:root[data-theme="dark"] .when-light {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .when-dark {
-    display: inline-block;
-  }
-  :root:not([data-theme="light"]) .when-light {
-    display: none;
   }
 }
 

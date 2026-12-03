@@ -12,23 +12,17 @@
     "blog": "Blog",
     "contact": "Contact"
   },
-  "theme": { "toggle": "Switch between dark and light theme" },
-  "locale": { "label": "Language", "tr": "Türkçe", "en": "English" },
+  "locale": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  },
   "footer": {
     "tagline": "I build AI-powered software.",
     "nav": "Footer menu",
     "rights": "© {year} {name}"
   },
   "hero": {
-    "question": "What does {name} work on?",
-    "sourcesLabel": "Sources",
-    "sources": {
-      "projects": "{count, plural, one {# project} other {# projects}}",
-      "experience": "{count, plural, one {# role} other {# roles}}",
-      "certificates": "{count, plural, one {# certificate} other {# certificates}}",
-      "posts": "{count, plural, one {# post} other {# posts}}",
-      "about": "About"
-    },
     "ctaProjects": "See projects",
     "ctaContact": "Get in touch"
   },
@@ -100,7 +94,11 @@
       "projects": "Projects",
       "posts": "Blog posts"
     },
-    "menu": { "label": "Admin menu", "open": "Open menu", "close": "Close menu" },
+    "menu": {
+      "label": "Admin menu",
+      "open": "Open menu",
+      "close": "Close menu"
+    },
     "login": {
       "title": "Admin sign-in",
       "text": "Only the site owner can sign in.",
@@ -154,7 +152,11 @@
     "profile": {
       "title": "Profile",
       "text": "The details shown on the home, About and Contact pages.",
-      "sections": { "identity": "Identity", "texts": "Texts", "links": "Links and skills" },
+      "sections": {
+        "identity": "Identity",
+        "texts": "Texts",
+        "links": "Links and skills"
+      },
       "fields": {
         "name": "Full name",
         "title": "Job title",
@@ -175,7 +177,10 @@
       "title": "Experience",
       "text": "Places you have worked. Listed by order number.",
       "new": "New experience",
-      "empty": { "title": "No experience yet", "text": "Add your first job; it appears as a timeline on the Experience page." },
+      "empty": {
+        "title": "No experience yet",
+        "text": "Add your first job; it appears as a timeline on the Experience page."
+      },
       "deleteConfirm": "The experience {name} will be deleted. This cannot be undone. Continue?",
       "sections": {
         "job": "Job",
@@ -199,18 +204,34 @@
       "title": "Certificates",
       "text": "Certificates you earned. Listed by order number.",
       "new": "New certificate",
-      "empty": { "title": "No certificates yet", "text": "Add your first certificate; it appears on the Certificates page." },
+      "empty": {
+        "title": "No certificates yet",
+        "text": "Add your first certificate; it appears on the Certificates page."
+      },
       "deleteConfirm": "The certificate {name} will be deleted. This cannot be undone. Continue?",
-      "sections": { "certificate": "Certificate" },
-      "fields": { "name": "Certificate name", "issuer": "Issuer", "year": "Year", "sortOrder": "Order number" },
-      "hints": { "year": "Four-digit year.", "sortOrder": "Smaller numbers appear first." }
+      "sections": {
+        "certificate": "Certificate"
+      },
+      "fields": {
+        "name": "Certificate name",
+        "issuer": "Issuer",
+        "year": "Year",
+        "sortOrder": "Order number"
+      },
+      "hints": {
+        "year": "Four-digit year.",
+        "sortOrder": "Smaller numbers appear first."
+      }
     },
     "projects": {
       "title": "Projects",
       "text": "The projects in your portfolio. Each shows on the Projects page and on its own page.",
       "new": "New project",
       "featuredPill": "On home page",
-      "empty": { "title": "No projects yet", "text": "Add your first project; it shows on the site right away." },
+      "empty": {
+        "title": "No projects yet",
+        "text": "Add your first project; it shows on the site right away."
+      },
       "deleteConfirm": "The project {name} will be deleted. This cannot be undone. Continue?",
       "sections": {
         "content": "Content",
@@ -245,7 +266,10 @@
       "new": "New post",
       "published": "Published",
       "draft": "Draft",
-      "empty": { "title": "No posts yet", "text": "Save your first post as a draft and publish it when it is ready." },
+      "empty": {
+        "title": "No posts yet",
+        "text": "Save your first post as a draft and publish it when it is ready."
+      },
       "missing": {
         "title": "The blog table has not been created yet",
         "text": "To add posts, run the Blog section of supabase/schema.sql once in the Supabase SQL Editor."

@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Close, Menu } from "@/components/ui/Icons";
 
 const items = [
+  { key: "home", href: "/" },
   { key: "about", href: "/about" },
   { key: "experience", href: "/experience" },
   { key: "projects", href: "/projects" },
-  { key: "certificates", href: "/certificates" },
   { key: "blog", href: "/blog" },
+  { key: "certificates", href: "/certificates" },
   { key: "contact", href: "/contact" },
 ] as const;
 
@@ -30,9 +30,10 @@ export function SiteHeader({ name }: { name: string }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (href: string) =>
-    `rounded-full px-3.5 py-2 text-base font-medium transition-colors hover:text-accent ${
+    `rounded-full px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
       isActive(href) ? "bg-accent-soft text-accent" : "text-muted"
     }`;
 
@@ -54,23 +55,21 @@ export function SiteHeader({ name }: { name: string }) {
           {name}
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {items.map((item) => (
-            <li key={item.key}>
-              <Link
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={linkClass(item.href)}
-              >
-                {t(item.key)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 lg:gap-4">
+          <ul className="hidden items-center gap-1 lg:flex">
+            {items.map((item) => (
+              <li key={item.key}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={linkClass(item.href)}
+                >
+                  {t(item.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <LocaleSwitcher />
-          <ThemeToggle />
           <button
             type="button"
             aria-expanded={open}
