@@ -1,106 +1,298 @@
 {
   "nav": {
     "label": "Main menu",
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "home": "Home",
+    "about": "About",
+    "experience": "Experience",
     "projects": "Projects",
-    "about": "About"
+    "certificates": "Certificates",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "locale": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "tagline": "I build AI-powered software.",
+    "nav": "Footer menu",
+    "rights": "© {year} {name}"
+  },
+  "hero": {
+    "ctaContact": "Get in touch",
+    "ctaBlog": "Read the blog"
   },
   "home": {
-    "projects": "Projects",
     "metaTitle": "Home",
-    "metaDescription": "Portfolio of Furkan Çelik, software and AI engineer."
-  },
-  "projects": {
-    "title": "Projects",
-    "empty": "No projects have been added yet.",
-    "metaDescription": "All my projects: web, AI and data science work."
-  },
-  "projectDetail": {
-    "tech": "Technologies used",
-    "links": "Links",
-    "back": "All projects"
+    "metaDescription": "Portfolio of Furkan Çelik, software and AI engineer: projects, experience and writing."
   },
   "about": {
     "title": "About",
+    "metaDescription": "A short summary and skills of Furkan Çelik.",
     "skills": "Skills",
-    "metaDescription": "Furkan Çelik's background, skills and work.",
-    "experience": "Experience",
-    "certificates": "Certificates",
-    "noCertificates": "No certificates have been added yet."
+    "toExperience": "See my experience",
+    "toProjects": "See my projects"
+  },
+  "experience": {
+    "title": "Experience",
+    "lede": "Where I have worked and what I did there.",
+    "metaDescription": "Work experience of Furkan Çelik.",
+    "empty": "No experience added yet."
+  },
+  "projects": {
+    "title": "Projects",
+    "lede": "Work I have done in AI, data and software.",
+    "metaDescription": "Projects by Furkan Çelik: AI, data science and software work.",
+    "empty": "No projects added yet."
+  },
+  "projectDetail": {
+    "tech": "Technologies used",
+    "back": "All projects"
+  },
+  "certificates": {
+    "title": "Certificates",
+    "lede": "Courses I completed and certificates I earned.",
+    "metaDescription": "Certificates of Furkan Çelik.",
+    "empty": "No certificates added yet."
+  },
+  "blog": {
+    "title": "Blog",
+    "lede": "Writing about the work I do and what I learn.",
+    "metaDescription": "Posts by Furkan Çelik on AI and software.",
+    "empty": "No posts published yet.",
+    "minRead": "{minutes} min read",
+    "back": "All posts"
   },
   "contact": {
     "title": "Contact",
-    "text": "Get in touch about projects or collaboration."
+    "lede": "Write to me about a project, a collaboration or a quick question.",
+    "metaDescription": "Get in touch with Furkan Çelik.",
+    "closing": "Got a project or an idea? Write to me.",
+    "allWays": "Other ways"
   },
   "admin": {
     "title": "Admin panel",
-    "notConfigured": "Supabase is not configured. Fill in .env.local.",
+    "brand": "Admin",
+    "notConfigured": "The Supabase connection is not configured. Fill in .env.local.",
     "signOut": "Sign out",
+    "viewSite": "Open site",
+    "nav": {
+      "overview": "Overview",
+      "profile": "Profile",
+      "experience": "Experience",
+      "certificates": "Certificates",
+      "projects": "Projects",
+      "posts": "Blog posts"
+    },
+    "menu": {
+      "label": "Admin menu",
+      "open": "Open menu",
+      "close": "Close menu"
+    },
     "login": {
+      "title": "Admin sign-in",
+      "text": "Only the site owner can sign in.",
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "error": "Sign-in failed. Check your details."
+      "pending": "Signing in",
+      "error": "Could not sign in. Check your email and password."
     },
-    "profile": {
-      "heading": "Profile",
-      "name": "Full name",
-      "titleTr": "Title (TR)",
-      "titleEn": "Title (EN)",
-      "introTr": "Intro (TR)",
-      "introEn": "Intro (EN)",
-      "summaryTr": "About (TR)",
-      "summaryEn": "About (EN)",
-      "email": "Email",
-      "socials": "Social accounts",
-      "socialsHelp": "One account per line: label|url",
-      "skills": "Skills",
-      "skillsHelp": "Separate with commas",
-      "save": "Save profile"
+    "forbidden": {
+      "title": "This account is not an admin",
+      "text": "You are signed in as {email}, but this account has no admin access. Sign out and try again with the admin account."
     },
-    "projects": {
-      "heading": "Projects",
-      "empty": "No projects yet.",
+    "overview": {
+      "title": "Overview",
+      "text": "A summary of the content on the site. Open a section from the menu to edit it.",
+      "drafts": "{count, plural, one {# draft} other {# drafts}}",
+      "postsMissing": "The blog table has not been created yet. Once the Blog section of supabase/schema.sql is run, you can add posts.",
+      "recentPosts": "Recent blog posts",
+      "noPosts": "No posts yet."
+    },
+    "common": {
+      "save": "Save",
+      "saving": "Saving",
+      "saved": "Saved",
+      "created": "Created. You can keep editing if you like.",
+      "deleted": "Deleted",
       "edit": "Edit",
       "delete": "Delete",
-      "new": "New project",
-      "editing": "Editing",
-      "slug": "Short name (URL)",
-      "slugHelp": "Lowercase letters, numbers and hyphens. Cannot be changed later.",
-      "titleTr": "Title (TR)",
-      "titleEn": "Title (EN)",
-      "descriptionTr": "Description (TR)",
-      "descriptionEn": "Description (EN)",
-      "tech": "Technologies",
-      "techHelp": "Separate with commas",
-      "links": "Links",
-      "linksHelp": "One link per line: label|https://...",
-      "featured": "Feature on the home page",
-      "save": "Save project"
+      "back": "Back to list",
+      "optional": "optional",
+      "preview": "Preview",
+      "previewEmpty": "Your text appears here as you type."
+    },
+    "errors": {
+      "fixErrors": "Not saved. Fix the marked fields and try again.",
+      "unauthorized": "You need to be signed in as admin for this. Refresh the page and sign in again.",
+      "saveFailed": "Could not save. Check your connection and try again.",
+      "required": "This field cannot be empty.",
+      "email": "Enter a valid email address.",
+      "url": "Enter an address starting with https:// or a site path starting with /.",
+      "slug": "Use only lowercase letters, digits and hyphens. Example: my-first-post",
+      "slugTaken": "This short name is already used. Pick another one.",
+      "year": "Enter a four-digit year. Example: 2026",
+      "number": "Enter a whole number.",
+      "date": "Pick a valid date.",
+      "linkFormat": "Each line must look like label|https://address.",
+      "linesMismatch": "Turkish and English must have the same number of lines.",
+      "altRequired": "An image needs a description too."
+    },
+    "profile": {
+      "title": "Profile",
+      "text": "The details shown on the home, About and Contact pages.",
+      "sections": {
+        "identity": "Identity",
+        "texts": "Texts",
+        "links": "Links and skills"
+      },
+      "fields": {
+        "name": "Full name",
+        "title": "Job title",
+        "email": "Email",
+        "intro": "Short intro",
+        "summary": "About text",
+        "socials": "Social accounts",
+        "skills": "Skills"
+      },
+      "hints": {
+        "intro": "Shown in the answer box on the home page. One or two sentences are enough.",
+        "summary": "The main text of the About page.",
+        "socials": "One account per line: label|https://address",
+        "skills": "Separate with commas. Example: Python, SQL, RAG"
+      }
     },
     "experience": {
-      "heading": "Experience",
-      "empty": "No experience yet.",
-      "delete": "Delete",
-      "add": "Add experience",
-      "role": "Role",
-      "company": "Company",
-      "periodTr": "Period (TR)",
-      "periodEn": "Period (EN)",
-      "highlightsTr": "Highlights (TR)",
-      "highlightsEn": "Highlights (EN)",
-      "highlightsHelp": "One highlight per line. TR and EN must match in order.",
-      "sortOrder": "Order"
+      "title": "Experience",
+      "text": "Places you have worked. Listed by order number.",
+      "new": "New experience",
+      "empty": {
+        "title": "No experience yet",
+        "text": "Add your first job; it appears as a timeline on the Experience page."
+      },
+      "deleteConfirm": "The experience {name} will be deleted. This cannot be undone. Continue?",
+      "sections": {
+        "job": "Job",
+        "highlights": "What you did",
+        "highlightsText": "One item per line. Turkish and English must have the same number of lines, in the same order.",
+        "order": "Order"
+      },
+      "fields": {
+        "role": "Role",
+        "company": "Company",
+        "period": "Period",
+        "highlights": "Items",
+        "sortOrder": "Order number"
+      },
+      "hints": {
+        "period": "Example: June 2023 – December 2023",
+        "sortOrder": "Smaller numbers appear first."
+      }
     },
     "certificates": {
-      "heading": "Certificates",
-      "empty": "No certificates yet.",
-      "delete": "Delete",
-      "add": "Add certificate",
-      "name": "Name",
-      "issuer": "Issuer",
-      "year": "Year",
-      "sortOrder": "Order"
+      "title": "Certificates",
+      "text": "Certificates you earned. Listed by order number.",
+      "new": "New certificate",
+      "empty": {
+        "title": "No certificates yet",
+        "text": "Add your first certificate; it appears on the Certificates page."
+      },
+      "deleteConfirm": "The certificate {name} will be deleted. This cannot be undone. Continue?",
+      "sections": {
+        "certificate": "Certificate"
+      },
+      "fields": {
+        "name": "Certificate name",
+        "issuer": "Issuer",
+        "year": "Year",
+        "sortOrder": "Order number"
+      },
+      "hints": {
+        "year": "Four-digit year.",
+        "sortOrder": "Smaller numbers appear first."
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "text": "The projects in your portfolio. Each shows on the Projects page and on its own page.",
+      "new": "New project",
+      "featuredPill": "On home page",
+      "empty": {
+        "title": "No projects yet",
+        "text": "Add your first project; it shows on the site right away."
+      },
+      "deleteConfirm": "The project {name} will be deleted. This cannot be undone. Continue?",
+      "sections": {
+        "content": "Content",
+        "details": "Details",
+        "image": "Image",
+        "imageText": "The image is optional. Enter an address (https://...) or a file path on the site (/image.png)."
+      },
+      "fields": {
+        "slug": "Short name (shown in the address)",
+        "title": "Title",
+        "description": "Description",
+        "tech": "Technologies",
+        "links": "Links",
+        "featured": "Feature on the home page",
+        "sortOrder": "Order number",
+        "imageSrc": "Image address",
+        "imageAlt": "Image description"
+      },
+      "hints": {
+        "slug": "Lowercase letters, digits and hyphens. Cannot be changed after saving. Example: hotel-assistant",
+        "description": "Two or three sentences: what the project does and what you did.",
+        "tech": "Separate with commas. Example: Python, FastAPI, Redis",
+        "links": "One link per line: label|https://address. The first link becomes the main button.",
+        "featured": "If checked, it joins the selected projects list on the home page.",
+        "sortOrder": "Smaller numbers appear first.",
+        "imageAlt": "A short description for visitors who cannot see the image."
+      }
+    },
+    "posts": {
+      "title": "Blog posts",
+      "text": "Posts are written in Markdown. Only published ones appear on the site.",
+      "new": "New post",
+      "published": "Published",
+      "draft": "Draft",
+      "empty": {
+        "title": "No posts yet",
+        "text": "Save your first post as a draft and publish it when it is ready."
+      },
+      "missing": {
+        "title": "The blog table has not been created yet",
+        "text": "To add posts, run the Blog section of supabase/schema.sql once in the Supabase SQL Editor."
+      },
+      "deleteConfirm": "The post {name} will be deleted. This cannot be undone. Continue?",
+      "sections": {
+        "intro": "Title and summary",
+        "body": "Post",
+        "bodyText": "Use Markdown: ## heading, **bold**, *italic*, - list, [link](https://address), `code`. The preview updates as you type.",
+        "cover": "Cover image",
+        "coverText": "The cover is optional. Enter an image address, or leave it empty.",
+        "publishing": "Publishing"
+      },
+      "fields": {
+        "slug": "Short name (shown in the address)",
+        "title": "Title",
+        "excerpt": "Summary",
+        "content": "Content",
+        "coverSrc": "Cover image address",
+        "coverAlt": "Cover description",
+        "published": "Publish",
+        "publishedAt": "Publish date"
+      },
+      "hints": {
+        "slug": "Lowercase letters, digits and hyphens. Cannot be changed after saving. Example: what-is-rag",
+        "excerpt": "One or two sentences shown in the list and in search results.",
+        "published": "If unchecked, the post stays a draft and is hidden from the site.",
+        "coverAlt": "A short description for visitors who cannot see the image."
+      }
     }
   }
 }

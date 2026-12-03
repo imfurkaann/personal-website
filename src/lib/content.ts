@@ -7,6 +7,7 @@ import {
   type Localized,
 } from "@/content/profile";
 import { projects as fallbackProjects, type Project } from "@/content/projects";
+import { samplePosts, type Post } from "@/content/posts";
 
 // Veritabanı yoksa (yerel geliştirme, ilk kurulum) repodaki içerik kullanılır.
 
@@ -144,4 +145,58 @@ export async function getProjects(): Promise<Project[]> {
 export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
   const projects = await getProjects();
   return projects.find((p) => p.slug === slug);
+}
+
+export type PostRow = {
+  slug: string;
+  title_tr: string;
+  title_en: string;
+  excerpt_tr: string;
+  excerpt_en: string;
+  content_tr: string;
+  content_en: string;
+  cover_src: string | null;
+  cover_alt_tr: string | null;
+  cover_alt_en: string | null;
+  published: boolean;
+  published_at: string;
+};
+
+export function toPost(r: PostRow): Post {
+  return {
+    slug: r.slug,
+    title: { tr: r.title_tr, en: r.title_en },
+    excerpt: { tr: r.excerpt_tr, en: r.excerpt_en },
+    content: { tr: r.content_tr, en: r.content_en },
+    cover: r.cover_src
+      ? {
+          src: r.cover_src,
+          alt: { tr: r.cover_alt_tr ?? "", en: r.cover_alt_en ?? "" },
+        }
+      : undefined,
+    published: r.published,
+    publishedAt: r.published_at,
+  };
+}
+
+// Yayımlanmış yazılar, yeniden eskiye. `posts` tablosu henüz yoksa canlıda boş liste,
+// geliştirmede yer tutucu yazı döner.
+export async function getPosts(): Promise<Post[]> {
+  if (!supabaseConfigured) return samplePosts;
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("published", true)
+    .order("published_at", { ascending: false });
+  if (error) {
+    console.error("[content] posts:", error.message);
+    return process.env.NODE_ENV === "production" ? [] : samplePosts;
+  }
+  return (data as PostRow[]).map(toPost);
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | undefined> {
+  const posts = await getPosts();
+  return posts.find((p) => p.slug === slug);
 }
