@@ -59,6 +59,13 @@ src/
 - Hedef: Lighthouse'ta dört başlıkta 95 ve üzeri.
 - Yeni bağımlılık eklemeden önce nedenini söyle ve onay al.
 
+## Token tasarrufu
+
+- Yanıtlar kısadır: ne değişti ve hangi komut ne sonuç verdi. Kodu yanıtta tekrar etme, değişmeyen dosyayı yeniden yazma.
+- Yalnızca işle ilgili dosyaları oku; `node_modules`, `.next` ve kilit dosyalarını okuma.
+- Bir işi tek seferde ve en küçük değişiklikle bitir; istenmeyen özellik, soyutlama ya da yeniden düzenleme ekleme.
+- Alt ajan yalnızca kullanıcı isterse kullanılır.
+
 ## İçerik
 
 - Kişisel bilgi (ad, iş geçmişi, proje ayrıntısı, bağlantı) uydurulmaz. Eksikse kullanıcıya sor, yer tutucuyu `TODO` ile işaretle.
