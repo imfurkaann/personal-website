@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@/lib/i18n/navigation";
+import { SectionLink } from "./SectionLink";
 
 type Props = {
   href: string;
@@ -17,6 +18,13 @@ const variants = {
 
 export function ButtonLink({ href, children, variant = "primary", external }: Props) {
   const className = `${base} ${variants[variant]}`;
+  if (href.startsWith("#")) {
+    return (
+      <SectionLink id={href.slice(1)} className={className}>
+        {children}
+      </SectionLink>
+    );
+  }
   if (external || /^(https?:|mailto:)/.test(href)) {
     return (
       <a

@@ -3,22 +3,28 @@ import { LOCALE_COOKIE, isLocale } from "@/lib/i18n/routing";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { refreshSession } from "@/lib/supabase/middleware";
 
-// Eski adresler: /tr/about gibi dil önekli ya da kaldırılmış sayfalar temiz adrese yönlenir.
-const renamed: Record<string, string> = {
-  about: "hakkimda",
-  experience: "deneyim",
-  contact: "iletisim",
-};
-const removed = new Set(["projects", "certificates"]);
+// Tek sayfa yapısı: eski dil önekli ve bölüm adresleri ana sayfaya yönlenir.
+// Yazı sayfaları (/blog/yazi-adi) ve /admin olduğu gibi kalır.
+const home = new Set([
+  "about",
+  "experience",
+  "contact",
+  "hakkimda",
+  "deneyim",
+  "iletisim",
+  "projects",
+  "certificates",
+]);
 
 function cleanPath(pathname: string): string {
   const [first, ...rest] = pathname.split("/").filter(Boolean);
   if (!first) return "/";
   if (first === "admin") {
-    return removed.has(rest[0]) ? "/admin" : pathname;
+    return rest[0] === "projects" || rest[0] === "certificates" ? "/admin" : pathname;
   }
-  if (removed.has(first)) return "/";
-  return `/${[renamed[first] ?? first, ...rest].join("/")}`;
+  if (home.has(first)) return "/";
+  if (first === "blog" && rest.length === 0) return "/";
+  return pathname;
 }
 
 export default async function proxy(request: NextRequest) {

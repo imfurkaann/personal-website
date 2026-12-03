@@ -30,21 +30,16 @@
   },
   "about": {
     "title": "About",
-    "metaDescription": "A short summary and skills of Furkan Çelik.",
-    "skills": "Skills",
-    "toExperience": "See my experience",
-    "toContact": "Write to me"
+    "skills": "Skills"
   },
   "experience": {
     "title": "Experience",
     "lede": "Where I have worked and what I did there.",
-    "metaDescription": "Work experience of Furkan Çelik.",
     "empty": "No experience added yet."
   },
   "blog": {
     "title": "Blog",
     "lede": "Writing about the work I do and what I learn.",
-    "metaDescription": "Posts by Furkan Çelik on AI and software.",
     "empty": "No posts published yet.",
     "minRead": "{minutes} min read",
     "back": "All posts"
@@ -52,7 +47,6 @@
   "contact": {
     "title": "Contact",
     "lede": "Write to me about a project, a collaboration or a quick question. Fill in the form below or email me directly.",
-    "metaDescription": "Get in touch with Furkan Çelik.",
     "emailTitle": "Email",
     "emailText": "This is the most direct way. You can also copy the address and write from your own email app.",
     "copy": "Copy address",

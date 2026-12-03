@@ -6,7 +6,7 @@ Bir yazılımcının kişisel sitesi: kendini tanıtır, portföy projelerini g�
 
 - Next.js (App Router) + TypeScript (strict) + Tailwind CSS
 - Varsayılan olarak Server Component; `"use client"` yalnızca etkileşim gereken en küçük bileşende
-- İki dil: Türkçe ve İngilizce (`next-intl`; URL'de dil öneki yok: `/hakkimda`, `/deneyim`, `/blog`, `/iletisim`; dil `NEXT_LOCALE` çerezinde, varsayılan `tr`)
+- İki dil: Türkçe ve İngilizce (`next-intl`; URL'de dil öneki yok; dil `NEXT_LOCALE` çerezinde, varsayılan `tr`)
 - İçerik Supabase'de tutulur ve `/admin` paneli ile yönetilir. Supabase yapılandırılmamışsa `content/` altındaki veri kullanılır
 - Yayın: Vercel (GitHub'a push ile otomatik)
 
@@ -24,7 +24,7 @@ Bir işi bitmiş saymadan önce `npm run lint` ve `npm run build` hatasız geçm
 
 ```
 src/
-  app/                   sayfalar: ana sayfa, hakkimda, deneyim, blog, iletisim, admin
+  app/                   tek sayfa (hero, hakkımda, deneyim, blog, iletişim bölümleri; adres hep `/`), blog/[slug] yazı sayfası, admin
   components/ui/         genel parçalar (Button, Card, Tag): iş mantığı içermez
   components/sections/   sayfa bölümleri (Hero, ProjectGrid, Contact)
   content/profile.ts     ad, unvan, sosyal bağlantılar, yetenekler

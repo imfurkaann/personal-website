@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/lib/i18n/navigation";
+import { ScrollTop } from "@/components/ui/ScrollTop";
+import { SectionLink } from "@/components/ui/SectionLink";
 import { ArrowLeft } from "@/components/ui/Icons";
 import { getPostBySlug, getPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -39,13 +40,14 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="wrap pt-12 pb-section sm:pt-16">
-      <Link
-        href="/blog"
+      <ScrollTop />
+      <SectionLink
+        id="blog"
         className="mb-10 inline-flex items-center gap-2 py-2 text-muted hover:text-accent-strong"
       >
         <ArrowLeft className="size-5" />
         {t("back")}
-      </Link>
+      </SectionLink>
 
       <header className="flex flex-col gap-6 pb-12">
         <p className="text-muted">

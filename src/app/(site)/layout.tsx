@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
-import { PageField } from "@/components/sections/HeroField";
+import { ParticleBackdrop } from "@/components/sections/ParticleBackdrop";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PageField />
+      <ParticleBackdrop />
       <Header />
       <main id="main">{children}</main>
       <Footer />

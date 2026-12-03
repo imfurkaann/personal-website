@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Renkler: "Sessiz Lüks" açık teması: keten, soluk okyanus mavisi ve zeytin yeşili. Saf beyaz ve siyah yok. */
+/* Renkler: "Sessiz Lüks" açık teması: açık kırık beyaz, soluk okyanus mavisi ve zeytin yeşili. Saf beyaz ve siyah yok. */
 :root {
-  --paper: #f4f2eb;
-  --surface: #eae6dc;
+  --paper: #f8f8f5;
+  --surface: #efefea;
   --ink: #2b3a42;
   --muted: #526068;
-  --line: #d9d2c5;
+  --line: #dddbd3;
   --accent: #6d7c66;
   --accent-strong: #5a6854;
-  --accent-ink: #f4f2eb;
-  --accent-soft: #e3e5d8;
+  --accent-ink: #f8f8f5;
+  --accent-soft: #e7eadf;
   --danger: #a33a32;
   --success: #4f6b4a;
 }
@@ -61,7 +61,8 @@
     background: var(--paper);
     color: var(--ink);
     color-scheme: light;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 4rem;
+    scroll-behavior: smooth;
   }
   body {
     font-family: var(--font-body);
