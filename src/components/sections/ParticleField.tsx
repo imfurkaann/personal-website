@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 // Ana sayfa kahramanı: Three.js ile çizilen parçacık alanı.
-// - Parçacıklar şeklin çizgisi boyunca sabit tempoda akar (kare, elips, sonsuzluk, üçgen).
+// - Parçacıklar şeklin çizgisi boyunca sabit tempoda akar (kare, elips, sonsuzluk, üçgen, altıgen, düğüm, yıldız, gül).
 // - Belirli aralıklarla bir şekilden sıradakine, dağılmadan, yol üzerinde kayarak geçer.
 // - İmleç parçacıkları yavaşça ve küçük bir alanda iter; hızlı hareket alanı hafifçe karıştırır.
 // - Mobilde nokta sayısı düşer; hareket azaltma açıkken tek kare çizilir;
@@ -13,7 +13,7 @@ import * as THREE from "three";
 const vertexSource = `
 attribute float aSeed;
 uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB;
-uniform vec2 uExtent, uMouse;
+uniform vec2 uExtent, uMouse, uTextHalf;
 varying float vA;
 varying vec3 vCol;
 
@@ -69,18 +69,23 @@ vec3 noise3(vec3 p){
   return vec3(snoise(p), snoise(p + vec3(31.4, 7.7, 11.3)), snoise(p + vec3(5.2, 19.1, 23.9)));
 }
 
+// Düzgün çokgen ya da yıldız: n köşe, a0 ilk köşenin açısı, inner iç köşe yarıçapı (1 = düz çokgen).
+// Köşeler saat yönünde sıralanır; s yol üzerindeki konumdur (0..1).
+vec2 poly(float n, float s, float a0, float r, float inner){
+  float cnt = inner < 0.999 ? n * 2.0 : n;
+  float e = floor(s * cnt);
+  float f = fract(s * cnt);
+  float e2 = e + 1.0;
+  float ra = (inner < 0.999 && mod(e, 2.0) > 0.5) ? inner : 1.0;
+  float rb = (inner < 0.999 && mod(e2, 2.0) > 0.5) ? inner : 1.0;
+  float aa = a0 - e * 6.28318 / cnt;
+  float ab = a0 - e2 * 6.28318 / cnt;
+  return mix(vec2(cos(aa), sin(aa)) * ra, vec2(cos(ab), sin(ab)) * rb, f) * r;
+}
+
 // Şekiller kapalı yollardır: s (0..1) yol üzerindeki konumdur. Birimler ekran yüksekliğinin yarısıdır.
 vec2 shp(float id, float s){
-  if (id < 0.5) {
-    // Kare: sol üstten sağ üste, sağ alta, sol alta, tekrar sol üste (saat yönü).
-    float e = floor(s * 4.0);
-    float f = fract(s * 4.0);
-    vec2 a = vec2(-1.0, 1.0), b = vec2(1.0, 1.0);
-    if (e > 2.5) { a = vec2(-1.0, -1.0); b = vec2(-1.0, 1.0); }
-    else if (e > 1.5) { a = vec2(1.0, -1.0); b = vec2(-1.0, -1.0); }
-    else if (e > 0.5) { a = vec2(1.0, 1.0); b = vec2(1.0, -1.0); }
-    return mix(a, b, f) * vec2(1.4, 0.9);
-  }
+  if (id < 0.5) return poly(4.0, s, 2.356, 1.4142, 1.0) * vec2(1.4, 0.9); // kare: sol üstten sağ üste, sağ alta, sol alta
   if (id < 1.5) {
     // Elips: saat yönünün tersi; üstte sağdan sola akar.
     float a = 2.356 + s * 6.28318;
@@ -92,13 +97,18 @@ vec2 shp(float id, float s){
     float den = 1.0 + sin(t) * sin(t);
     return vec2(cos(t) / den * 1.5, sin(t) * cos(t) / den * 1.95);
   }
-  // Üçgen: tepeden sağ alta, sol alta, tekrar tepeye.
-  float e = floor(s * 3.0);
-  float f = fract(s * 3.0);
-  vec2 a = vec2(0.0, 1.0), b = vec2(1.5, -0.85);
-  if (e > 1.5) { a = vec2(-1.5, -0.85); b = vec2(0.0, 1.0); }
-  else if (e > 0.5) { a = vec2(1.5, -0.85); b = vec2(-1.5, -0.85); }
-  return mix(a, b, f);
+  if (id < 3.5) return poly(3.0, s, 1.5708, 1.0, 1.0) * vec2(1.6, 1.0);        // üçgen
+  if (id < 4.5) return poly(6.0, s, 2.618, 1.0, 1.0) * vec2(1.45, 0.95);       // altıgen
+  if (id < 5.5) {
+    // Lissajous düğümü.
+    float t = s * 6.28318;
+    return vec2(sin(3.0 * t + 1.5708) * 1.55, sin(2.0 * t) * 0.95);
+  }
+  if (id < 6.5) return poly(5.0, s, 1.5708, 1.0, 0.42) * vec2(1.2, 1.0);       // yıldız
+  // Üç yapraklı gül.
+  float th = s * 3.14159;
+  float r = cos(3.0 * th);
+  return vec2(r * cos(th) * 1.5, r * sin(th) * 1.05);
 }
 
 // Yolda tam tur süresi (saniye).
@@ -106,6 +116,10 @@ float period(float id){
   if (id < 0.5) return 16.0;
   if (id < 1.5) return 12.0;
   if (id < 2.5) return 15.0;
+  if (id < 3.5) return 14.0;
+  if (id < 4.5) return 16.0;
+  if (id < 5.5) return 18.0;
+  if (id < 6.5) return 15.0;
   return 14.0;
 }
 
@@ -132,11 +146,20 @@ void main(){
 
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = max(1.5, uPointScale * (0.7 + 0.9 * aSeed) / -mv.z);
+  gl_PointSize = max(2.0, uPointScale * (0.8 + 1.0 * aSeed) / -mv.z);
 
-  vA = clamp(0.6 + wp.z / uExtent.y * 1.5, 0.3, 1.0);
-  float tone = clamp(fract(aSeed * 7.0) * 0.7 + q.x * 0.1 + 0.15, 0.0, 1.0);
-  vCol = mix(vec3(0.0, 0.30, 0.65), vec3(0.02, 0.60, 0.74), tone);
+  // Yazı bloğunun arkasında opaklık 0.45'e iner; dışında daha belirgindir.
+  vec2 ad = abs(wp.xy);
+  float onText = (1.0 - smoothstep(uTextHalf.x * 0.9, uTextHalf.x * 1.2, ad.x))
+               * (1.0 - smoothstep(uTextHalf.y * 0.9, uTextHalf.y * 1.2, ad.y));
+  vA = clamp(0.85 + wp.z / uExtent.y * 1.2, 0.6, 1.0) * mix(1.0, 0.45, onText);
+  // Soluk okyanus mavisi ile keten yeşili arasında geçiş; arada az sayıda kum beji nokta.
+  float tone = clamp(position.z + 0.5 + sin(q.x * 2.5 + uTime * 0.3) * 0.15, 0.0, 1.0);
+  vec3 ocean = vec3(0.20, 0.298, 0.376);
+  vec3 olive = vec3(0.427, 0.486, 0.40);
+  vec3 sand = vec3(0.851, 0.824, 0.773);
+  vCol = mix(ocean, olive, smoothstep(0.1, 0.9, tone));
+  vCol = mix(vCol, sand, step(0.93, fract(aSeed * 191.7)));
 }
 `;
 
@@ -155,11 +178,11 @@ void main(){
 const TAU = Math.PI * 2;
 const FOV = 40;
 const CAM_Z = 4.2;
-const POINT_WORLD_SIZE = 0.016;
+const POINT_WORLD_SIZE = 0.022;
 const HOLD_SECONDS = 5;
 const MORPH_SECONDS = 3;
 
-const SHAPE_COUNT = 4; // kare, elips, sonsuzluk, üçgen (shader içinde tanımlı)
+const SHAPE_COUNT = 8; // kare, elips, sonsuzluk, üçgen, altıgen, Lissajous düğümü, yıldız, gül (shader içinde tanımlı)
 
 export default function ParticleField() {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -212,6 +235,7 @@ export default function ParticleField() {
       uIdB: { value: 1 },
       uExtent: { value: new THREE.Vector2(1, 1) },
       uMouse: { value: new THREE.Vector2(0, 0) },
+      uTextHalf: { value: new THREE.Vector2(1, 1) },
     };
     const material = new THREE.ShaderMaterial({
       vertexShader: vertexSource,
@@ -248,6 +272,11 @@ export default function ParticleField() {
       halfH = Math.tan(fovRad / 2) * CAM_Z;
       halfW = halfH * aspect;
       uniforms.uExtent.value.set(halfW * 0.88, halfH * 0.88);
+      // Ortadaki yazı bloğunun yaklaşık yarı boyutu (340 x 170 piksel) dünya birimine çevrilir.
+      uniforms.uTextHalf.value.set(
+        Math.min(340, width * 0.46) * (2 * halfW) / width,
+        170 * (2 * halfH) / height,
+      );
       uniforms.uPointScale.value =
         (POINT_WORLD_SIZE * renderer.domElement.height) / (2 * Math.tan(fovRad / 2));
     }

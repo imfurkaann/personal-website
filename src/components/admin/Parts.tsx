@@ -26,7 +26,7 @@ export function NewButton({ href, children }: { href: string; children: ReactNod
   return (
     <Link
       href={href}
-      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-accent-ink hover:opacity-90"
+      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-accent-ink hover:bg-accent-strong"
     >
       <Plus className="size-5" />
       {children}
@@ -69,7 +69,7 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
   return (
     <span
       className={`inline-flex rounded-full px-3 py-1 text-sm font-medium ${
-        tone === "accent" ? "bg-accent-soft text-accent" : "border border-line text-muted"
+        tone === "accent" ? "bg-accent-soft text-accent-strong" : "border border-line text-muted"
       }`}
     >
       {children}
@@ -98,14 +98,14 @@ export function ListRow({
         className="group flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-control border border-line bg-surface px-5 py-4 hover:border-accent"
       >
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate font-display text-xl font-semibold tracking-tight group-hover:text-accent">
+          <span className="truncate font-display text-xl font-semibold tracking-tight group-hover:text-accent-strong">
             {title}
           </span>
           {meta && <span className="truncate text-muted">{meta}</span>}
         </div>
         <div className="flex items-center gap-3">
           {pills}
-          <span className="font-medium text-accent">{editLabel}</span>
+          <span className="font-medium text-accent-strong">{editLabel}</span>
         </div>
       </Link>
     </li>

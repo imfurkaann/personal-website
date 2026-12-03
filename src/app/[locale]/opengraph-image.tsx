@@ -21,17 +21,17 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#f8fafc",
-          color: "#0f172a",
+          background: "#f4f2eb",
+          color: "#2b3a42",
         }}
       >
-        <div style={{ display: "flex", fontSize: 36, color: "#0066cc" }}>
+        <div style={{ display: "flex", fontSize: 36, color: "#6d7c66" }}>
           {profile.title[locale as Locale]}
         </div>
         <div style={{ display: "flex", fontSize: 120, fontWeight: 700, marginTop: 16 }}>
           {profile.name}
         </div>
-        <div style={{ display: "flex", fontSize: 32, color: "#475569", marginTop: 24 }}>
+        <div style={{ display: "flex", fontSize: 32, color: "#526068", marginTop: 24 }}>
           imfurkaann.com
         </div>
       </div>

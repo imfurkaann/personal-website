@@ -69,7 +69,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-accent-ink hover:opacity-90 disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-accent-ink hover:bg-accent-strong disabled:opacity-60"
       >
         {pending ? t("pending") : t("submit")}
       </button>

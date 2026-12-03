@@ -13,7 +13,7 @@ export function ExperienceTimeline({ items, locale }: { items: Experience[]; loc
           />
           <p className="text-muted">{item.period[locale]}</p>
           <h3 className="mt-1 text-2xl tracking-tight sm:text-3xl">{item.company}</h3>
-          <p className="font-medium text-accent">{item.role}</p>
+          <p className="font-medium text-accent-strong">{item.role}</p>
           <ul className="mt-4 flex max-w-2xl flex-col gap-2 text-muted">
             {item.highlights.map((h, i) => (
               <li key={i} className="flex gap-3">

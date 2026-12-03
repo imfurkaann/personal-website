@@ -61,7 +61,7 @@ export default async function AdminLayout({ children, params }: Props) {
           <HiddenLocale />
           <button
             type="submit"
-            className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-medium text-accent-ink hover:opacity-90"
+            className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-medium text-accent-ink hover:bg-accent-strong"
           >
             {t("signOut")}
           </button>

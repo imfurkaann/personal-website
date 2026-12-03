@@ -42,7 +42,7 @@ export default async function PostPage({ params }: Props) {
     <article className="wrap pt-12 pb-section sm:pt-16">
       <Link
         href="/blog"
-        className="mb-10 inline-flex items-center gap-2 py-2 text-muted hover:text-accent"
+        className="mb-10 inline-flex items-center gap-2 py-2 text-muted hover:text-accent-strong"
       >
         <ArrowLeft className="size-5" />
         {t("back")}

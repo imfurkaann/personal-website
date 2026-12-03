@@ -23,7 +23,7 @@ export async function PostList({ posts, locale }: { posts: Post[]; locale: Local
               </span>
             </p>
             <div className="flex flex-col gap-2 md:col-span-9">
-              <h2 className="text-2xl tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
+              <h2 className="text-2xl tracking-tight transition-colors group-hover:text-accent-strong sm:text-3xl">
                 {post.title[locale]}
               </h2>
               <p className="max-w-2xl text-muted">{post.excerpt[locale]}</p>

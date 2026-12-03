@@ -33,8 +33,8 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (href: string) =>
-    `rounded-full px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
-      isActive(href) ? "bg-accent-soft text-accent" : "text-muted"
+    `rounded-full px-3 py-2 text-sm font-medium transition-colors hover:text-accent-strong ${
+      isActive(href) ? "bg-accent-soft text-accent-strong" : "text-muted"
     }`;
 
   return (
@@ -46,7 +46,7 @@ export function SiteHeader() {
         {t("skip")}
       </a>
       <nav aria-label={t("label")} className="wrap flex h-16 items-center">
-        <div className="flex w-full items-center justify-end gap-3 lg:gap-5">
+        <div className="flex w-full items-center justify-end gap-3 lg:gap-6">
           <ul className="hidden items-center gap-1 lg:flex">
             {items.map((item) => (
               <li key={item.key}>
@@ -60,7 +60,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex items-center gap-2">
           <LocaleSwitcher />
           <button
             type="button"
@@ -68,7 +68,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-accent hover:text-accent lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-accent hover:text-accent-strong lg:hidden"
           >
             {open ? <Close /> : <Menu />}
           </button>
@@ -86,7 +86,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`block border-b border-line py-4 font-display text-2xl ${
-                    isActive(item.href) ? "text-accent" : "text-ink"
+                    isActive(item.href) ? "text-accent-strong" : "text-ink"
                   }`}
                 >
                   {t(item.key)}

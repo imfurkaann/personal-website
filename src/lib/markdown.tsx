@@ -41,7 +41,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
           <a
             key={key}
             href={href}
-            className="font-medium text-accent underline underline-offset-4"
+            className="font-medium text-accent-strong underline underline-offset-4"
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {link[1]}
@@ -169,7 +169,7 @@ export function Markdown({ source }: { source: string }) {
             return (
               <Tag
                 key={key}
-                className={`flex flex-col gap-2 pl-6 ${block.ordered ? "list-decimal" : "list-disc"} marker:text-accent`}
+                className={`flex flex-col gap-2 pl-6 ${block.ordered ? "list-decimal" : "list-disc"} marker:text-accent-strong`}
               >
                 {block.items.map((item, n) => (
                   <li key={`${key}-${n}`}>{inline(item, `${key}-${n}`)}</li>

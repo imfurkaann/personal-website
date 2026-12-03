@@ -17,7 +17,7 @@ export async function AdminShell({ email, children }: { email: string; children:
       </div>
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center gap-2 rounded-control text-muted hover:text-accent"
+        className="inline-flex min-h-11 items-center gap-2 rounded-control text-muted hover:text-accent-strong"
       >
         {t("viewSite")}
         <ArrowUpRight className="size-4" />
@@ -29,7 +29,7 @@ export async function AdminShell({ email, children }: { email: string; children:
         <HiddenLocale />
         <button
           type="submit"
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line font-medium hover:border-accent hover:text-accent"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line font-medium hover:border-accent hover:text-accent-strong"
         >
           {t("signOut")}
         </button>

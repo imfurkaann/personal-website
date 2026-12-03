@@ -33,7 +33,7 @@ function FieldFrame({ meta, children }: { meta: Meta; children: ReactNode }) {
       <label htmlFor={meta.id} className="flex flex-wrap items-center gap-x-2 font-medium">
         {meta.label}
         {meta.badge && (
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent-strong">
             {meta.badge}
           </span>
         )}

@@ -36,7 +36,7 @@ export function AdminNav({ footer }: { footer: ReactNode }) {
           aria-controls="admin-menu"
           aria-label={open ? t("menu.close") : t("menu.open")}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-accent hover:text-accent lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-accent hover:text-accent-strong lg:hidden"
         >
           {open ? <Close /> : <Menu />}
         </button>
@@ -56,7 +56,7 @@ export function AdminNav({ footer }: { footer: ReactNode }) {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`flex min-h-11 items-center rounded-control px-3 text-base font-medium ${
                     isActive(item.href)
-                      ? "bg-accent-soft text-accent"
+                      ? "bg-accent-soft text-accent-strong"
                       : "text-muted hover:bg-paper hover:text-ink"
                   }`}
                 >

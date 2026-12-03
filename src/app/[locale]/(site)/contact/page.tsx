@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: Props) {
       <div className="wrap flex flex-col gap-12">
         <a
           href={`mailto:${profile.email}`}
-          className="font-display text-3xl font-semibold tracking-tight text-accent underline decoration-line underline-offset-8 hover:decoration-accent sm:text-5xl"
+          className="font-display text-3xl font-semibold tracking-tight text-accent-strong underline decoration-line underline-offset-8 hover:decoration-accent sm:text-5xl"
         >
           {profile.email}
         </a>
@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: Props) {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between py-6 text-2xl tracking-tight hover:text-accent"
+                className="group flex items-center justify-between py-6 text-2xl tracking-tight hover:text-accent-strong"
               >
                 <span className="font-display">{s.label}</span>
                 <ArrowUpRight className="size-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />

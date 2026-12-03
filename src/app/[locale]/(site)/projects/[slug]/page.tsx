@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: Props) {
     <article className="wrap pt-12 sm:pt-16">
       <Link
         href="/projects"
-        className="mb-10 inline-flex items-center gap-2 py-2 text-muted hover:text-accent"
+        className="mb-10 inline-flex items-center gap-2 py-2 text-muted hover:text-accent-strong"
       >
         <ArrowLeft className="size-5" />
         {t("back")}

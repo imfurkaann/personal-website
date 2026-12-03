@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
-/* Renkler: yalnızca açık, kurumsal tema. */
+/* Renkler: "Sessiz Lüks" açık teması: keten, soluk okyanus mavisi ve zeytin yeşili. Saf beyaz ve siyah yok. */
 :root {
-  --paper: #f8fafc;
-  --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --accent: #0066cc;
-  --accent-ink: #ffffff;
-  --accent-soft: #e0f2fe;
-  --danger: #b91c1c;
-  --success: #15803d;
+  --paper: #f4f2eb;
+  --surface: #eae6dc;
+  --ink: #2b3a42;
+  --muted: #526068;
+  --line: #d9d2c5;
+  --accent: #6d7c66;
+  --accent-strong: #5a6854;
+  --accent-ink: #f4f2eb;
+  --accent-soft: #e3e5d8;
+  --danger: #a33a32;
+  --success: #4f6b4a;
 }
 
 @theme inline {
@@ -21,6 +22,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);

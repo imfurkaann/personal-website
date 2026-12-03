@@ -64,11 +64,11 @@ export function EntityForm({ entity, action, initial, hidden, backHref, children
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-base font-medium text-accent-ink hover:opacity-90 disabled:opacity-60"
+            className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-base font-medium text-accent-ink hover:bg-accent-strong disabled:opacity-60"
           >
             {pending ? t("common.saving") : t("common.save")}
           </button>
-          <Link href={backHref} className="inline-flex min-h-12 items-center px-2 text-muted hover:text-accent">
+          <Link href={backHref} className="inline-flex min-h-12 items-center px-2 text-muted hover:text-accent-strong">
             {t("common.back")}
           </Link>
           <p role="status" className="inline-flex items-center gap-2 text-success">

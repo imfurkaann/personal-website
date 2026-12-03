@@ -11,8 +11,8 @@ type Props = {
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-colors";
 const variants = {
-  primary: "bg-accent text-accent-ink hover:opacity-90",
-  secondary: "border border-line text-ink hover:border-accent hover:text-accent",
+  primary: "bg-accent text-accent-ink hover:bg-accent-strong",
+  secondary: "border border-line bg-paper text-ink hover:border-accent hover:text-accent-strong",
 };
 
 export function ButtonLink({ href, children, variant = "primary", external }: Props) {

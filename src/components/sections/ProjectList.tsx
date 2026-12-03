@@ -34,13 +34,13 @@ export function ProjectCards({ projects, locale }: { projects: Project[]; locale
             ) : (
               <div
                 aria-hidden="true"
-                className="tile-pattern flex aspect-video items-end p-6 font-display text-7xl font-semibold tracking-tight text-accent"
+                className="tile-pattern flex aspect-video items-end p-6 font-display text-7xl font-semibold tracking-tight text-accent-strong"
               >
                 {initials(project.title[locale])}
               </div>
             )}
             <div className="flex flex-1 flex-col gap-4 p-6">
-              <h2 className="text-2xl tracking-tight transition-colors group-hover:text-accent">
+              <h2 className="text-2xl tracking-tight transition-colors group-hover:text-accent-strong">
                 {project.title[locale]}
               </h2>
               <p className="text-muted">{project.description[locale]}</p>

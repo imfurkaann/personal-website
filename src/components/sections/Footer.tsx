@@ -18,7 +18,7 @@ export async function Footer() {
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
             {items.map((key) => (
               <li key={key}>
-                <Link href={`/${key}`} className="inline-block py-1 text-muted hover:text-accent">
+                <Link href={`/${key}`} className="inline-block py-1 text-muted hover:text-accent-strong">
                   {t(`nav.${key}`)}
                 </Link>
               </li>
@@ -27,7 +27,7 @@ export async function Footer() {
         </nav>
         <ul className="flex flex-col gap-2">
           <li>
-            <a href={`mailto:${profile.email}`} className="inline-block py-1 hover:text-accent">
+            <a href={`mailto:${profile.email}`} className="inline-block py-1 hover:text-accent-strong">
               {profile.email}
             </a>
           </li>
@@ -37,7 +37,7 @@ export async function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-1 text-muted hover:text-accent"
+                className="inline-block py-1 text-muted hover:text-accent-strong"
               >
                 {s.label}
               </a>
