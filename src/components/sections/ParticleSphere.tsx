@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
-// Ana sayfa kahramanı: WebGL ile çizilen, noktalardan oluşan dalgalı küre.
-// Bağımlılık yok; simplex gürültüsü köşe gölgelendiricisinde çalışır.
+// Ana sayfa kahramanı: Three.js ile çizilen, noktalardan oluşan dalgalı küre.
+// Simplex gürültüsü köşe gölgelendiricisinde (GPU) çalışır.
 // - Küre yavaşça döner, yüzeyi sürekli hafifçe dalgalanır.
 // - İmleç kürenin yakınındayken dalga güçlenir, noktalar imleçten kaçar.
 // - İmleç ekranın üstüne (menüye) yaklaştıkça küre üstte konik bir uca çekilir;
@@ -11,9 +12,8 @@ import { useEffect, useRef } from "react";
 // - Ekranda değilken, sekme gizliyken ve hareket azaltma açıkken animasyon çalışmaz.
 
 const vertexSource = `
-attribute vec3 aPos;
 attribute float aSeed;
-uniform float uTime, uRot, uR, uEnergy, uHover, uPinch, uCamZ, uF, uAspect, uPointScale, uTipX, uOffY;
+uniform float uTime, uRot, uR, uEnergy, uHover, uPinch, uPointScale, uTipX, uOffY;
 uniform vec3 uMouse;
 varying float vA;
 varying vec3 vCol;
@@ -66,7 +66,7 @@ float snoise(vec3 v){
 }
 
 void main(){
-  vec3 n = aPos;
+  vec3 n = position;
   float w1 = snoise(n * 1.4 + vec3(0.0, uTime * 0.25, 0.0));
   float w2 = snoise(n * 3.2 - vec3(uTime * 0.35, 0.0, 0.0));
   float amp = 0.07 + 0.15 * uEnergy;
@@ -90,10 +90,9 @@ void main(){
   wp.y += k * uR * 0.85;
   wp.y += uOffY;
 
-  vec3 v = wp - vec3(0.0, 0.0, uCamZ);
-  float zc = (-(20.0 + 0.1) / (20.0 - 0.1)) * v.z + (-2.0 * 20.0 * 0.1 / (20.0 - 0.1));
-  gl_Position = vec4(uF / uAspect * v.x, uF * v.y, zc, -v.z);
-  gl_PointSize = max(1.4, uPointScale * (0.8 + 0.7 * aSeed) / -v.z);
+  vec4 mv = viewMatrix * vec4(wp, 1.0);
+  gl_Position = projectionMatrix * mv;
+  gl_PointSize = max(1.4, uPointScale * (0.8 + 0.7 * aSeed) / -mv.z);
 
   float depth = clamp((wp.z + uR) / (2.0 * uR), 0.0, 1.0);
   vA = mix(0.16, 0.95, smoothstep(0.0, 1.0, depth));
@@ -114,21 +113,8 @@ void main(){
 `;
 
 const RADIUS = 1.2;
-const FOV = (40 * Math.PI) / 180;
+const FOV = 40;
 const POINT_WORLD_SIZE = 0.014;
-
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error("[sphere]", gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
 
 export default function ParticleSphere() {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -137,76 +123,71 @@ export default function ParticleSphere() {
     const host = hostRef.current;
     if (!host) return;
 
-    const canvas = document.createElement("canvas");
-    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
-    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
-    if (!gl) return;
-
-    const vs = compile(gl, gl.VERTEX_SHADER, vertexSource);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
-    const program = gl.createProgram();
-    if (!vs || !fs || !program) return;
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error("[sphere]", gl.getProgramInfoLog(program));
-      return;
-    }
-    gl.useProgram(program);
-    host.appendChild(canvas);
-
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small =
       window.matchMedia("(max-width: 47.99rem)").matches ||
       window.matchMedia("(pointer: coarse)").matches;
     const count = small ? 3500 : 9000;
 
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    } catch {
+      return; // WebGL yoksa küre gösterilmez; sayfa yine de eksiksiz çalışır.
+    }
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    const canvas = renderer.domElement;
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+    host.appendChild(canvas);
+
     // Fibonacci küresi: noktalar yüzeyde eşit dağılır.
-    const data = new Float32Array(count * 4);
+    const positions = new Float32Array(count * 3);
+    const seeds = new Float32Array(count);
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < count; i++) {
       const y = 1 - (2 * (i + 0.5)) / count;
       const r = Math.sqrt(1 - y * y);
       const phi = i * golden;
-      data[i * 4] = Math.cos(phi) * r;
-      data[i * 4 + 1] = y;
-      data[i * 4 + 2] = Math.sin(phi) * r;
-      data[i * 4 + 3] = Math.random();
+      positions[i * 3] = Math.cos(phi) * r;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = Math.sin(phi) * r;
+      seeds[i] = Math.random();
     }
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(program, "aPos");
-    const aSeed = gl.getAttribLocation(program, "aSeed");
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 16, 0);
-    gl.enableVertexAttribArray(aSeed);
-    gl.vertexAttribPointer(aSeed, 1, gl.FLOAT, false, 16, 12);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
-    const u = (name: string) => gl.getUniformLocation(program, name);
     const uniforms = {
-      time: u("uTime"),
-      rot: u("uRot"),
-      r: u("uR"),
-      energy: u("uEnergy"),
-      hover: u("uHover"),
-      pinch: u("uPinch"),
-      camZ: u("uCamZ"),
-      f: u("uF"),
-      aspect: u("uAspect"),
-      pointScale: u("uPointScale"),
-      tipX: u("uTipX"),
-      offY: u("uOffY"),
-      mouse: u("uMouse"),
+      uTime: { value: 0 },
+      uRot: { value: 0 },
+      uR: { value: RADIUS },
+      uEnergy: { value: 0 },
+      uHover: { value: 0 },
+      uPinch: { value: 0 },
+      uPointScale: { value: 1 },
+      uTipX: { value: 0 },
+      uOffY: { value: 0 },
+      uMouse: { value: new THREE.Vector3(0, 0, RADIUS) },
     };
+    const material = new THREE.ShaderMaterial({
+      vertexShader: vertexSource,
+      fragmentShader: fragmentSource,
+      uniforms,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.CustomBlending,
+      blendSrc: THREE.OneFactor,
+      blendDst: THREE.OneMinusSrcAlphaFactor,
+    });
+    const points = new THREE.Points(geometry, material);
+    points.frustumCulled = false;
+    const scene = new THREE.Scene();
+    scene.add(points);
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 20);
+    const fovRad = (FOV * Math.PI) / 180;
 
-    gl.disable(gl.DEPTH_TEST);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
-
-    const f = 1 / Math.tan(FOV / 2);
     let width = 1;
     let height = 1;
     let camZ = 4.2;
@@ -215,27 +196,23 @@ export default function ParticleSphere() {
     let offY = 0;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
       const rect = host!.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      gl!.viewport(0, 0, canvas.width, canvas.height);
+      renderer.setSize(width, height, false);
       const aspect = width / height;
       // Küre her ekran oranında sığsın.
-      camZ = Math.max(4.2, (RADIUS * 1.45) / (Math.tan(FOV / 2) * aspect));
-      halfH = Math.tan(FOV / 2) * camZ;
+      camZ = Math.max(4.2, (RADIUS * 1.45) / (Math.tan(fovRad / 2) * aspect));
+      halfH = Math.tan(fovRad / 2) * camZ;
       halfW = halfH * aspect;
       offY = -halfH * 0.08;
-      gl!.uniform1f(uniforms.camZ, camZ);
-      gl!.uniform1f(uniforms.aspect, aspect);
-      gl!.uniform1f(uniforms.offY, offY);
-      gl!.uniform1f(uniforms.pointScale, (POINT_WORLD_SIZE * canvas.height * f) / 2);
+      camera.aspect = aspect;
+      camera.position.set(0, 0, camZ);
+      camera.updateProjectionMatrix();
+      uniforms.uOffY.value = offY;
+      uniforms.uPointScale.value =
+        (POINT_WORLD_SIZE * renderer.domElement.height) / (2 * Math.tan(fovRad / 2));
     }
-
-    gl.uniform1f(uniforms.r, RADIUS);
-    gl.uniform1f(uniforms.f, f);
     resize();
 
     // Durum: imleç, hover enerjisi ve yay fiziğiyle sivrilme.
@@ -250,15 +227,14 @@ export default function ParticleSphere() {
     let time = 0;
 
     function draw() {
-      gl!.clear(gl!.COLOR_BUFFER_BIT);
-      gl!.uniform1f(uniforms.time, time);
-      gl!.uniform1f(uniforms.rot, rotation);
-      gl!.uniform1f(uniforms.energy, energy);
-      gl!.uniform1f(uniforms.hover, hover);
-      gl!.uniform1f(uniforms.pinch, pinch);
-      gl!.uniform1f(uniforms.tipX, tipX);
-      gl!.uniform3f(uniforms.mouse, mouse.x, mouse.y - offY, RADIUS);
-      gl!.drawArrays(gl!.POINTS, 0, count);
+      uniforms.uTime.value = time;
+      uniforms.uRot.value = rotation;
+      uniforms.uEnergy.value = energy;
+      uniforms.uHover.value = hover;
+      uniforms.uPinch.value = pinch;
+      uniforms.uTipX.value = tipX;
+      uniforms.uMouse.value.set(mouse.x, mouse.y - offY, RADIUS);
+      renderer.render(scene, camera);
     }
 
     function step(dt: number) {
@@ -267,7 +243,7 @@ export default function ParticleSphere() {
 
       const rect = host!.getBoundingClientRect();
       // İmleç konumunu küre düzlemindeki dünya koordinatına çevir.
-      const planeHalfH = Math.tan(FOV / 2) * (camZ - RADIUS);
+      const planeHalfH = Math.tan(fovRad / 2) * (camZ - RADIUS);
       const planeHalfW = planeHalfH * (width / height);
       const targetX = pointer.inside ? ((pointer.x - rect.left) / width - 0.5) * 2 * planeHalfW : 0;
       const targetY = pointer.inside ? (0.5 - (pointer.y - rect.top) / height) * 2 * planeHalfH : 0;
@@ -282,7 +258,7 @@ export default function ParticleSphere() {
       energy += ((near ? 1 : 0) - energy) * Math.min(1, dt * 3);
       hover += ((near ? 1 : 0) - hover) * Math.min(1, dt * 6);
 
-      // Ekranın üst bölümüne yaklaştıkça sivrilme hedefi 1'e çıkar.
+      // Ekranın üst bölümüne yaklaştıkça sivrilme hedefi 1'e çıkar; yay ve sönümleme ile döner.
       const rel = pointer.inside ? pointer.y / window.innerHeight : 1;
       const target = Math.min(1, Math.max(0, (0.55 - rel) / 0.45));
       const stiffness = 70;
@@ -295,6 +271,13 @@ export default function ParticleSphere() {
       tipX += (tipTarget - tipX) * Math.min(1, dt * 5);
     }
 
+    function dispose() {
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      canvas.remove();
+    }
+
     if (reduceMotion) {
       // Hareket azaltma açıkken tek kare çizilir, döngü ve dinleyici yoktur.
       draw();
@@ -305,8 +288,7 @@ export default function ParticleSphere() {
       ro.observe(host);
       return () => {
         ro.disconnect();
-        canvas.remove();
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        dispose();
       };
     }
 
@@ -362,8 +344,7 @@ export default function ParticleSphere() {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
-      canvas.remove();
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      dispose();
     };
   }, []);
 
