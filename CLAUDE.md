@@ -2,10 +2,6 @@
 
 Bir yazılımcının kişisel sitesi: kendini tanıtır, portföy projelerini gösterir, iletişim yolu verir. Ziyaretçi 10 saniyede kim olduğunu ve ne yaptığını anlamalıdır.
 
-## Durum
-
-Depoda `package.json` yoksa ilk iş kurulumdur: `npx create-next-app@latest <klasör> --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"`. `create-next-app` boş olmayan klasöre kurmayı reddedebilir; o durumda geçici bir klasöre kur ve dosyaları depo köküne taşı. `CLAUDE.md` ve `.claude/` korunur, `.gitignore` dosyaları birleştirilir. Kurulumdan sonra bu bölümü sil.
-
 ## Teknoloji
 
 - Next.js (App Router) + TypeScript (strict) + Tailwind CSS

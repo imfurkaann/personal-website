@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "label": "Ana menü",
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "about": "Hakkımda"
+  },
+  "home": {
+    "projects": "Projeler",
+    "metaTitle": "Ana sayfa",
+    "metaDescription": "TODO: kısa tanıtım metni"
+  },
+  "projects": {
+    "title": "Projeler",
+    "empty": "Henüz proje eklenmedi.",
+    "metaDescription": "TODO: projeler sayfası açıklaması"
+  },
+  "projectDetail": {
+    "tech": "Kullanılan teknolojiler",
+    "links": "Bağlantılar",
+    "back": "Tüm projeler"
+  },
+  "about": {
+    "title": "Hakkımda",
+    "skills": "Yetenekler",
+    "metaDescription": "TODO: hakkımda sayfası açıklaması"
+  },
+  "contact": {
+    "title": "İletişim",
+    "text": "TODO: iletişim daveti",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-posta"
+  }
+}

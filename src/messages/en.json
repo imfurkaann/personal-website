@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About"
+  },
+  "home": {
+    "projects": "Projects",
+    "metaTitle": "Home",
+    "metaDescription": "TODO: short introduction"
+  },
+  "projects": {
+    "title": "Projects",
+    "empty": "No projects have been added yet.",
+    "metaDescription": "TODO: projects page description"
+  },
+  "projectDetail": {
+    "tech": "Technologies used",
+    "links": "Links",
+    "back": "All projects"
+  },
+  "about": {
+    "title": "About",
+    "skills": "Skills",
+    "metaDescription": "TODO: about page description"
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "TODO: contact invitation",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  }
+}
