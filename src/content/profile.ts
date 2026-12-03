@@ -15,7 +15,7 @@ export type Certificate = {
   year: string;
 };
 
-// TODO: Site adresi (Vercel alan adı veya özel domain) belli olunca değiştir.
+// Site adresi: Cloudflare üzerinden alınan alan adı.
 export const profile = {
   name: "Furkan Çelik",
   title: {
@@ -101,5 +101,5 @@ export const profile = {
     "Git",
     "Google Cloud Platform",
   ],
-  siteUrl: "http://localhost:3000",
+  siteUrl: "https://imfurkaann.com",
 };
