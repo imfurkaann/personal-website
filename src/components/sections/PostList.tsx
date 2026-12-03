@@ -1,0 +1,36 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/lib/i18n/navigation";
+import { readingMinutes } from "@/lib/markdown";
+import { formatDate } from "@/lib/format";
+import type { Post } from "@/content/posts";
+import type { Locale } from "@/lib/i18n/routing";
+
+export async function PostList({ posts, locale }: { posts: Post[]; locale: Locale }) {
+  const t = await getTranslations("blog");
+
+  return (
+    <ul className="border-b border-line">
+      {posts.map((post) => (
+        <li key={post.slug} className="border-t border-line">
+          <Link
+            href={`/blog/${post.slug}`}
+            className="group grid gap-x-10 gap-y-2 py-8 md:grid-cols-12"
+          >
+            <p className="text-muted md:col-span-3">
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
+              <span className="block text-sm">
+                {t("minRead", { minutes: readingMinutes(post.content[locale]) })}
+              </span>
+            </p>
+            <div className="flex flex-col gap-2 md:col-span-9">
+              <h2 className="text-2xl tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
+                {post.title[locale]}
+              </h2>
+              <p className="max-w-2xl text-muted">{post.excerpt[locale]}</p>
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

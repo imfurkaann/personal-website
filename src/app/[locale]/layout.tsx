@@ -1,24 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Newsreader, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { Header } from "@/components/sections/Header";
-import { Footer } from "@/components/sections/Footer";
 import { routing } from "@/lib/i18n/routing";
 import { profile } from "@/content/profile";
 import "../globals.css";
 
-const display = Newsreader({
+const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
   variable: "--f-display",
   display: "swap",
 });
 
-const body = IBM_Plex_Sans({
+const body = Instrument_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
   variable: "--f-body",
   display: "swap",
 });
@@ -28,9 +25,19 @@ export const metadata: Metadata = {
   title: { default: profile.name, template: `%s | ${profile.name}` },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1322" },
+  ],
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
+
+// Kayıtlı tema seçimini ilk boyamadan önce uygular (yanıp sönmeyi önler).
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 type Props = {
   children: ReactNode;
@@ -45,15 +52,16 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable}`}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
-        <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main id="main" className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-            {children}
-          </main>
-          <Footer />
-        </NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );
