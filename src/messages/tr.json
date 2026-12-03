@@ -30,21 +30,16 @@
   },
   "about": {
     "title": "Hakkımda",
-    "metaDescription": "Furkan Çelik'in kısa özeti ve yetenekleri.",
-    "skills": "Yetenekler",
-    "toExperience": "Deneyimime bak",
-    "toContact": "Bana yaz"
+    "skills": "Yetenekler"
   },
   "experience": {
     "title": "Deneyim",
     "lede": "Çalıştığım yerler ve orada yaptığım işler.",
-    "metaDescription": "Furkan Çelik'in iş deneyimi.",
     "empty": "Henüz deneyim eklenmedi."
   },
   "blog": {
     "title": "Blog",
     "lede": "Yaptığım işler ve öğrendiklerim üzerine yazılar.",
-    "metaDescription": "Furkan Çelik'in yapay zeka ve yazılım üzerine yazıları.",
     "empty": "Henüz yazı yayımlanmadı.",
     "minRead": "{minutes} dk okuma",
     "back": "Tüm yazılar"
@@ -52,7 +47,6 @@
   "contact": {
     "title": "İletişim",
     "lede": "Proje, iş birliği ya da kısa bir soru için yaz. Aşağıdaki formu doldurabilir ya da doğrudan e-posta gönderebilirsin.",
-    "metaDescription": "Furkan Çelik ile iletişime geç.",
     "emailTitle": "E-posta",
     "emailText": "En doğrudan yol bu. Adresi kopyalayıp kendi e-posta uygulamandan da yazabilirsin.",
     "copy": "Adresi kopyala",

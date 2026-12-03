@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2eb",
+  themeColor: "#f8f8f5",
 };
 
 type Props = { children: ReactNode };

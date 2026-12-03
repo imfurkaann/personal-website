@@ -1,19 +1,19 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/lib/i18n/navigation";
+import { SectionLink } from "@/components/ui/SectionLink";
 import { getProfile } from "@/lib/content";
 
 const items = [
-  { key: "about", href: "/hakkimda" },
-  { key: "experience", href: "/deneyim" },
-  { key: "blog", href: "/blog" },
-  { key: "contact", href: "/iletisim" },
+  { key: "about", id: "hakkimda" },
+  { key: "experience", id: "deneyim" },
+  { key: "blog", id: "blog" },
+  { key: "contact", id: "iletisim" },
 ] as const;
 
 export async function Footer() {
   const [t, profile] = await Promise.all([getTranslations(), getProfile()]);
 
   return (
-    <footer className="mt-section border-t border-line">
+    <footer className="border-t border-line bg-paper/80">
       <div className="wrap grid gap-10 py-14 md:grid-cols-3">
         <div className="flex flex-col gap-3">
           <p className="font-display text-2xl font-semibold tracking-tight">{profile.name}</p>
@@ -21,11 +21,11 @@ export async function Footer() {
         </div>
         <nav aria-label={t("footer.nav")}>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {items.map(({ key, href }) => (
+            {items.map(({ key, id }) => (
               <li key={key}>
-                <Link href={href} className="inline-block py-1 text-muted hover:text-accent-strong">
+                <SectionLink id={id} className="inline-block py-1 text-muted hover:text-accent-strong">
                   {t(`nav.${key}`)}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>

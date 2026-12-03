@@ -12,7 +12,7 @@ import * as THREE from "three";
 
 const vertexSource = `
 attribute float aSeed;
-uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB, uAlpha;
+uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB, uCalm;
 uniform vec2 uExtent, uMouse, uTextHalf;
 varying float vA;
 varying vec3 vCol;
@@ -139,20 +139,23 @@ void main(){
   // İmleç: küçük alanda yavaşça iter.
   vec2 d = wp.xy - uMouse;
   float dn = length(d) / uExtent.y;
-  float inf = exp(-dn * dn * 24.0) * uHover;
+  float inf = exp(-dn * dn * 24.0) * uHover * (1.0 - uCalm);
   wp.xy += normalize(d + vec2(0.0001)) * inf * 0.09 * uExtent.y;
   wp += noise3(wp * 1.2 + uTime * 0.35 + aSeed * 7.0) * inf * 0.07 * uExtent.y;
   wp += noise3(wp * 0.9 + uTime * 0.25 + aSeed * 3.0) * uChaos * 0.025 * uExtent.y;
 
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = max(2.0, uPointScale * (0.8 + 1.0 * aSeed) / -mv.z);
+  // Sayfanın geri kalanında (uCalm 1) noktalar daha küçük ve ince, sayıca daha azdır.
+  float h = fract(aSeed * 97.13 + 0.37);
+  float shown = h < 0.3 ? 1.0 : 1.0 - uCalm;
+  gl_PointSize = max(mix(2.0, 1.5, uCalm), uPointScale * (0.8 + 1.0 * aSeed) / -mv.z * mix(1.0, 0.4, uCalm));
 
   // Yazı bloğunun arkasında opaklık 0.45'e iner; dışında daha belirgindir.
   vec2 ad = abs(wp.xy);
   float onText = (1.0 - smoothstep(uTextHalf.x * 0.9, uTextHalf.x * 1.2, ad.x))
                * (1.0 - smoothstep(uTextHalf.y * 0.9, uTextHalf.y * 1.2, ad.y));
-  vA = clamp(0.85 + wp.z / uExtent.y * 1.2, 0.6, 1.0) * mix(1.0, 0.45, onText) * uAlpha;
+  vA = clamp(0.85 + wp.z / uExtent.y * 1.2, 0.6, 1.0) * mix(1.0, 0.45, onText * (1.0 - uCalm)) * mix(1.0, 0.55, uCalm) * shown;
   // Soluk okyanus mavisi ile keten yeşili arasında geçiş; arada az sayıda kum beji nokta.
   float tone = clamp(position.z + 0.5 + sin(q.x * 2.5 + uTime * 0.3) * 0.15, 0.0, 1.0);
   vec3 ocean = vec3(0.20, 0.298, 0.376);
@@ -184,12 +187,21 @@ const MORPH_SECONDS = 3;
 
 const SHAPE_COUNT = 8; // kare, elips, sonsuzluk, üçgen, altıgen, Lissajous düğümü, yıldız, gül (shader içinde tanımlı)
 
-type Props = { calm?: boolean };
+type Props = { forceCalm?: boolean };
 
-// calm: iç sayfaların arka planı. Tek şekil, çok az nokta, düşük opaklık, imleç tepkisi yok;
-// hareket azaltma açıkken hiç çizilmez.
-export default function ParticleField({ calm = false }: Props) {
+// Sayfa boyunca tek, kalıcı parçacık katmanı. Ana ekranda yoğun ve iri; aşağı kaydırınca
+// (ya da ana sayfa dışındaki sayfalarda: forceCalm) daha az, daha küçük ve soluk noktalara
+// yumuşakça geçer; şekil değişimi ve imleç tepkisi durur.
+// Hareket azaltma açıkken tek kare çizilir ve ana ekrandan ayrılınca katman gizlenir.
+export default function ParticleField({ forceCalm = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const forceRef = useRef(forceCalm);
+
+  useEffect(() => {
+    forceRef.current = forceCalm;
+    // Hareket azaltma açıkken görünürlük bu olayla güncellenir.
+    window.dispatchEvent(new Event("scroll"));
+  }, [forceCalm]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -199,8 +211,7 @@ export default function ParticleField({ calm = false }: Props) {
     const small =
       window.matchMedia("(max-width: 47.99rem)").matches ||
       window.matchMedia("(pointer: coarse)").matches;
-    if (calm && reduceMotion) return;
-    const count = calm ? (small ? 260 : 650) : small ? 2800 : 5500;
+    const count = small ? 2800 : 5500;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -209,7 +220,7 @@ export default function ParticleField({ calm = false }: Props) {
       return; // WebGL yoksa parçacıklar gösterilmez; sayfa yine de eksiksiz çalışır.
     }
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(calm ? 1 : Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     const canvas = renderer.domElement;
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
     host.appendChild(canvas);
@@ -236,9 +247,9 @@ export default function ParticleField({ calm = false }: Props) {
       uChaos: { value: 0 },
       uHover: { value: 0 },
       uPointScale: { value: 1 },
-      uIdA: { value: calm ? 1 : 0 },
+      uIdA: { value: 0 },
       uIdB: { value: 1 },
-      uAlpha: { value: calm ? 0.4 : 1 },
+      uCalm: { value: 0 },
       uExtent: { value: new THREE.Vector2(1, 1) },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uTextHalf: { value: new THREE.Vector2(1, 1) },
@@ -279,12 +290,10 @@ export default function ParticleField({ calm = false }: Props) {
       halfW = halfH * aspect;
       uniforms.uExtent.value.set(halfW * 0.88, halfH * 0.88);
       // Ortadaki yazı bloğunun yaklaşık yarı boyutu (340 x 170 piksel) dünya birimine çevrilir.
-      if (calm) uniforms.uTextHalf.value.set(0.001, 0.001);
-      else
-        uniforms.uTextHalf.value.set(
-          Math.min(340, width * 0.46) * (2 * halfW) / width,
-          170 * (2 * halfH) / height,
-        );
+      uniforms.uTextHalf.value.set(
+        Math.min(340, width * 0.46) * (2 * halfW) / width,
+        170 * (2 * halfH) / height,
+      );
       uniforms.uPointScale.value =
         (POINT_WORLD_SIZE * renderer.domElement.height) / (2 * Math.tan(fovRad / 2));
     }
@@ -297,11 +306,15 @@ export default function ParticleField({ calm = false }: Props) {
     let time = 0;
     let phase = 0; // 0..HOLD: bekleme; sonrası geçiş
     let lastPointer = { x: -1, y: -1 };
+    let calmValue = 0;
+    const calmTarget = () =>
+      forceRef.current ? 1 : Math.min(1, window.scrollY / (window.innerHeight * 0.6));
 
     function draw() {
       uniforms.uTime.value = time;
       uniforms.uHover.value = hover;
       uniforms.uChaos.value = chaos;
+      uniforms.uCalm.value = calmValue;
       uniforms.uMouse.value.set(mouse.x, mouse.y);
       renderer.render(scene, camera);
     }
@@ -310,8 +323,9 @@ export default function ParticleField({ calm = false }: Props) {
       time += dt;
 
       // Belirli düzende şekil değişimi: bekle, geçiş yap, sıradaki şekle geç.
-      phase += dt;
-      if (!calm && phase > HOLD_SECONDS) {
+      calmValue += (calmTarget() - calmValue) * Math.min(1, dt * 6);
+      if (calmValue < 0.5) phase += dt;
+      if (phase > HOLD_SECONDS) {
         const mix = Math.min(1, (phase - HOLD_SECONDS) / MORPH_SECONDS);
         uniforms.uMix.value = mix;
         if (mix >= 1) {
@@ -355,7 +369,14 @@ export default function ParticleField({ calm = false }: Props) {
         draw();
       });
       ro.observe(host);
+      const syncVisibility = () => {
+        const away = forceRef.current || window.scrollY > window.innerHeight * 0.5;
+        canvas.style.opacity = away ? "0" : "1";
+      };
+      syncVisibility();
+      window.addEventListener("scroll", syncVisibility, { passive: true });
       return () => {
+        window.removeEventListener("scroll", syncVisibility);
         ro.disconnect();
         dispose();
       };
@@ -401,10 +422,8 @@ export default function ParticleField({ calm = false }: Props) {
     const ro = new ResizeObserver(resize);
     ro.observe(host);
 
-    if (!calm) {
-      window.addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
-    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
     start();
 
@@ -417,7 +436,7 @@ export default function ParticleField({ calm = false }: Props) {
       document.removeEventListener("visibilitychange", onVisibility);
       dispose();
     };
-  }, [calm]);
+  }, []);
 
   return <div ref={hostRef} aria-hidden="true" className="absolute inset-0" />;
 }

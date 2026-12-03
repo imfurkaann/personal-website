@@ -2,9 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { getProfile } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/routing";
-import { HeroField } from "./HeroField";
 
-// Tek ekranlık açılış: parçacık alanının ortasında ad, kısa tanıtım ve iki yönlendirme.
+// Açılış ekranı: parçacık katmanının önünde ad, kısa tanıtım ve iki yönlendirme.
 export async function Hero() {
   const [t, locale, profile] = await Promise.all([
     getTranslations("hero"),
@@ -13,8 +12,11 @@ export async function Hero() {
   ]);
 
   return (
-    <section aria-labelledby="hero-title" className="relative flex h-full items-center justify-center">
-      <HeroField />
+    <section
+      id="home"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[calc(100svh-4rem)] overflow-x-clip items-center justify-center py-12"
+    >
       <div className="wrap relative flex max-w-3xl flex-col items-center gap-5 text-center">
         <div
           aria-hidden="true"
@@ -25,8 +27,8 @@ export async function Hero() {
         </h1>
         <p className="max-w-xl text-lede text-muted">{profile.intro[locale]}</p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/iletisim">{t("ctaContact")}</ButtonLink>
-          <ButtonLink href="/blog" variant="secondary">
+          <ButtonLink href="#iletisim">{t("ctaContact")}</ButtonLink>
+          <ButtonLink href="#blog" variant="secondary">
             {t("ctaBlog")}
           </ButtonLink>
         </div>
