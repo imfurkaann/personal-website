@@ -23,18 +23,12 @@
     "rights": "© {year} {name}"
   },
   "hero": {
-    "ctaProjects": "Projeleri gör",
-    "ctaContact": "İletişime geç"
+    "ctaContact": "İletişime geç",
+    "ctaBlog": "Blog yazıları"
   },
   "home": {
     "metaTitle": "Ana sayfa",
-    "metaDescription": "Yazılım ve yapay zeka mühendisi Furkan Çelik'in portföyü: projeler, deneyim ve yazılar.",
-    "featured": "Seçili projeler",
-    "allProjects": "Tüm projeler",
-    "path": "Çalıştığım yerler",
-    "fullPath": "Tüm deneyim",
-    "latestPosts": "Son yazılar",
-    "allPosts": "Tüm yazılar"
+    "metaDescription": "Yazılım ve yapay zeka mühendisi Furkan Çelik'in portföyü: projeler, deneyim ve yazılar."
   },
   "about": {
     "title": "Hakkımda",

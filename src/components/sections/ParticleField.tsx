@@ -3,18 +3,17 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-// Ana sayfa kahramanı: Three.js ile çizilen, noktalardan oluşan dalgalı küre.
-// Simplex gürültüsü köşe gölgelendiricisinde (GPU) çalışır.
-// - Küre yavaşça döner, yüzeyi sürekli hafifçe dalgalanır.
-// - İmleç kürenin yakınındayken dalga güçlenir, noktalar imleçten kaçar.
-// - İmleç ekranın üstüne (menüye) yaklaştıkça küre üstte konik bir uca çekilir;
-//   imleç inince yay ve sönümleme ile yuvarlak forma döner.
-// - Ekranda değilken, sekme gizliyken ve hareket azaltma açıkken animasyon çalışmaz.
+// Ana sayfa kahramanı: Three.js ile çizilen parçacık alanı.
+// - Parçacıklar belirli aralıklarla sırayla şekil değiştirir (halka, sonsuzluk, eğik levha, yörünge).
+// - İmleç parçacıkları iter ve çevresinde karışıklık yaratır; imleç hızlandıkça karışıklık artar.
+// - Mobilde nokta sayısı düşer; hareket azaltma açıkken tek kare çizilir;
+//   ekran dışındayken ya da sekme gizliyken animasyon durur.
 
 const vertexSource = `
+attribute vec3 aTarget;
 attribute float aSeed;
-uniform float uTime, uRot, uR, uEnergy, uHover, uPinch, uPointScale, uTipX, uOffY;
-uniform vec3 uMouse;
+uniform float uTime, uMix, uChaos, uHover, uPointScale;
+uniform vec2 uExtent, uMouse;
 varying float vA;
 varying vec3 vCol;
 
@@ -65,38 +64,47 @@ float snoise(vec3 v){
   return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
 }
 
+
+vec3 noise3(vec3 p){
+  return vec3(snoise(p), snoise(p + vec3(31.4, 7.7, 11.3)), snoise(p + vec3(5.2, 19.1, 23.9)));
+}
+
 void main(){
-  vec3 n = position;
-  float w1 = snoise(n * 1.4 + vec3(0.0, uTime * 0.25, 0.0));
-  float w2 = snoise(n * 3.2 - vec3(uTime * 0.35, 0.0, 0.0));
-  float amp = 0.07 + 0.15 * uEnergy;
-  float disp = w1 * amp + w2 * amp * 0.35;
-  vec3 p = n * (uR * (1.0 + disp));
+  // Aşamalı geçiş: her parçacık kendi gecikmesiyle hedef şekle gider.
+  float m = clamp((uMix - aSeed * 0.3) / 0.7, 0.0, 1.0);
+  m = m * m * (3.0 - 2.0 * m);
+  vec3 base = mix(position, aTarget, m);
+  // Geçiş sırasında parçacıklar kısa süre dağılır.
+  base += noise3(position * 2.0 + aSeed * 10.0 + uTime * 0.3) * sin(m * 3.14159) * 0.3;
+  // Durgun haldeki yavaş süzülme.
+  base += noise3(base * 1.6 + vec3(0.0, 0.0, uTime * 0.18)) * 0.03;
 
-  float c = cos(uRot), s = sin(uRot);
-  vec3 wp = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
+  vec3 wp = vec3(base.x * uExtent.x, base.y * uExtent.y, base.z * uExtent.y);
 
-  // İmleçten kaçış.
-  vec3 d = wp - uMouse;
-  float dist = length(d);
-  wp += normalize(d + vec3(0.0001)) * exp(-dist * dist / 0.3) * uHover * 0.4;
+  // Hafif sağa sola eğilme: derinlik hissi verir.
+  float yaw = sin(uTime * 0.17) * 0.22;
+  float pitch = sin(uTime * 0.13 + 1.0) * 0.1;
+  float cy = cos(yaw), sy = sin(yaw);
+  wp = vec3(cy * wp.x + sy * wp.z, wp.y, -sy * wp.x + cy * wp.z);
+  float cp = cos(pitch), sp = sin(pitch);
+  wp = vec3(wp.x, cp * wp.y - sp * wp.z, sp * wp.y + cp * wp.z);
 
-  // Menüye doğru konik sivrilme: üst kapaktaki noktalar eksene toplanır ve yükselir.
-  float cap = smoothstep(0.05, 1.0, n.y);
-  float k = cap * cap * uPinch;
-  float pull = clamp(k * 0.85, 0.0, 1.0);
-  wp.x = mix(wp.x, uTipX, pull);
-  wp.z = mix(wp.z, 0.0, pull);
-  wp.y += k * uR * 0.85;
-  wp.y += uOffY;
+  // İmleç: iter ve çevresinde karışıklık yaratır.
+  vec2 d = wp.xy - uMouse;
+  float dn = length(d) / uExtent.y;
+  float inf = exp(-dn * dn * 7.0) * uHover;
+  wp.xy += normalize(d + vec2(0.0001)) * inf * 0.28 * uExtent.y;
+  wp += noise3(wp * 1.2 + uTime * 0.9 + aSeed * 7.0) * inf * 0.22 * uExtent.y;
+  // Hızlı imleç hareketi tüm alanı hafifçe karıştırır.
+  wp += noise3(wp * 0.9 + uTime * 0.6 + aSeed * 3.0) * uChaos * 0.1 * uExtent.y;
 
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = max(1.4, uPointScale * (0.8 + 0.7 * aSeed) / -mv.z);
+  gl_PointSize = max(1.5, uPointScale * (0.7 + 0.9 * aSeed) / -mv.z);
 
-  float depth = clamp((wp.z + uR) / (2.0 * uR), 0.0, 1.0);
-  vA = mix(0.16, 0.95, smoothstep(0.0, 1.0, depth));
-  vCol = mix(vec3(0.02, 0.27, 0.58), vec3(0.02, 0.60, 0.72), clamp(w1 * 0.6 + 0.5 + aSeed * 0.25, 0.0, 1.0));
+  vA = clamp(0.55 + wp.z / uExtent.y * 0.5, 0.3, 1.0);
+  float tone = clamp(aSeed * 0.7 + base.x * 0.15 + 0.15, 0.0, 1.0);
+  vCol = mix(vec3(0.0, 0.30, 0.65), vec3(0.02, 0.60, 0.74), tone);
 }
 `;
 
@@ -112,11 +120,54 @@ void main(){
 }
 `;
 
-const RADIUS = 1.2;
+const TAU = Math.PI * 2;
 const FOV = 40;
-const POINT_WORLD_SIZE = 0.014;
+const CAM_Z = 4.2;
+const POINT_WORLD_SIZE = 0.016;
+const HOLD_SECONDS = 5;
+const MORPH_SECONDS = 2.4;
 
-export default function ParticleSphere() {
+// Şekil koordinatları ekrana göre normalleştirilmiştir (x ve y yaklaşık -1..1).
+type Shape = (r1: number, r2: number, g: number, out: Float32Array, o: number) => void;
+
+const shapes: Shape[] = [
+  // Halka
+  (r1, r2, g, out, o) => {
+    const t = r1 * TAU;
+    const rad = 1 + g * 0.075;
+    out[o] = Math.cos(t) * rad * 0.92;
+    out[o + 1] = Math.sin(t) * rad * 0.82;
+    out[o + 2] = (r2 - 0.5) * 0.3;
+  },
+  // Sonsuzluk işareti
+  (r1, r2, g, out, o) => {
+    const t = r1 * TAU;
+    const den = 1 + Math.sin(t) ** 2;
+    out[o] = (Math.cos(t) / den) * 0.98 + g * 0.04;
+    out[o + 1] = ((Math.sin(t) * Math.cos(t)) / den) * 2.1 + g * 0.04;
+    out[o + 2] = (r2 - 0.5) * 0.25;
+  },
+  // Eğik, dalgalı levha
+  (r1, r2, g, out, o) => {
+    const u = r1 * 2 - 1;
+    const v = r2 * 2 - 1;
+    out[o] = u * 0.95;
+    out[o + 1] = v * 0.6 + Math.sin(u * 3.2) * 0.1 + g * 0.015;
+    out[o + 2] = u * 0.55 + Math.sin(v * 3) * 0.18;
+  },
+  // Kesişen iki yörünge
+  (r1, r2, g, out, o) => {
+    const t = r1 * TAU;
+    const angle = r2 < 0.5 ? 0.55 : -0.55;
+    const x = Math.cos(t) * 0.97 + g * 0.035;
+    const y = Math.sin(t) * 0.4 + g * 0.035;
+    out[o] = x * Math.cos(angle) - y * Math.sin(angle);
+    out[o + 1] = x * Math.sin(angle) + y * Math.cos(angle);
+    out[o + 2] = (r2 - 0.5) * 0.3;
+  },
+];
+
+export default function ParticleField() {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -127,13 +178,13 @@ export default function ParticleSphere() {
     const small =
       window.matchMedia("(max-width: 47.99rem)").matches ||
       window.matchMedia("(pointer: coarse)").matches;
-    const count = small ? 3500 : 9000;
+    const count = small ? 2800 : 5500;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
     } catch {
-      return; // WebGL yoksa küre gösterilmez; sayfa yine de eksiksiz çalışır.
+      return; // WebGL yoksa parçacıklar gösterilmez; sayfa yine de eksiksiz çalışır.
     }
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
@@ -141,34 +192,40 @@ export default function ParticleSphere() {
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
     host.appendChild(canvas);
 
-    // Fibonacci küresi: noktalar yüzeyde eşit dağılır.
-    const positions = new Float32Array(count * 3);
+    // Her şekil için her parçacığın konumunu bir kez hesapla.
+    const targets = shapes.map((shape) => {
+      const arr = new Float32Array(count * 3);
+      return { shape, arr };
+    });
     const seeds = new Float32Array(count);
-    const golden = Math.PI * (3 - Math.sqrt(5));
+    const rand = new Float32Array(count * 4);
     for (let i = 0; i < count; i++) {
-      const y = 1 - (2 * (i + 0.5)) / count;
-      const r = Math.sqrt(1 - y * y);
-      const phi = i * golden;
-      positions[i * 3] = Math.cos(phi) * r;
-      positions[i * 3 + 1] = y;
-      positions[i * 3 + 2] = Math.sin(phi) * r;
+      for (let k = 0; k < 4; k++) rand[i * 4 + k] = Math.random();
       seeds[i] = Math.random();
     }
+    for (const { shape, arr } of targets) {
+      for (let i = 0; i < count; i++) {
+        const g = Math.sqrt(-2 * Math.log(rand[i * 4 + 2] + 1e-6)) * Math.cos(TAU * rand[i * 4 + 3]);
+        shape(rand[i * 4], rand[i * 4 + 1], g, arr, i * 3);
+      }
+    }
+
+    let current = 0;
+    const positionAttr = new THREE.BufferAttribute(new Float32Array(targets[0].arr), 3);
+    const targetAttr = new THREE.BufferAttribute(new Float32Array(targets[1].arr), 3);
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("position", positionAttr);
+    geometry.setAttribute("aTarget", targetAttr);
     geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
     const uniforms = {
       uTime: { value: 0 },
-      uRot: { value: 0 },
-      uR: { value: RADIUS },
-      uEnergy: { value: 0 },
+      uMix: { value: 0 },
+      uChaos: { value: 0 },
       uHover: { value: 0 },
-      uPinch: { value: 0 },
       uPointScale: { value: 1 },
-      uTipX: { value: 0 },
-      uOffY: { value: 0 },
-      uMouse: { value: new THREE.Vector3(0, 0, RADIUS) },
+      uExtent: { value: new THREE.Vector2(1, 1) },
+      uMouse: { value: new THREE.Vector2(0, 0) },
     };
     const material = new THREE.ShaderMaterial({
       vertexShader: vertexSource,
@@ -186,14 +243,13 @@ export default function ParticleSphere() {
     const scene = new THREE.Scene();
     scene.add(points);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 20);
+    camera.position.set(0, 0, CAM_Z);
     const fovRad = (FOV * Math.PI) / 180;
 
     let width = 1;
     let height = 1;
-    let camZ = 4.2;
     let halfH = 1;
     let halfW = 1;
-    let offY = 0;
 
     function resize() {
       const rect = host!.getBoundingClientRect();
@@ -201,74 +257,66 @@ export default function ParticleSphere() {
       height = Math.max(1, rect.height);
       renderer.setSize(width, height, false);
       const aspect = width / height;
-      // Küre her ekran oranında sığsın.
-      camZ = Math.max(4.2, (RADIUS * 1.45) / (Math.tan(fovRad / 2) * aspect));
-      halfH = Math.tan(fovRad / 2) * camZ;
-      halfW = halfH * aspect;
-      offY = -halfH * 0.08;
       camera.aspect = aspect;
-      camera.position.set(0, 0, camZ);
       camera.updateProjectionMatrix();
-      uniforms.uOffY.value = offY;
+      halfH = Math.tan(fovRad / 2) * CAM_Z;
+      halfW = halfH * aspect;
+      uniforms.uExtent.value.set(halfW * 0.88, halfH * 0.88);
       uniforms.uPointScale.value =
         (POINT_WORLD_SIZE * renderer.domElement.height) / (2 * Math.tan(fovRad / 2));
     }
     resize();
 
-    // Durum: imleç, hover enerjisi ve yay fiziğiyle sivrilme.
-    const pointer = { x: -1, y: -1, inside: false };
+    const pointer = { x: -1, y: -1, inside: false, speed: 0 };
     const mouse = { x: 0, y: 0 };
-    let energy = 0;
     let hover = 0;
-    let pinch = 0;
-    let pinchVelocity = 0;
-    let tipX = 0;
-    let rotation = 0;
+    let chaos = 0;
     let time = 0;
+    let phase = 0; // 0..HOLD: bekleme; sonrası geçiş
+    let lastPointer = { x: -1, y: -1 };
 
     function draw() {
       uniforms.uTime.value = time;
-      uniforms.uRot.value = rotation;
-      uniforms.uEnergy.value = energy;
       uniforms.uHover.value = hover;
-      uniforms.uPinch.value = pinch;
-      uniforms.uTipX.value = tipX;
-      uniforms.uMouse.value.set(mouse.x, mouse.y - offY, RADIUS);
+      uniforms.uChaos.value = chaos;
+      uniforms.uMouse.value.set(mouse.x, mouse.y);
       renderer.render(scene, camera);
     }
 
     function step(dt: number) {
       time += dt;
-      rotation += dt * 0.12;
 
+      // Belirli düzende şekil değişimi: bekle, geçiş yap, sıradaki şekle geç.
+      phase += dt;
+      if (phase > HOLD_SECONDS) {
+        const mix = Math.min(1, (phase - HOLD_SECONDS) / MORPH_SECONDS);
+        uniforms.uMix.value = mix;
+        if (mix >= 1) {
+          current = (current + 1) % targets.length;
+          positionAttr.array.set(targets[current].arr);
+          targetAttr.array.set(targets[(current + 1) % targets.length].arr);
+          positionAttr.needsUpdate = true;
+          targetAttr.needsUpdate = true;
+          uniforms.uMix.value = 0;
+          phase = 0;
+        }
+      }
+
+      // İmleç konumunu ekran düzlemindeki dünya koordinatına çevir.
       const rect = host!.getBoundingClientRect();
-      // İmleç konumunu küre düzlemindeki dünya koordinatına çevir.
-      const planeHalfH = Math.tan(fovRad / 2) * (camZ - RADIUS);
-      const planeHalfW = planeHalfH * (width / height);
-      const targetX = pointer.inside ? ((pointer.x - rect.left) / width - 0.5) * 2 * planeHalfW : 0;
-      const targetY = pointer.inside ? (0.5 - (pointer.y - rect.top) / height) * 2 * planeHalfH : 0;
-      mouse.x += (targetX - mouse.x) * Math.min(1, dt * 10);
-      mouse.y += (targetY - mouse.y) * Math.min(1, dt * 10);
+      const tx = ((pointer.x - rect.left) / width - 0.5) * 2 * halfW;
+      const ty = (0.5 - (pointer.y - rect.top) / height) * 2 * halfH;
+      if (pointer.inside) {
+        mouse.x += (tx - mouse.x) * Math.min(1, dt * 12);
+        mouse.y += (ty - mouse.y) * Math.min(1, dt * 12);
+      }
+      hover += ((pointer.inside ? 1 : 0) - hover) * Math.min(1, dt * 5);
 
-      // İmleç kürenin çevresindeyse dalga güçlenir.
-      const cx = rect.left + width / 2;
-      const cy = rect.top + height / 2 - (offY / (2 * halfH)) * height;
-      const radiusPx = (RADIUS / (2 * halfW)) * width;
-      const near = pointer.inside && Math.hypot(pointer.x - cx, pointer.y - cy) < radiusPx * 1.7;
-      energy += ((near ? 1 : 0) - energy) * Math.min(1, dt * 3);
-      hover += ((near ? 1 : 0) - hover) * Math.min(1, dt * 6);
-
-      // Ekranın üst bölümüne yaklaştıkça sivrilme hedefi 1'e çıkar; yay ve sönümleme ile döner.
-      const rel = pointer.inside ? pointer.y / window.innerHeight : 1;
-      const target = Math.min(1, Math.max(0, (0.55 - rel) / 0.45));
-      const stiffness = 70;
-      const damping = 7;
-      pinchVelocity += (stiffness * (target - pinch) - damping * pinchVelocity) * dt;
-      pinch += pinchVelocity * dt;
-      pinch = Math.max(0, pinch);
-
-      const tipTarget = pointer.inside ? Math.max(-0.7, Math.min(0.7, mouse.x * 0.5)) : 0;
-      tipX += (tipTarget - tipX) * Math.min(1, dt * 5);
+      // İmleç hızı karışıklığı belirler; durunca sakinleşir.
+      const moved = Math.hypot(pointer.x - lastPointer.x, pointer.y - lastPointer.y);
+      lastPointer = { x: pointer.x, y: pointer.y };
+      pointer.speed += (Math.min(1, moved / 40) - pointer.speed) * Math.min(1, dt * 6);
+      chaos += (pointer.speed - chaos) * Math.min(1, dt * 3);
     }
 
     function dispose() {

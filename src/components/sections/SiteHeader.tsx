@@ -16,7 +16,7 @@ const items = [
   { key: "contact", href: "/contact" },
 ] as const;
 
-export function SiteHeader({ name }: { name: string }) {
+export function SiteHeader() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -45,17 +45,8 @@ export function SiteHeader({ name }: { name: string }) {
       >
         {t("skip")}
       </a>
-      <nav aria-label={t("label")} className="wrap flex h-16 items-center justify-between gap-4">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-lg font-semibold tracking-tight sm:gap-2.5 sm:text-xl"
-        >
-          <span aria-hidden="true" className="size-3 rounded-sm bg-accent" />
-          {name}
-        </Link>
-
-        <div className="flex items-center gap-3 lg:gap-4">
+      <nav aria-label={t("label")} className="wrap flex h-16 items-center">
+        <div className="flex w-full items-center gap-3 lg:gap-4">
           <ul className="hidden items-center gap-1 lg:flex">
             {items.map((item) => (
               <li key={item.key}>
@@ -69,6 +60,7 @@ export function SiteHeader({ name }: { name: string }) {
               </li>
             ))}
           </ul>
+          <div className="ml-auto flex items-center gap-2">
           <LocaleSwitcher />
           <button
             type="button"
@@ -80,6 +72,7 @@ export function SiteHeader({ name }: { name: string }) {
           >
             {open ? <Close /> : <Menu />}
           </button>
+          </div>
         </div>
       </nav>
 

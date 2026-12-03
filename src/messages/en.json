@@ -23,18 +23,12 @@
     "rights": "© {year} {name}"
   },
   "hero": {
-    "ctaProjects": "See projects",
-    "ctaContact": "Get in touch"
+    "ctaContact": "Get in touch",
+    "ctaBlog": "Read the blog"
   },
   "home": {
     "metaTitle": "Home",
-    "metaDescription": "Portfolio of Furkan Çelik, software and AI engineer: projects, experience and writing.",
-    "featured": "Selected projects",
-    "allProjects": "All projects",
-    "path": "Where I have worked",
-    "fullPath": "Full experience",
-    "latestPosts": "Latest posts",
-    "allPosts": "All posts"
+    "metaDescription": "Portfolio of Furkan Çelik, software and AI engineer: projects, experience and writing."
   },
   "about": {
     "title": "About",
