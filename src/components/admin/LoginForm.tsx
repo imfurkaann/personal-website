@@ -8,13 +8,13 @@ import { createClient } from "@/lib/supabase/browser";
 export function LoginForm() {
   const t = useTranslations("admin.login");
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const [pending, setPending] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
-    setError(null);
+    setError(false);
 
     const form = new FormData(event.currentTarget);
     const { error } = await createClient().auth.signInWithPassword({
@@ -24,45 +24,54 @@ export function LoginForm() {
 
     setPending(false);
     if (error) {
-      setError(t("error"));
+      setError(true);
       return;
     }
     router.refresh();
   }
 
+  const inputClass =
+    "w-full rounded-control border border-line bg-surface px-4 py-3 text-base text-ink";
+
   return (
-    <form onSubmit={onSubmit} className="flex max-w-sm flex-col gap-4">
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">{t("email")}</span>
+    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="login-email" className="font-medium">
+          {t("email")}
+        </label>
         <input
+          id="login-email"
           name="email"
           type="email"
           autoComplete="username"
           required
-          className="w-full rounded-sm border border-rule bg-paper px-3 py-2 text-ink"
+          className={inputClass}
         />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">{t("password")}</span>
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="login-password" className="font-medium">
+          {t("password")}
+        </label>
         <input
+          id="login-password"
           name="password"
           type="password"
           autoComplete="current-password"
           required
-          className="w-full rounded-sm border border-rule bg-paper px-3 py-2 text-ink"
+          className={inputClass}
         />
-      </label>
+      </div>
       {error && (
-        <p role="alert" className="text-sm text-accent">
-          {error}
+        <p role="alert" className="font-medium text-danger">
+          {t("error")}
         </p>
       )}
       <button
         type="submit"
         disabled={pending}
-        className="w-fit rounded-sm bg-accent px-4 py-2 text-accent-ink disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-accent-ink hover:bg-accent-strong disabled:opacity-60"
       >
-        {t("submit")}
+        {pending ? t("pending") : t("submit")}
       </button>
     </form>
   );

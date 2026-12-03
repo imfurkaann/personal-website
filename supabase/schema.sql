@@ -126,3 +126,54 @@ insert into public.projects (slug, title_tr, title_en, description_tr, descripti
    array['Python','Machine Learning','Gradio'],
    '[{"label":"GitHub","href":"https://github.com/imfurkaann/Multiple-Disease-Detection"}]'::jsonb, false, 5)
 on conflict (slug) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Blog (yeni). TASLAK: canlı veritabanına henüz uygulanmadı.
+-- Mevcut tablolara ve verilere dokunmaz; yeniden çalıştırılabilir.
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.posts (
+  slug text primary key check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title_tr text not null,
+  title_en text not null,
+  excerpt_tr text not null,
+  excerpt_en text not null,
+  content_tr text not null,        -- Markdown
+  content_en text not null,        -- Markdown
+  cover_src text,
+  cover_alt_tr text,
+  cover_alt_en text,
+  published boolean not null default false,
+  published_at date not null default current_date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists posts_published_idx
+  on public.posts (published, published_at desc);
+
+alter table public.posts enable row level security;
+
+-- Herkes yalnızca yayımlanmış yazıları okuyabilir; taslaklar görünmez.
+drop policy if exists "public read published posts" on public.posts;
+create policy "public read published posts" on public.posts
+  for select using (published = true);
+
+-- Yalnızca yönetici e-postası okuyup (taslaklar dahil) yazabilir.
+drop policy if exists "admin write posts" on public.posts;
+create policy "admin write posts" on public.posts for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'imfurkaann@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'imfurkaann@gmail.com');
+
+-- updated_at alanını her güncellemede yeniler.
+create or replace function public.set_updated_at() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists posts_set_updated_at on public.posts;
+create trigger posts_set_updated_at before update on public.posts
+  for each row execute function public.set_updated_at();

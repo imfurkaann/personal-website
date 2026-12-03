@@ -1,106 +1,298 @@
 {
   "nav": {
     "label": "Ana menü",
+    "skip": "İçeriğe geç",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
     "home": "Ana sayfa",
+    "about": "Hakkımda",
+    "experience": "Deneyim",
     "projects": "Projeler",
-    "about": "Hakkımda"
+    "certificates": "Sertifikalar",
+    "blog": "Blog",
+    "contact": "İletişim"
+  },
+  "locale": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "footer": {
+    "tagline": "Yapay zeka destekli yazılımlar geliştiriyorum.",
+    "nav": "Alt menü",
+    "rights": "© {year} {name}"
+  },
+  "hero": {
+    "ctaContact": "İletişime geç",
+    "ctaBlog": "Blog yazıları"
   },
   "home": {
-    "projects": "Projeler",
     "metaTitle": "Ana sayfa",
-    "metaDescription": "Yazılım ve yapay zeka mühendisi Furkan Çelik'in portföyü."
-  },
-  "projects": {
-    "title": "Projeler",
-    "empty": "Henüz proje eklenmedi.",
-    "metaDescription": "Tüm projelerim: web, yapay zeka ve veri bilimi çalışmaları."
-  },
-  "projectDetail": {
-    "tech": "Kullanılan teknolojiler",
-    "links": "Bağlantılar",
-    "back": "Tüm projeler"
+    "metaDescription": "Yazılım ve yapay zeka mühendisi Furkan Çelik'in portföyü: projeler, deneyim ve yazılar."
   },
   "about": {
     "title": "Hakkımda",
+    "metaDescription": "Furkan Çelik'in kısa özeti ve yetenekleri.",
     "skills": "Yetenekler",
-    "metaDescription": "Furkan Çelik'in eğitimi, yetenekleri ve çalışmaları.",
-    "experience": "Deneyim",
-    "certificates": "Sertifikalar",
-    "noCertificates": "Henüz sertifika eklenmedi."
+    "toExperience": "Deneyimime bak",
+    "toProjects": "Projelerime bak"
+  },
+  "experience": {
+    "title": "Deneyim",
+    "lede": "Çalıştığım yerler ve orada yaptığım işler.",
+    "metaDescription": "Furkan Çelik'in iş deneyimi.",
+    "empty": "Henüz deneyim eklenmedi."
+  },
+  "projects": {
+    "title": "Projeler",
+    "lede": "Yapay zeka, veri ve yazılım alanında yaptığım çalışmalar.",
+    "metaDescription": "Furkan Çelik'in projeleri: yapay zeka, veri bilimi ve yazılım çalışmaları.",
+    "empty": "Henüz proje eklenmedi."
+  },
+  "projectDetail": {
+    "tech": "Kullanılan teknolojiler",
+    "back": "Tüm projeler"
+  },
+  "certificates": {
+    "title": "Sertifikalar",
+    "lede": "Tamamladığım eğitimler ve aldığım sertifikalar.",
+    "metaDescription": "Furkan Çelik'in sertifikaları.",
+    "empty": "Henüz sertifika eklenmedi."
+  },
+  "blog": {
+    "title": "Blog",
+    "lede": "Yaptığım işler ve öğrendiklerim üzerine yazılar.",
+    "metaDescription": "Furkan Çelik'in yapay zeka ve yazılım üzerine yazıları.",
+    "empty": "Henüz yazı yayımlanmadı.",
+    "minRead": "{minutes} dk okuma",
+    "back": "Tüm yazılar"
   },
   "contact": {
     "title": "İletişim",
-    "text": "Projeler ve iş birlikleri için benimle iletişime geçebilirsin."
+    "lede": "Proje, iş birliği ya da kısa bir soru için yazabilirsin.",
+    "metaDescription": "Furkan Çelik ile iletişime geç.",
+    "closing": "Bir projen ya da fikrin varsa yaz.",
+    "allWays": "Diğer yollar"
   },
   "admin": {
     "title": "Yönetim paneli",
+    "brand": "Yönetim",
     "notConfigured": "Supabase bağlantısı yapılandırılmamış. .env.local dosyasını doldur.",
     "signOut": "Çıkış yap",
+    "viewSite": "Siteyi aç",
+    "nav": {
+      "overview": "Genel bakış",
+      "profile": "Profil",
+      "experience": "Deneyim",
+      "certificates": "Sertifikalar",
+      "projects": "Projeler",
+      "posts": "Blog yazıları"
+    },
+    "menu": {
+      "label": "Yönetim menüsü",
+      "open": "Menüyü aç",
+      "close": "Menüyü kapat"
+    },
     "login": {
+      "title": "Yönetici girişi",
+      "text": "Yalnızca site sahibi giriş yapabilir.",
       "email": "E-posta",
       "password": "Şifre",
       "submit": "Giriş yap",
-      "error": "Giriş başarısız. Bilgileri kontrol et."
+      "pending": "Giriş yapılıyor",
+      "error": "Giriş yapılamadı. E-posta ve şifreyi kontrol et."
     },
-    "profile": {
-      "heading": "Profil",
-      "name": "Ad soyad",
-      "titleTr": "Unvan (TR)",
-      "titleEn": "Unvan (EN)",
-      "introTr": "Giriş metni (TR)",
-      "introEn": "Giriş metni (EN)",
-      "summaryTr": "Hakkımda (TR)",
-      "summaryEn": "Hakkımda (EN)",
-      "email": "E-posta",
-      "socials": "Sosyal hesaplar",
-      "socialsHelp": "Her satıra bir hesap: etiket|bağlantı",
-      "skills": "Yetenekler",
-      "skillsHelp": "Virgülle ayır",
-      "save": "Profili kaydet"
+    "forbidden": {
+      "title": "Bu hesap yönetici değil",
+      "text": "{email} ile giriş yaptın, ama bu hesabın yönetim yetkisi yok. Çıkış yapıp yönetici hesabıyla tekrar dene."
     },
-    "projects": {
-      "heading": "Projeler",
-      "empty": "Henüz proje yok.",
+    "overview": {
+      "title": "Genel bakış",
+      "text": "Sitedeki içeriğin özeti. Menüden bir bölümü açıp düzenleyebilirsin.",
+      "drafts": "{count} taslak",
+      "postsMissing": "Blog tablosu henüz oluşturulmamış. supabase/schema.sql dosyasındaki Blog bölümü çalıştırılınca yazı ekleyebilirsin.",
+      "recentPosts": "Son blog yazıları",
+      "noPosts": "Henüz yazı yok."
+    },
+    "common": {
+      "save": "Kaydet",
+      "saving": "Kaydediliyor",
+      "saved": "Kaydedildi",
+      "created": "Oluşturuldu. İstersen düzenlemeye devam edebilirsin.",
+      "deleted": "Silindi",
       "edit": "Düzenle",
       "delete": "Sil",
-      "new": "Yeni proje",
-      "editing": "Düzenleniyor",
-      "slug": "Kısa ad (URL)",
-      "slugHelp": "Küçük harf, rakam ve tire. Sonradan değiştirilemez.",
-      "titleTr": "Başlık (TR)",
-      "titleEn": "Başlık (EN)",
-      "descriptionTr": "Açıklama (TR)",
-      "descriptionEn": "Açıklama (EN)",
-      "tech": "Teknolojiler",
-      "techHelp": "Virgülle ayır",
-      "links": "Bağlantılar",
-      "linksHelp": "Her satıra bir bağlantı: etiket|https://...",
-      "featured": "Ana sayfada öne çıksın",
-      "save": "Projeyi kaydet"
+      "back": "Listeye dön",
+      "optional": "isteğe bağlı",
+      "preview": "Önizleme",
+      "previewEmpty": "Yazdıkça burada görünür."
+    },
+    "errors": {
+      "fixErrors": "Kaydedilmedi. İşaretli alanları düzeltip tekrar dene.",
+      "unauthorized": "Bu işlem için yönetici olarak giriş yapmış olman gerekiyor. Sayfayı yenileyip tekrar giriş yap.",
+      "saveFailed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+      "required": "Bu alan boş bırakılamaz.",
+      "email": "Geçerli bir e-posta adresi yaz.",
+      "url": "https:// ile başlayan bir adres ya da / ile başlayan bir site yolu yaz.",
+      "slug": "Yalnızca küçük harf, rakam ve tire kullan. Örnek: ilk-yazim",
+      "slugTaken": "Bu kısa ad zaten kullanılıyor. Başka bir ad seç.",
+      "year": "Dört haneli bir yıl yaz. Örnek: 2026",
+      "number": "Tam sayı yaz.",
+      "date": "Geçerli bir tarih seç.",
+      "linkFormat": "Her satır etiket|https://adres biçiminde olmalı.",
+      "linesMismatch": "Türkçe ve İngilizce satır sayısı aynı olmalı.",
+      "altRequired": "Görsel varsa açıklaması da gerekli."
+    },
+    "profile": {
+      "title": "Profil",
+      "text": "Ana sayfada, Hakkımda ve İletişim sayfalarında görünen bilgiler.",
+      "sections": {
+        "identity": "Kimlik",
+        "texts": "Metinler",
+        "links": "Bağlantılar ve yetenekler"
+      },
+      "fields": {
+        "name": "Ad soyad",
+        "title": "Unvan",
+        "email": "E-posta",
+        "intro": "Kısa tanıtım",
+        "summary": "Hakkımda metni",
+        "socials": "Sosyal hesaplar",
+        "skills": "Yetenekler"
+      },
+      "hints": {
+        "intro": "Ana sayfadaki cevap kutusunda görünür. Bir ya da iki cümle yeter.",
+        "summary": "Hakkımda sayfasının ana metni.",
+        "socials": "Her satıra bir hesap: etiket|https://adres",
+        "skills": "Virgülle ayır. Örnek: Python, SQL, RAG"
+      }
     },
     "experience": {
-      "heading": "Deneyim",
-      "empty": "Henüz deneyim yok.",
-      "delete": "Sil",
-      "add": "Deneyim ekle",
-      "role": "Pozisyon",
-      "company": "Şirket",
-      "periodTr": "Dönem (TR)",
-      "periodEn": "Dönem (EN)",
-      "highlightsTr": "Maddeler (TR)",
-      "highlightsEn": "Maddeler (EN)",
-      "highlightsHelp": "Her satıra bir madde. TR ve EN aynı sırada olmalı.",
-      "sortOrder": "Sıra"
+      "title": "Deneyim",
+      "text": "Çalıştığın yerler. Sıra numarasına göre listelenir.",
+      "new": "Yeni deneyim",
+      "empty": {
+        "title": "Henüz deneyim yok",
+        "text": "İlk iş deneyimini ekle; Deneyim sayfasında zaman çizgisi olarak görünür."
+      },
+      "deleteConfirm": "{name} deneyimi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+      "sections": {
+        "job": "İş",
+        "highlights": "Yaptığın işler",
+        "highlightsText": "Her satır bir madde. Türkçe ve İngilizce aynı sırada ve aynı sayıda olmalı.",
+        "order": "Sıra"
+      },
+      "fields": {
+        "role": "Pozisyon",
+        "company": "Şirket",
+        "period": "Dönem",
+        "highlights": "Maddeler",
+        "sortOrder": "Sıra numarası"
+      },
+      "hints": {
+        "period": "Örnek: Haziran 2023 – Aralık 2023",
+        "sortOrder": "Küçük sayı önce görünür."
+      }
     },
     "certificates": {
-      "heading": "Sertifikalar",
-      "empty": "Henüz sertifika yok.",
-      "delete": "Sil",
-      "add": "Sertifika ekle",
-      "name": "Ad",
-      "issuer": "Veren kurum",
-      "year": "Yıl",
-      "sortOrder": "Sıra"
+      "title": "Sertifikalar",
+      "text": "Aldığın sertifikalar. Sıra numarasına göre listelenir.",
+      "new": "Yeni sertifika",
+      "empty": {
+        "title": "Henüz sertifika yok",
+        "text": "İlk sertifikanı ekle; Sertifikalar sayfasında görünür."
+      },
+      "deleteConfirm": "{name} sertifikası silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+      "sections": {
+        "certificate": "Sertifika"
+      },
+      "fields": {
+        "name": "Sertifika adı",
+        "issuer": "Veren kurum",
+        "year": "Yıl",
+        "sortOrder": "Sıra numarası"
+      },
+      "hints": {
+        "year": "Dört haneli yıl.",
+        "sortOrder": "Küçük sayı önce görünür."
+      }
+    },
+    "projects": {
+      "title": "Projeler",
+      "text": "Portföyündeki projeler. Her biri Projeler sayfasında ve kendi sayfasında görünür.",
+      "new": "Yeni proje",
+      "featuredPill": "Ana sayfada",
+      "empty": {
+        "title": "Henüz proje yok",
+        "text": "İlk projeni ekle; sitede hemen görünür."
+      },
+      "deleteConfirm": "{name} projesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+      "sections": {
+        "content": "İçerik",
+        "details": "Ayrıntılar",
+        "image": "Görsel",
+        "imageText": "Görsel isteğe bağlıdır. Bir adres (https://...) ya da sitedeki bir dosya yolu (/gorsel.png) yaz."
+      },
+      "fields": {
+        "slug": "Kısa ad (adreste görünür)",
+        "title": "Başlık",
+        "description": "Açıklama",
+        "tech": "Teknolojiler",
+        "links": "Bağlantılar",
+        "featured": "Ana sayfada öne çıksın",
+        "sortOrder": "Sıra numarası",
+        "imageSrc": "Görsel adresi",
+        "imageAlt": "Görsel açıklaması"
+      },
+      "hints": {
+        "slug": "Küçük harf, rakam ve tire. Kayıttan sonra değiştirilemez. Örnek: otel-asistani",
+        "description": "İki üç cümle: proje ne yapıyor, sen ne yaptın.",
+        "tech": "Virgülle ayır. Örnek: Python, FastAPI, Redis",
+        "links": "Her satıra bir bağlantı: etiket|https://adres. İlk bağlantı ana düğme olur.",
+        "featured": "İşaretlersen ana sayfadaki seçili projeler listesine girer.",
+        "sortOrder": "Küçük sayı önce görünür.",
+        "imageAlt": "Görseli göremeyen ziyaretçiler için kısa bir tarif."
+      }
+    },
+    "posts": {
+      "title": "Blog yazıları",
+      "text": "Yazılar Markdown ile yazılır. Yalnızca yayımlanmış olanlar sitede görünür.",
+      "new": "Yeni yazı",
+      "published": "Yayında",
+      "draft": "Taslak",
+      "empty": {
+        "title": "Henüz yazı yok",
+        "text": "İlk yazını taslak olarak kaydedip hazır olunca yayımlayabilirsin."
+      },
+      "missing": {
+        "title": "Blog tablosu henüz oluşturulmamış",
+        "text": "Yazı ekleyebilmek için supabase/schema.sql dosyasındaki Blog bölümünü Supabase SQL Editor'de bir kez çalıştırman gerekiyor."
+      },
+      "deleteConfirm": "{name} yazısı silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+      "sections": {
+        "intro": "Başlık ve özet",
+        "body": "Yazı",
+        "bodyText": "Markdown kullan: ## başlık, **kalın**, *italik*, - liste, [bağlantı](https://adres), `kod`. Önizleme alanı yazdıkça güncellenir.",
+        "cover": "Kapak görseli",
+        "coverText": "Kapak isteğe bağlıdır. Görsel adresi yaz; kapak yoksa boş bırak.",
+        "publishing": "Yayın"
+      },
+      "fields": {
+        "slug": "Kısa ad (adreste görünür)",
+        "title": "Başlık",
+        "excerpt": "Özet",
+        "content": "İçerik",
+        "coverSrc": "Kapak görseli adresi",
+        "coverAlt": "Kapak açıklaması",
+        "published": "Yayımla",
+        "publishedAt": "Yayın tarihi"
+      },
+      "hints": {
+        "slug": "Küçük harf, rakam ve tire. Kayıttan sonra değiştirilemez. Örnek: rag-nedir",
+        "excerpt": "Listede ve arama sonuçlarında görünen bir iki cümle.",
+        "published": "İşaretlenmezse yazı taslak kalır ve sitede görünmez.",
+        "coverAlt": "Görseli göremeyen ziyaretçiler için kısa bir tarif."
+      }
     }
   }
 }

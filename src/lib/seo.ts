@@ -22,6 +22,12 @@ export function buildMetadata({
     title,
     description,
     alternates: { canonical: `/${locale}${path}`, languages },
-    openGraph: { title, description, url: `/${locale}${path}` },
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}${path}`,
+      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
