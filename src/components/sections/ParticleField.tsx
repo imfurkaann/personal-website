@@ -4,16 +4,15 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 // Ana sayfa kahramanı: Three.js ile çizilen parçacık alanı.
-// - Parçacıklar belirli aralıklarla sırayla şekil değiştirir (halka, sonsuzluk, eğik levha, yörünge).
-// - Şekiller sabit tempoda döner (sağdan sola).
+// - Parçacıklar şeklin çizgisi boyunca sabit tempoda akar (kare, elips, sonsuzluk, üçgen).
+// - Belirli aralıklarla bir şekilden sıradakine, dağılmadan, yol üzerinde kayarak geçer.
 // - İmleç parçacıkları yavaşça ve küçük bir alanda iter; hızlı hareket alanı hafifçe karıştırır.
 // - Mobilde nokta sayısı düşer; hareket azaltma açıkken tek kare çizilir;
 //   ekran dışındayken ya da sekme gizliyken animasyon durur.
 
 const vertexSource = `
-attribute vec3 aTarget;
 attribute float aSeed;
-uniform float uTime, uMix, uChaos, uHover, uPointScale;
+uniform float uTime, uMix, uChaos, uHover, uPointScale, uIdA, uIdB;
 uniform vec2 uExtent, uMouse;
 varying float vA;
 varying vec3 vCol;
@@ -70,41 +69,73 @@ vec3 noise3(vec3 p){
   return vec3(snoise(p), snoise(p + vec3(31.4, 7.7, 11.3)), snoise(p + vec3(5.2, 19.1, 23.9)));
 }
 
+// Şekiller kapalı yollardır: s (0..1) yol üzerindeki konumdur. Birimler ekran yüksekliğinin yarısıdır.
+vec2 shp(float id, float s){
+  if (id < 0.5) {
+    // Kare: sol üstten sağ üste, sağ alta, sol alta, tekrar sol üste (saat yönü).
+    float e = floor(s * 4.0);
+    float f = fract(s * 4.0);
+    vec2 a = vec2(-1.0, 1.0), b = vec2(1.0, 1.0);
+    if (e > 2.5) { a = vec2(-1.0, -1.0); b = vec2(-1.0, 1.0); }
+    else if (e > 1.5) { a = vec2(1.0, -1.0); b = vec2(-1.0, -1.0); }
+    else if (e > 0.5) { a = vec2(1.0, 1.0); b = vec2(1.0, -1.0); }
+    return mix(a, b, f) * vec2(1.4, 0.9);
+  }
+  if (id < 1.5) {
+    // Elips: saat yönünün tersi; üstte sağdan sola akar.
+    float a = 2.356 + s * 6.28318;
+    return vec2(cos(a) * 1.6, sin(a) * 0.9);
+  }
+  if (id < 2.5) {
+    // Sonsuzluk işareti.
+    float t = s * 6.28318;
+    float den = 1.0 + sin(t) * sin(t);
+    return vec2(cos(t) / den * 1.5, sin(t) * cos(t) / den * 1.95);
+  }
+  // Üçgen: tepeden sağ alta, sol alta, tekrar tepeye.
+  float e = floor(s * 3.0);
+  float f = fract(s * 3.0);
+  vec2 a = vec2(0.0, 1.0), b = vec2(1.5, -0.85);
+  if (e > 1.5) { a = vec2(-1.5, -0.85); b = vec2(0.0, 1.0); }
+  else if (e > 0.5) { a = vec2(1.5, -0.85); b = vec2(-1.5, -0.85); }
+  return mix(a, b, f);
+}
+
+// Yolda tam tur süresi (saniye).
+float period(float id){
+  if (id < 0.5) return 16.0;
+  if (id < 1.5) return 12.0;
+  if (id < 2.5) return 15.0;
+  return 14.0;
+}
+
 void main(){
-  // Aşamalı geçiş: her parçacık kendi gecikmesiyle hedef şekle gider.
-  float m = clamp((uMix - aSeed * 0.3) / 0.7, 0.0, 1.0);
-  m = m * m * (3.0 - 2.0 * m);
-  vec3 base = mix(position, aTarget, m);
-  // Geçiş sırasında parçacıklar kısa süre dağılır.
-  base += noise3(position * 2.0 + aSeed * 10.0 + uTime * 0.3) * sin(m * 3.14159) * 0.3;
-  // Durgun haldeki yavaş süzülme.
-  base += noise3(base * 1.6 + vec3(0.0, 0.0, uTime * 0.18)) * 0.03;
+  // Her parçacık kendi yolunda sabit tempoda akar; geçişte iki yol arasında yumuşakça kayar.
+  float sA = fract(aSeed + uTime / period(uIdA));
+  float sB = fract(aSeed + uTime / period(uIdB));
+  float m = uMix * uMix * (3.0 - 2.0 * uMix);
+  vec2 q = mix(shp(uIdA, sA), shp(uIdB, sB), m);
 
-  // Şekil sabit tempoda kendi ekseninde döner: ön yüzü sağdan sola geçer (yaklaşık 22 sn'de bir tur).
-  float yaw = -uTime * 0.285;
-  float cy = cos(yaw), sy = sin(yaw);
-  base = vec3(cy * base.x + sy * base.z, base.y, -sy * base.x + cy * base.z);
-  // Hafif sabit eğim derinliği daha iyi gösterir.
-  float cp = cos(0.14), sp = sin(0.14);
-  base = vec3(base.x, cp * base.y - sp * base.z, sp * base.y + cp * base.z);
+  // Ekran dar ise şekil küçülür; yüksekliğin %88'i kadar kullanılır.
+  float k = min(1.0, uExtent.x / (uExtent.y * 1.7));
+  // position: yol çevresindeki saçılma (kalınlık).
+  vec3 wp = vec3(q * k * uExtent.y + position.xy * 0.035 * uExtent.y, position.z * 0.12 * uExtent.y);
+  wp += noise3(wp * 1.6 + vec3(0.0, 0.0, uTime * 0.15)) * 0.012 * uExtent.y;
 
-  vec3 wp = vec3(base.x * uExtent.x, base.y * uExtent.y, base.z * uExtent.y * 0.9);
-
-  // İmleç: iter ve çevresinde karışıklık yaratır.
+  // İmleç: küçük alanda yavaşça iter.
   vec2 d = wp.xy - uMouse;
   float dn = length(d) / uExtent.y;
   float inf = exp(-dn * dn * 24.0) * uHover;
   wp.xy += normalize(d + vec2(0.0001)) * inf * 0.09 * uExtent.y;
   wp += noise3(wp * 1.2 + uTime * 0.35 + aSeed * 7.0) * inf * 0.07 * uExtent.y;
-  // Hızlı imleç hareketi tüm alanı hafifçe karıştırır.
   wp += noise3(wp * 0.9 + uTime * 0.25 + aSeed * 3.0) * uChaos * 0.025 * uExtent.y;
 
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
   gl_PointSize = max(1.5, uPointScale * (0.7 + 0.9 * aSeed) / -mv.z);
 
-  vA = clamp(0.55 + wp.z / uExtent.y * 0.5, 0.3, 1.0);
-  float tone = clamp(aSeed * 0.7 + base.x * 0.15 + 0.15, 0.0, 1.0);
+  vA = clamp(0.6 + wp.z / uExtent.y * 1.5, 0.3, 1.0);
+  float tone = clamp(fract(aSeed * 7.0) * 0.7 + q.x * 0.1 + 0.15, 0.0, 1.0);
   vCol = mix(vec3(0.0, 0.30, 0.65), vec3(0.02, 0.60, 0.74), tone);
 }
 `;
@@ -126,47 +157,9 @@ const FOV = 40;
 const CAM_Z = 4.2;
 const POINT_WORLD_SIZE = 0.016;
 const HOLD_SECONDS = 5;
-const MORPH_SECONDS = 2.4;
+const MORPH_SECONDS = 3;
 
-// Şekil koordinatları ekrana göre normalleştirilmiştir (x ve y yaklaşık -1..1).
-type Shape = (r1: number, r2: number, g: number, out: Float32Array, o: number) => void;
-
-const shapes: Shape[] = [
-  // Halka
-  (r1, r2, g, out, o) => {
-    const t = r1 * TAU;
-    const rad = 1 + g * 0.075;
-    out[o] = Math.cos(t) * rad * 0.92;
-    out[o + 1] = Math.sin(t) * rad * 0.82;
-    out[o + 2] = (r2 - 0.5) * 0.3;
-  },
-  // Sonsuzluk işareti
-  (r1, r2, g, out, o) => {
-    const t = r1 * TAU;
-    const den = 1 + Math.sin(t) ** 2;
-    out[o] = (Math.cos(t) / den) * 0.98 + g * 0.04;
-    out[o + 1] = ((Math.sin(t) * Math.cos(t)) / den) * 2.1 + g * 0.04;
-    out[o + 2] = (r2 - 0.5) * 0.25;
-  },
-  // Eğik, dalgalı levha
-  (r1, r2, g, out, o) => {
-    const u = r1 * 2 - 1;
-    const v = r2 * 2 - 1;
-    out[o] = u * 0.95;
-    out[o + 1] = v * 0.6 + Math.sin(u * 3.2) * 0.1 + g * 0.015;
-    out[o + 2] = u * 0.55 + Math.sin(v * 3) * 0.18;
-  },
-  // Kesişen iki yörünge
-  (r1, r2, g, out, o) => {
-    const t = r1 * TAU;
-    const angle = r2 < 0.5 ? 0.55 : -0.55;
-    const x = Math.cos(t) * 0.97 + g * 0.035;
-    const y = Math.sin(t) * 0.4 + g * 0.035;
-    out[o] = x * Math.cos(angle) - y * Math.sin(angle);
-    out[o + 1] = x * Math.sin(angle) + y * Math.cos(angle);
-    out[o + 2] = (r2 - 0.5) * 0.3;
-  },
-];
+const SHAPE_COUNT = 4; // kare, elips, sonsuzluk, üçgen (shader içinde tanımlı)
 
 export default function ParticleField() {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -193,30 +186,20 @@ export default function ParticleField() {
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
     host.appendChild(canvas);
 
-    // Her şekil için her parçacığın konumunu bir kez hesapla.
-    const targets = shapes.map((shape) => {
-      const arr = new Float32Array(count * 3);
-      return { shape, arr };
-    });
+    // Her parçacığın yol üzerindeki başlangıç konumu (aSeed) ve yol çevresindeki saçılması (position).
     const seeds = new Float32Array(count);
-    const rand = new Float32Array(count * 4);
+    const spread = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      for (let k = 0; k < 4; k++) rand[i * 4 + k] = Math.random();
       seeds[i] = Math.random();
+      const g = Math.sqrt(-2 * Math.log(Math.random() + 1e-6));
+      const a = TAU * Math.random();
+      spread[i * 3] = g * Math.cos(a);
+      spread[i * 3 + 1] = g * Math.sin(a);
+      spread[i * 3 + 2] = Math.random() - 0.5;
     }
-    for (const { shape, arr } of targets) {
-      for (let i = 0; i < count; i++) {
-        const g = Math.sqrt(-2 * Math.log(rand[i * 4 + 2] + 1e-6)) * Math.cos(TAU * rand[i * 4 + 3]);
-        shape(rand[i * 4], rand[i * 4 + 1], g, arr, i * 3);
-      }
-    }
-
     let current = 0;
-    const positionAttr = new THREE.BufferAttribute(new Float32Array(targets[0].arr), 3);
-    const targetAttr = new THREE.BufferAttribute(new Float32Array(targets[1].arr), 3);
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", positionAttr);
-    geometry.setAttribute("aTarget", targetAttr);
+    geometry.setAttribute("position", new THREE.BufferAttribute(spread, 3));
     geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
     const uniforms = {
@@ -225,6 +208,8 @@ export default function ParticleField() {
       uChaos: { value: 0 },
       uHover: { value: 0 },
       uPointScale: { value: 1 },
+      uIdA: { value: 0 },
+      uIdB: { value: 1 },
       uExtent: { value: new THREE.Vector2(1, 1) },
       uMouse: { value: new THREE.Vector2(0, 0) },
     };
@@ -293,11 +278,9 @@ export default function ParticleField() {
         const mix = Math.min(1, (phase - HOLD_SECONDS) / MORPH_SECONDS);
         uniforms.uMix.value = mix;
         if (mix >= 1) {
-          current = (current + 1) % targets.length;
-          positionAttr.array.set(targets[current].arr);
-          targetAttr.array.set(targets[(current + 1) % targets.length].arr);
-          positionAttr.needsUpdate = true;
-          targetAttr.needsUpdate = true;
+          current = (current + 1) % SHAPE_COUNT;
+          uniforms.uIdA.value = current;
+          uniforms.uIdB.value = (current + 1) % SHAPE_COUNT;
           uniforms.uMix.value = 0;
           phase = 0;
         }

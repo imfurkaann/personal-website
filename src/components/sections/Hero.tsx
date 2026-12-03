@@ -18,9 +18,9 @@ export async function Hero() {
       <div className="wrap relative flex max-w-3xl flex-col items-center gap-5 text-center">
         <div
           aria-hidden="true"
-          className="absolute -inset-x-10 -inset-y-12 -z-10 rounded-full bg-paper/95 blur-xl"
+          className="absolute -inset-x-6 -inset-y-10 -z-10 rounded-[3rem] bg-paper/90 blur-2xl"
         />
-        <h1 id="hero-title" className="text-display">
+        <h1 id="hero-title" className="text-display font-bold text-ink [text-shadow:0_0_1.5rem_var(--paper),0_0_0.5rem_var(--paper)]">
           {profile.name}
         </h1>
         <p className="max-w-xl text-lede text-muted">{profile.intro[locale]}</p>
