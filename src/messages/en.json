@@ -8,7 +8,7 @@
   "home": {
     "projects": "Projects",
     "metaTitle": "Home",
-    "metaDescription": "TODO: short introduction"
+    "metaDescription": "Portfolio of Furkan Çelik, software and AI engineer."
   },
   "projects": {
     "title": "Projects",
@@ -23,11 +23,11 @@
   "about": {
     "title": "About",
     "skills": "Skills",
-    "metaDescription": "TODO: about page description"
+    "metaDescription": "Furkan Çelik's background, skills and work."
   },
   "contact": {
     "title": "Contact",
-    "text": "TODO: contact invitation",
+    "text": "Get in touch about projects or collaboration.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email"

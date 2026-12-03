@@ -8,7 +8,7 @@
   "home": {
     "projects": "Projeler",
     "metaTitle": "Ana sayfa",
-    "metaDescription": "TODO: kısa tanıtım metni"
+    "metaDescription": "Yazılım ve yapay zeka mühendisi Furkan Çelik'in portföyü."
   },
   "projects": {
     "title": "Projeler",
@@ -23,11 +23,11 @@
   "about": {
     "title": "Hakkımda",
     "skills": "Yetenekler",
-    "metaDescription": "TODO: hakkımda sayfası açıklaması"
+    "metaDescription": "Furkan Çelik'in eğitimi, yetenekleri ve çalışmaları."
   },
   "contact": {
     "title": "İletişim",
-    "text": "TODO: iletişim daveti",
+    "text": "Projeler ve iş birlikleri için benimle iletişime geçebilirsin.",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "E-posta"
