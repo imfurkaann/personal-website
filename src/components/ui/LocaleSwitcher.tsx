@@ -10,13 +10,13 @@ export function LocaleSwitcher() {
   const t = useTranslations("locale");
 
   return (
-    <ul aria-label={t("label")} className="flex rounded-full border border-line p-1 text-sm font-medium">
+    <ul aria-label={t("label")} className="flex rounded-full border border-line p-0.5 text-xs font-medium">
       {routing.locales.map((l) => (
         <li key={l}>
           {l === locale ? (
             <span
               aria-current="true"
-              className="inline-flex size-9 items-center justify-center rounded-full bg-ink text-paper"
+              className="inline-flex size-7 items-center justify-center rounded-full bg-accent-soft text-accent"
             >
               {l.toUpperCase()}
             </span>
@@ -27,7 +27,7 @@ export function LocaleSwitcher() {
               hrefLang={l}
               lang={l}
               aria-label={t(l)}
-              className="inline-flex size-9 items-center justify-center rounded-full text-muted hover:text-accent"
+              className="inline-flex size-7 items-center justify-center rounded-full text-muted hover:text-accent"
             >
               {l.toUpperCase()}
             </Link>

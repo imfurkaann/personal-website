@@ -5,7 +5,8 @@ import * as THREE from "three";
 
 // Ana sayfa kahramanı: Three.js ile çizilen parçacık alanı.
 // - Parçacıklar belirli aralıklarla sırayla şekil değiştirir (halka, sonsuzluk, eğik levha, yörünge).
-// - İmleç parçacıkları iter ve çevresinde karışıklık yaratır; imleç hızlandıkça karışıklık artar.
+// - Şekiller sabit tempoda döner (sağdan sola).
+// - İmleç parçacıkları yavaşça ve küçük bir alanda iter; hızlı hareket alanı hafifçe karıştırır.
 // - Mobilde nokta sayısı düşer; hareket azaltma açıkken tek kare çizilir;
 //   ekran dışındayken ya da sekme gizliyken animasyon durur.
 
@@ -79,24 +80,24 @@ void main(){
   // Durgun haldeki yavaş süzülme.
   base += noise3(base * 1.6 + vec3(0.0, 0.0, uTime * 0.18)) * 0.03;
 
-  vec3 wp = vec3(base.x * uExtent.x, base.y * uExtent.y, base.z * uExtent.y);
-
-  // Hafif sağa sola eğilme: derinlik hissi verir.
-  float yaw = sin(uTime * 0.17) * 0.22;
-  float pitch = sin(uTime * 0.13 + 1.0) * 0.1;
+  // Şekil sabit tempoda kendi ekseninde döner: ön yüzü sağdan sola geçer (yaklaşık 22 sn'de bir tur).
+  float yaw = -uTime * 0.285;
   float cy = cos(yaw), sy = sin(yaw);
-  wp = vec3(cy * wp.x + sy * wp.z, wp.y, -sy * wp.x + cy * wp.z);
-  float cp = cos(pitch), sp = sin(pitch);
-  wp = vec3(wp.x, cp * wp.y - sp * wp.z, sp * wp.y + cp * wp.z);
+  base = vec3(cy * base.x + sy * base.z, base.y, -sy * base.x + cy * base.z);
+  // Hafif sabit eğim derinliği daha iyi gösterir.
+  float cp = cos(0.14), sp = sin(0.14);
+  base = vec3(base.x, cp * base.y - sp * base.z, sp * base.y + cp * base.z);
+
+  vec3 wp = vec3(base.x * uExtent.x, base.y * uExtent.y, base.z * uExtent.y * 0.9);
 
   // İmleç: iter ve çevresinde karışıklık yaratır.
   vec2 d = wp.xy - uMouse;
   float dn = length(d) / uExtent.y;
-  float inf = exp(-dn * dn * 7.0) * uHover;
-  wp.xy += normalize(d + vec2(0.0001)) * inf * 0.28 * uExtent.y;
-  wp += noise3(wp * 1.2 + uTime * 0.9 + aSeed * 7.0) * inf * 0.22 * uExtent.y;
+  float inf = exp(-dn * dn * 24.0) * uHover;
+  wp.xy += normalize(d + vec2(0.0001)) * inf * 0.09 * uExtent.y;
+  wp += noise3(wp * 1.2 + uTime * 0.35 + aSeed * 7.0) * inf * 0.07 * uExtent.y;
   // Hızlı imleç hareketi tüm alanı hafifçe karıştırır.
-  wp += noise3(wp * 0.9 + uTime * 0.6 + aSeed * 3.0) * uChaos * 0.1 * uExtent.y;
+  wp += noise3(wp * 0.9 + uTime * 0.25 + aSeed * 3.0) * uChaos * 0.025 * uExtent.y;
 
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
@@ -307,16 +308,16 @@ export default function ParticleField() {
       const tx = ((pointer.x - rect.left) / width - 0.5) * 2 * halfW;
       const ty = (0.5 - (pointer.y - rect.top) / height) * 2 * halfH;
       if (pointer.inside) {
-        mouse.x += (tx - mouse.x) * Math.min(1, dt * 12);
-        mouse.y += (ty - mouse.y) * Math.min(1, dt * 12);
+        mouse.x += (tx - mouse.x) * Math.min(1, dt * 5);
+        mouse.y += (ty - mouse.y) * Math.min(1, dt * 5);
       }
-      hover += ((pointer.inside ? 1 : 0) - hover) * Math.min(1, dt * 5);
+      hover += ((pointer.inside ? 1 : 0) - hover) * Math.min(1, dt * 2);
 
       // İmleç hızı karışıklığı belirler; durunca sakinleşir.
       const moved = Math.hypot(pointer.x - lastPointer.x, pointer.y - lastPointer.y);
       lastPointer = { x: pointer.x, y: pointer.y };
-      pointer.speed += (Math.min(1, moved / 40) - pointer.speed) * Math.min(1, dt * 6);
-      chaos += (pointer.speed - chaos) * Math.min(1, dt * 3);
+      pointer.speed += (Math.min(1, moved / 80) - pointer.speed) * Math.min(1, dt * 3);
+      chaos += (pointer.speed - chaos) * Math.min(1, dt * 1.2);
     }
 
     function dispose() {

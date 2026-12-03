@@ -46,7 +46,7 @@ export function SiteHeader() {
         {t("skip")}
       </a>
       <nav aria-label={t("label")} className="wrap flex h-16 items-center">
-        <div className="flex w-full items-center gap-3 lg:gap-4">
+        <div className="flex w-full items-center justify-end gap-3 lg:gap-5">
           <ul className="hidden items-center gap-1 lg:flex">
             {items.map((item) => (
               <li key={item.key}>
