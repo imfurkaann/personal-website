@@ -2,22 +2,70 @@ import type { Locale } from "@/lib/i18n/routing";
 
 export type Localized = Record<Locale, string>;
 
+export type Experience = {
+  role: string;
+  company: string;
+  period: Localized;
+  highlights: Localized[];
+};
+
+export type Certificate = {
+  name: string;
+  issuer: string;
+  year: string;
+};
+
 // TODO: Site adresi (Vercel alan adı veya özel domain) belli olunca değiştir.
 export const profile = {
   name: "Furkan Çelik",
   title: {
-    tr: "Yazılım ve Yapay Zeka Mühendisi",
+    tr: "Software & AI Engineer",
     en: "Software & AI Engineer",
   } satisfies Localized,
   summary: {
     tr: "Matematik ve Bilgisayar Bilimleri okudum. Python ile veri odaklı yazılımlar ve büyük dil modeli (LLM) uygulamaları geliştiriyorum. Sağlık, üretim ve konaklama gibi alanlarda makine öğrenmesi ve RAG tabanlı çözümler yaptım.",
     en: "I studied Mathematics and Computer Science. I build data-driven software and large language model (LLM) applications with Python. I have worked on machine learning and RAG-based solutions in healthcare, manufacturing and hospitality.",
   } satisfies Localized,
-  links: {
-    github: "https://github.com/imfurkaann",
-    linkedin: "https://www.linkedin.com/in/imfurkaann/",
-    email: "imfurkaann@gmail.com",
-  },
+  email: "imfurkaann@gmail.com",
+  socials: [
+    { label: "GitHub", href: "https://github.com/imfurkaann" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/imfurkaann/" },
+    // TODO: Diğer sosyal medya hesaplarını ekle (X, Medium vb.).
+  ],
+  experience: [
+    {
+      role: "Data Scientist Intern",
+      company: "Nevisoft",
+      period: { tr: "Aralık 2022 – Haziran 2023", en: "December 2022 – June 2023" },
+      highlights: [
+        {
+          tr: "Veri hazırlama ve model karşılaştırma için yeniden kullanılabilir bir makine öğrenmesi iş akışı ve Ar-Ge ortamı kurdum.",
+          en: "Built a reusable machine learning workflow and research environment for data preparation and model comparison.",
+        },
+        {
+          tr: "Böbrek hastalığı tespiti için bir sınıflandırma modeli, üretim hatalarını yaklaşık dört saat önceden tahmin eden bir zaman serisi modeli geliştirdim.",
+          en: "Developed a classification model for kidney disease detection and a time-series model that predicts production errors about four hours ahead.",
+        },
+      ],
+    },
+    {
+      role: "AI Developer",
+      company: "CranioCatch",
+      period: { tr: "Haziran 2023 – Aralık 2023", en: "June 2023 – December 2023" },
+      highlights: [
+        {
+          tr: "İşaret dilleri için Stable Diffusion ve ControlNet ile sentetik görsel veri seti oluşturdum.",
+          en: "Generated synthetic image datasets for sign languages with Stable Diffusion and ControlNet.",
+        },
+        {
+          tr: "Diş hekimleri için RAG tabanlı bir soru-cevap sistemi ve yerel çalışan bir dil modeli çözümüne katkı sağladım.",
+          en: "Contributed to a RAG-based question answering system for dentists and a locally running language model solution.",
+        },
+      ],
+    },
+  ] satisfies Experience[],
+  // TODO: Sertifikaları ekle.
+  certificates: [] as Certificate[],
   skills: [
     "Python",
     "SQL",

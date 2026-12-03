@@ -44,13 +44,15 @@ export default async function ProjectPage({ params }: Props) {
         <p className="text-lg text-muted">{project.description[locale]}</p>
       </header>
 
-      <Image
-        src={project.image.src}
-        alt={project.image.alt[locale]}
-        width={1200}
-        height={630}
-        className="h-auto w-full"
-      />
+      {project.image && (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt[locale]}
+          width={1200}
+          height={630}
+          className="h-auto w-full"
+        />
+      )}
 
       <section aria-labelledby="tech-heading" className="flex flex-col gap-3">
         <h2 id="tech-heading" className="font-display text-2xl">

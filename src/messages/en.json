@@ -23,13 +23,13 @@
   "about": {
     "title": "About",
     "skills": "Skills",
-    "metaDescription": "Furkan Çelik's background, skills and work."
+    "metaDescription": "Furkan Çelik's background, skills and work.",
+    "experience": "Experience",
+    "certificates": "Certificates",
+    "noCertificates": "No certificates have been added yet."
   },
   "contact": {
     "title": "Contact",
-    "text": "Get in touch about projects or collaboration.",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "email": "Email"
+    "text": "Get in touch about projects or collaboration."
   }
 }

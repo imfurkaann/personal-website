@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/sections/Header";
+import { Footer } from "@/components/sections/Footer";
 import { routing } from "@/lib/i18n/routing";
 import { profile } from "@/content/profile";
 import "../globals.css";
@@ -51,6 +52,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <main id="main" className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
             {children}
           </main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>

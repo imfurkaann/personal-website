@@ -23,13 +23,13 @@
   "about": {
     "title": "Hakkımda",
     "skills": "Yetenekler",
-    "metaDescription": "Furkan Çelik'in eğitimi, yetenekleri ve çalışmaları."
+    "metaDescription": "Furkan Çelik'in eğitimi, yetenekleri ve çalışmaları.",
+    "experience": "Deneyim",
+    "certificates": "Sertifikalar",
+    "noCertificates": "Henüz sertifika eklenmedi."
   },
   "contact": {
     "title": "İletişim",
-    "text": "Projeler ve iş birlikleri için benimle iletişime geçebilirsin.",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "email": "E-posta"
+    "text": "Projeler ve iş birlikleri için benimle iletişime geçebilirsin."
   }
 }
