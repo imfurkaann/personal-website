@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useActionState, useContext, useEffect, useRef, type ReactNode } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { initialFormState, type FormState } from "@/lib/admin/state";
 import { Check } from "@/components/ui/Icons";
@@ -31,7 +31,6 @@ type Props = {
 
 export function EntityForm({ entity, action, initial, hidden, backHref, children }: Props) {
   const t = useTranslations("admin");
-  const locale = useLocale();
   const [state, formAction, pending] = useActionState(action, initialFormState);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -44,7 +43,6 @@ export function EntityForm({ entity, action, initial, hidden, backHref, children
   return (
     <FormContext.Provider value={{ entity, initial, state }}>
       <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-8">
-        <input type="hidden" name="locale" value={locale} />
         {Object.entries(hidden ?? {}).map(([name, value]) => (
           <input key={name} type="hidden" name={name} value={value} />
         ))}

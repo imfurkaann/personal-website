@@ -8,12 +8,10 @@ import { Close, Menu } from "@/components/ui/Icons";
 
 const items = [
   { key: "home", href: "/" },
-  { key: "about", href: "/about" },
-  { key: "experience", href: "/experience" },
-  { key: "projects", href: "/projects" },
+  { key: "about", href: "/hakkimda" },
+  { key: "experience", href: "/deneyim" },
   { key: "blog", href: "/blog" },
-  { key: "certificates", href: "/certificates" },
-  { key: "contact", href: "/contact" },
+  { key: "contact", href: "/iletisim" },
 ] as const;
 
 export function SiteHeader() {

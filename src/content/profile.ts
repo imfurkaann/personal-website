@@ -9,12 +9,6 @@ export type Experience = {
   highlights: Localized[];
 };
 
-export type Certificate = {
-  name: string;
-  issuer: string;
-  year: string;
-};
-
 // Site adresi: Cloudflare üzerinden alınan alan adı.
 export const profile = {
   name: "Furkan Çelik",
@@ -80,10 +74,6 @@ export const profile = {
       ],
     },
   ] satisfies Experience[],
-  // TODO: Aşağıdaki örnek kayıtlar geçicidir; gerçek sertifikalarla değiştir.
-  certificates: [
-    { name: "Örnek Sertifika", issuer: "Örnek Kurum", year: "2026" },
-  ] satisfies Certificate[],
   skills: [
     "Python",
     "SQL",

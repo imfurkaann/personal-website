@@ -7,8 +7,6 @@
     "home": "Ana sayfa",
     "about": "Hakkımda",
     "experience": "Deneyim",
-    "projects": "Projeler",
-    "certificates": "Sertifikalar",
     "blog": "Blog",
     "contact": "İletişim"
   },
@@ -35,29 +33,13 @@
     "metaDescription": "Furkan Çelik'in kısa özeti ve yetenekleri.",
     "skills": "Yetenekler",
     "toExperience": "Deneyimime bak",
-    "toProjects": "Projelerime bak"
+    "toContact": "Bana yaz"
   },
   "experience": {
     "title": "Deneyim",
     "lede": "Çalıştığım yerler ve orada yaptığım işler.",
     "metaDescription": "Furkan Çelik'in iş deneyimi.",
     "empty": "Henüz deneyim eklenmedi."
-  },
-  "projects": {
-    "title": "Projeler",
-    "lede": "Yapay zeka, veri ve yazılım alanında yaptığım çalışmalar.",
-    "metaDescription": "Furkan Çelik'in projeleri: yapay zeka, veri bilimi ve yazılım çalışmaları.",
-    "empty": "Henüz proje eklenmedi."
-  },
-  "projectDetail": {
-    "tech": "Kullanılan teknolojiler",
-    "back": "Tüm projeler"
-  },
-  "certificates": {
-    "title": "Sertifikalar",
-    "lede": "Tamamladığım eğitimler ve aldığım sertifikalar.",
-    "metaDescription": "Furkan Çelik'in sertifikaları.",
-    "empty": "Henüz sertifika eklenmedi."
   },
   "blog": {
     "title": "Blog",
@@ -69,10 +51,22 @@
   },
   "contact": {
     "title": "İletişim",
-    "lede": "Proje, iş birliği ya da kısa bir soru için yazabilirsin.",
+    "lede": "Proje, iş birliği ya da kısa bir soru için yaz. Aşağıdaki formu doldurabilir ya da doğrudan e-posta gönderebilirsin.",
     "metaDescription": "Furkan Çelik ile iletişime geç.",
-    "closing": "Bir projen ya da fikrin varsa yaz.",
-    "allWays": "Diğer yollar"
+    "emailTitle": "E-posta",
+    "emailText": "En doğrudan yol bu. Adresi kopyalayıp kendi e-posta uygulamandan da yazabilirsin.",
+    "copy": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "socials": "Sosyal bağlantılar",
+    "form": {
+      "title": "Mesaj yaz",
+      "name": "Adın",
+      "message": "Mesajın",
+      "placeholder": "Ne üzerine konuşmak istiyorsun?",
+      "send": "E-posta taslağını aç",
+      "hint": "E-posta uygulaman hazır bir taslakla açılır, göndermeden önce düzenleyebilirsin.",
+      "subject": "Siteden mesaj: {name}"
+    }
   },
   "admin": {
     "title": "Yönetim paneli",
@@ -84,8 +78,6 @@
       "overview": "Genel bakış",
       "profile": "Profil",
       "experience": "Deneyim",
-      "certificates": "Sertifikalar",
-      "projects": "Projeler",
       "posts": "Blog yazıları"
     },
     "menu": {
@@ -192,66 +184,6 @@
       "hints": {
         "period": "Örnek: Haziran 2023 – Aralık 2023",
         "sortOrder": "Küçük sayı önce görünür."
-      }
-    },
-    "certificates": {
-      "title": "Sertifikalar",
-      "text": "Aldığın sertifikalar. Sıra numarasına göre listelenir.",
-      "new": "Yeni sertifika",
-      "empty": {
-        "title": "Henüz sertifika yok",
-        "text": "İlk sertifikanı ekle; Sertifikalar sayfasında görünür."
-      },
-      "deleteConfirm": "{name} sertifikası silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
-      "sections": {
-        "certificate": "Sertifika"
-      },
-      "fields": {
-        "name": "Sertifika adı",
-        "issuer": "Veren kurum",
-        "year": "Yıl",
-        "sortOrder": "Sıra numarası"
-      },
-      "hints": {
-        "year": "Dört haneli yıl.",
-        "sortOrder": "Küçük sayı önce görünür."
-      }
-    },
-    "projects": {
-      "title": "Projeler",
-      "text": "Portföyündeki projeler. Her biri Projeler sayfasında ve kendi sayfasında görünür.",
-      "new": "Yeni proje",
-      "featuredPill": "Ana sayfada",
-      "empty": {
-        "title": "Henüz proje yok",
-        "text": "İlk projeni ekle; sitede hemen görünür."
-      },
-      "deleteConfirm": "{name} projesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
-      "sections": {
-        "content": "İçerik",
-        "details": "Ayrıntılar",
-        "image": "Görsel",
-        "imageText": "Görsel isteğe bağlıdır. Bir adres (https://...) ya da sitedeki bir dosya yolu (/gorsel.png) yaz."
-      },
-      "fields": {
-        "slug": "Kısa ad (adreste görünür)",
-        "title": "Başlık",
-        "description": "Açıklama",
-        "tech": "Teknolojiler",
-        "links": "Bağlantılar",
-        "featured": "Ana sayfada öne çıksın",
-        "sortOrder": "Sıra numarası",
-        "imageSrc": "Görsel adresi",
-        "imageAlt": "Görsel açıklaması"
-      },
-      "hints": {
-        "slug": "Küçük harf, rakam ve tire. Kayıttan sonra değiştirilemez. Örnek: otel-asistani",
-        "description": "İki üç cümle: proje ne yapıyor, sen ne yaptın.",
-        "tech": "Virgülle ayır. Örnek: Python, FastAPI, Redis",
-        "links": "Her satıra bir bağlantı: etiket|https://adres. İlk bağlantı ana düğme olur.",
-        "featured": "İşaretlersen ana sayfadaki seçili projeler listesine girer.",
-        "sortOrder": "Küçük sayı önce görünür.",
-        "imageAlt": "Görseli göremeyen ziyaretçiler için kısa bir tarif."
       }
     },
     "posts": {

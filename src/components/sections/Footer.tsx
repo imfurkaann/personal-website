@@ -2,7 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { getProfile } from "@/lib/content";
 
-const items = ["about", "experience", "projects", "certificates", "blog", "contact"] as const;
+const items = [
+  { key: "about", href: "/hakkimda" },
+  { key: "experience", href: "/deneyim" },
+  { key: "blog", href: "/blog" },
+  { key: "contact", href: "/iletisim" },
+] as const;
 
 export async function Footer() {
   const [t, profile] = await Promise.all([getTranslations(), getProfile()]);
@@ -16,9 +21,9 @@ export async function Footer() {
         </div>
         <nav aria-label={t("footer.nav")}>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {items.map((key) => (
+            {items.map(({ key, href }) => (
               <li key={key}>
-                <Link href={`/${key}`} className="inline-block py-1 text-muted hover:text-accent-strong">
+                <Link href={href} className="inline-block py-1 text-muted hover:text-accent-strong">
                   {t(`nav.${key}`)}
                 </Link>
               </li>
