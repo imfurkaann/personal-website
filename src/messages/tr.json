@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "title": "Furkan Çelik | Yazılım ve yapay zeka mühendisi",
+    "description": "CloudSpark'ta yazılım ve yapay zeka mühendisi olarak çalışıyorum. LLM ve RAG tabanlı ürünler geliştiriyorum."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "about": "Hakkımda",
+    "experience": "Deneyim",
+    "contact": "İletişim",
+    "menu": "Ana menü",
+    "switchLabel": "Dili İngilizce yap",
+    "switchTo": "EN"
+  },
+  "hero": {
+    "intro": "CloudSpark'ta yazılım ve yapay zeka mühendisiyim. LLM ve RAG tabanlı ürünler geliştiriyorum.",
+    "primary": "İletişime geç",
+    "secondary": "GitHub"
+  }
+}
