@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Tasarım değerleri: docs/research/deckerj-2-tokens.md temel alınır. Yalnızca açık tema. */
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #6b6b66;
+  --grey: #8c8c87;
+  --line: #e8e8e4;
+  --tile: #f2f2f0;
+  --brand: #1f3dff;
+  --brand-ink: #ffffff;
+  --success: #1a8f4c;
+  --wrap: 73.75rem;
+  --gutter: 1.75rem;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-grey: var(--grey);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-success: var(--success);
+
+  --font-display: var(--f-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--f-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+  --font-hand: var(--f-hand), cursive;
+
+  --radius-pill: 999px;
+  --radius-card: 1.25rem;
+  --radius-panel: 2.5rem;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (max-width: 700px) {
+  .wrap { padding-inline: 1.25rem; }
+}
+.section { padding-block: clamp(5rem, 10vw, 8rem); }
+
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 720; letter-spacing: -0.02em; line-height: 1; }
+.h-xl { font-size: clamp(2.25rem, 4vw, 3.875rem); }
+.h-lg { font-size: clamp(1.875rem, 3.2vw, 3rem); }
+.label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+/* İmza hap: 2px siyah çerçeve, sert gölge, hafif eğim. */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0 1.1rem;
+  background: var(--bg); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--radius-pill);
+  box-shadow: 0 4px 0 var(--ink);
+  font-family: var(--font-display); font-weight: 720; letter-spacing: -0.01em;
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+.pill-tilt-l { transform: rotate(-2deg); }
+.pill-tilt-r { transform: rotate(2deg); }
+.pill-brand { background: var(--brand); color: var(--brand-ink); }
+@media (hover: hover) {
+  a.pill:hover, button.pill:hover { transform: translateY(2px) rotate(0deg); box-shadow: 0 2px 0 var(--ink); }
+}
+a.pill:active, button.pill:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+
+/* Kaydırınca beliren öğeler: Reveal bileşeni `is-in` ekler. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
