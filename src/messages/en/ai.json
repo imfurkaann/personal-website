@@ -18,8 +18,8 @@
   "cards": [
     {
       "title": "LLM solutions for hospitality",
-      "tag": "4 solutions, 2 active",
-      "text": "I built four LLM-based software solutions for the hospitality sector; two are in active use."
+      "tag": "4 solutions",
+      "text": "I built four LLM-based software solutions for the hospitality sector."
     },
     {
       "title": "Local Llama inference",

@@ -18,8 +18,8 @@
   "cards": [
     {
       "title": "Konaklama için LLM çözümleri",
-      "tag": "4 çözüm, 2'si aktif",
-      "text": "Konaklama sektörü için LLM tabanlı dört yazılım çözümü geliştirdim; ikisi aktif kullanımda."
+      "tag": "4 çözüm",
+      "text": "Konaklama sektörü için LLM tabanlı dört yazılım çözümü geliştirdim."
     },
     {
       "title": "Yerel Llama çıkarımı",
