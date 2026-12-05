@@ -1,17 +1,10 @@
 {
-  "label": "Hakkımda",
-  "sentences": [
-    "Matematik ve Bilgisayar Bilimleri okudum; teorik altyapım güçlü.",
-    "Veri odaklı yazılım çözümleri geliştiriyorum.",
-    "Python, makine öğrenmesi ve büyük dil modelleri (LLM) ile çalışıyorum.",
-    "Sağlık simülasyonundan imalata farklı alanlarda yapay zeka modelleri geliştirdim.",
-    "Konaklama sektörü için dördü LLM tabanlı yazılım çözümü geliştirdim; ikisi aktif kullanımda.",
-    "Üniversitede Yapay Zeka Kulübü Başkanı olarak takımı yönettim, süreçleri planladım, etkinlikleri düzenledim.",
-    "Şimdi CloudSpark'ta Software and AI Engineer olarak çalışıyorum."
-  ],
-  "stats": {
-    "solutions": { "value": "4", "label": "LLM tabanlı çözüm", "note": "2 tanesi aktif kullanımda" },
-    "data": { "value": "50.000+", "label": "basınç verisi noktası" },
-    "forecast": { "value": "~4 saat", "label": "önceden hata tahmini" }
-  }
+  "aria": "Hakkımda",
+  "lead": ["Yazılım ve yapay zeka mühendisiyim:", "{{CloudSpark}}'ta,", "daha önce", "{{CranioCatch}}", "ve", "{{Nevisoft}}'ta."],
+  "lines": [
+    "Modelleri gerçek veride [[ölçerim|blue]],",
+    "LLM ve RAG sistemleri [[kurarım|pink]],",
+    "ve gerçek kullanıcılara [[ulaştırırım|lime]],",
+    "konaklama için [[4|ink]] çözüm, [[2|ink]] tanesi kullanımda."
+  ]
 }

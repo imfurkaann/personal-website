@@ -1,17 +1,10 @@
 {
-  "label": "About",
-  "sentences": [
-    "I studied Mathematics and Computer Science, so my theory foundation is strong.",
-    "I build data-driven software.",
-    "I work with Python, machine learning and large language models (LLMs).",
-    "I have built AI models in different fields, from healthcare simulation to manufacturing.",
-    "For the hospitality sector I built four LLM-based software solutions; two are in active use.",
-    "At university I led the AI Club as its president: I managed the team, planned the work and organised events.",
-    "Now I work at CloudSpark as a Software and AI Engineer."
-  ],
-  "stats": {
-    "solutions": { "value": "4", "label": "LLM-based solutions", "note": "2 in active use" },
-    "data": { "value": "50,000+", "label": "pressure data points" },
-    "forecast": { "value": "~4 hours", "label": "earlier fault forecast" }
-  }
+  "aria": "About me",
+  "lead": ["I'm a software and AI engineer at", "{{CloudSpark}},", "previously at", "{{CranioCatch}}", "and", "{{Nevisoft}}."],
+  "lines": [
+    "I [[measure|blue]] models on real data,",
+    "[[build|pink]] LLM and RAG systems,",
+    "and [[ship|lime]] them to real users,",
+    "[[4|ink]] solutions for hospitality, [[2|ink]] in use."
+  ]
 }
