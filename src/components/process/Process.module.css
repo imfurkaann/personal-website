@@ -110,7 +110,7 @@
 .pin { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-inline: var(--gutter); }
 
 /* Sabitlenen sahne: 620vh iz, içinde 100svh yapışkan sahne (4 adım, adım başı yaklaşık 130-150vh). */
-@media (min-width: 900px) and (hover: hover) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .section { padding-block: 0; }
   .track { height: 620vh; }
   .pin {

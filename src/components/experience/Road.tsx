@@ -292,6 +292,19 @@ export function Road({ items, popupLabel, title }: Props) {
             ))}
           </ol>
         </div>
+        <div className={s.caps}>
+          {items.map((it, i) => (
+            <div key={it.org} className={s.cap} data-i={i + 1}>
+              <p className={s.capOrg}>{it.org}</p>
+              <p className={s.capRole}>{it.role}</p>
+              <ul>
+                {it.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

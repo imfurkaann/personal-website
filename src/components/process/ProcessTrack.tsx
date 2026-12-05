@@ -17,7 +17,7 @@ type Props = {
 };
 
 // Sabitlenen sahne yalnızca geniş, yeterince yüksek, fareli ekranda ve hareket açıkken. CSS'teki sorguyla aynı.
-const PIN = "(min-width: 900px) and (hover: hover) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
+const PIN = "(min-height: 560px) and (prefers-reduced-motion: no-preference)";
 
 function subscribe(cb: () => void) {
   const m = window.matchMedia(PIN);

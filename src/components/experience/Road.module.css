@@ -153,3 +153,27 @@
 .love { position: absolute; left: 50%; top: -1.6rem; width: 1.5rem; margin-left: -0.75rem; color: #ef2583; opacity: 0; scale: 0.3; }
 .hero[data-win="true"] .love { animation: loveUp 1.6s 0.3s var(--ease-spring) forwards; }
 @keyframes loveUp { 0% { opacity: 0; scale: 0.3; translate: 0 0.8rem; } 25% { opacity: 1; scale: 1.15; } 40% { scale: 0.95; } 100% { opacity: 1; scale: 1; translate: 0 -0.4rem; } }
+
+/* Telefon ve dar ekran: kartlar düğmelerin üstüne değil, sahnenin altına tek bir açıklama olarak gelir. */
+.caps { display: none; }
+@media (max-width: 899px) {
+  .road { left: 12%; right: 12%; top: 31%; height: 12rem; translate: 0 0; }
+  .title { top: 5rem; }
+  .pop, .org, .role { display: none; }
+  .node { left: -1.15rem; top: -1.15rem; width: 2.3rem; height: 2.3rem; box-shadow: 0 3px 0 var(--ink); }
+  .heroInner { left: -2.1rem; top: -3.97rem; width: 4.2rem; }
+  .cloud { scale: calc(var(--cs) * 0.7); }
+  .caps { display: block; position: absolute; left: 1.25rem; right: 1.25rem; bottom: 2.25rem; height: 0; }
+  .cap {
+    position: absolute; inset: auto 0 0 0; padding: 1rem 1.15rem; background: var(--bg); border: 2px solid var(--ink); border-radius: 1.25rem; box-shadow: 0 5px 0 var(--ink);
+    opacity: 0; translate: 0 1rem; scale: 0.96; pointer-events: none; overflow: hidden;
+    transition: opacity 0.35s var(--ease-out), translate 0.5s var(--ease-spring), scale 0.5s var(--ease-spring);
+  }
+  .capOrg { margin: 0; font-family: var(--font-display); font-weight: 720; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .capRole { margin: 0.1rem 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
+  .cap ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.82rem; line-height: 1.35; }
+  .cap li { position: relative; padding-left: 0.9rem; }
+  .cap li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.4rem; height: 2px; background: var(--brand); }
+  .track[data-reached="1"] .cap[data-i="1"], .track[data-reached="2"] .cap[data-i="2"], .track[data-reached="3"] .cap[data-i="3"] { opacity: 1; translate: 0 0; scale: 1; }
+  .confetti b { --d: 2.4rem; }
+}
