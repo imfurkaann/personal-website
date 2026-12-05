@@ -1,0 +1,4 @@
+.page { min-height: 100svh; display: grid; place-items: center; background: var(--bg); }
+.heart { width: clamp(6rem, 22vw, 11rem); color: #ef2583; animation: beat 1.4s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { scale: 1; } 14% { scale: 1.16; } 28% { scale: 1; } 42% { scale: 1.1; } 70% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .heart { animation: none; } }

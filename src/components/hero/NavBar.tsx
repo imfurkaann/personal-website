@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { LocaleSwitch } from "@/components/ui/LocaleSwitch";
+import { SeloveBurst } from "@/components/ui/SeloveBurst";
 import { scrollToSection } from "@/lib/scrollToSection";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { Locale } from "@/lib/i18n/routing";
@@ -28,6 +29,8 @@ export function NavBar({ email, links, locale, text }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number>(0);
+  const [love, setLove] = useState(false);
+  const taps = useRef<number[]>([]);
 
   // Aşağı kaydırınca gizle, yukarı kaydırınca göster; aktif bölümü bul.
   useEffect(() => {
@@ -101,6 +104,16 @@ export function NavBar({ email, links, locale, text }: Props) {
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
+  // Logoya 1,2 saniye içinde üç kez tıklanırsa küçük bir sürpriz.
+  const tapLogo = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((x) => now - x < 1200), now];
+    if (taps.current.length >= 3) {
+      taps.current = [];
+      setLove(true);
+    }
+  };
+
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (!scrollToSection(id, reduce)) return;
     e.preventDefault();
@@ -120,7 +133,8 @@ export function NavBar({ email, links, locale, text }: Props) {
 
   return (
     <header ref={headerRef} className={s.nav}>
-      <a href="#home" onClick={go("home")} className={`pill ${s.logo}`} aria-label={text.home}>
+      {love ? <SeloveBurst onDone={() => setLove(false)} /> : null}
+      <a href="#home" onClick={(e) => { tapLogo(); go("home")(e); }} className={`pill ${s.logo}`} aria-label={text.home}>
         <span aria-hidden="true">FÇ</span>
       </a>
 

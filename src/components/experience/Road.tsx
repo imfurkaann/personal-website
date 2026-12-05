@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { TimelineItem } from "./Timeline";
+import { Heart } from "@/components/ui/Heart";
 import s from "./Road.module.css";
 
 // Sol alttan sağ üste yükselen patika (viewBox 1000x300). x tek yönlü artar.
@@ -252,6 +253,7 @@ export function Road({ items, popupLabel, title }: Props) {
                 </g>
               </svg>
               <span className={s.speed}><i /><i /><i /></span>
+              <Heart className={s.love} />
             </div>
           </div>
 
