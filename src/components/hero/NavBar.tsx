@@ -108,6 +108,7 @@ export function NavBar({ email, links, locale, text }: Props) {
   useEffect(() => {
     const id = window.setTimeout(() => {
       new window.Image().src = "/gifs/rose-cat.gif";
+      new window.Image().src = "/gifs/dancing-kitten.gif";
     }, 3000);
     return () => window.clearTimeout(id);
   }, []);

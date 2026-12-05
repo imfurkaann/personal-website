@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { TimelineItem } from "./Timeline";
 import { Heart } from "@/components/ui/Heart";
@@ -158,9 +157,6 @@ export function Road({ items, popupLabel, title }: Props) {
           <i className={s.cloud} style={{ "--cx": "14%", "--cy": "26%", "--cs": "1", "--par": "-4rem" } as CSSProperties} />
           <i className={s.cloud} style={{ "--cx": "58%", "--cy": "20%", "--cs": "0.7", "--par": "-2.2rem" } as CSSProperties} />
           <i className={s.cloud} style={{ "--cx": "82%", "--cy": "42%", "--cs": "0.85", "--par": "-3rem" } as CSSProperties} />
-        </div>
-        <div className={s.kitten} aria-hidden="true">
-          <Image src="/gifs/dancing-kitten.gif" alt="" width={200} height={200} unoptimized />
         </div>
         <div ref={road} className={s.road} data-shake="0">
           <svg className={s.land} viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">

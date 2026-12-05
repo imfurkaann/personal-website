@@ -23,8 +23,13 @@ export function SeloveBurst({ onDone }: { onDone: () => void }) {
   return (
     <div className={s.layer} aria-hidden="true">
       <div className={s.card}>
+        <div className={s.pair}>
         <div className={s.cat}>
           <Image src="/gifs/rose-cat.gif" alt="" width={200} height={284} unoptimized priority />
+        </div>
+        <div className={`${s.cat} ${s.kitten}`}>
+          <Image src="/gifs/dancing-kitten.gif" alt="" width={200} height={200} unoptimized priority />
+        </div>
         </div>
         <p className={`${s.word} pill`}>
           selove
