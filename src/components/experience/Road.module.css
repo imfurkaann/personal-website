@@ -1,20 +1,55 @@
 /* Sabitlenen yatay yol sahnesi. --q: yolun ilerlemesi (0..1). */
 .track { --q: 0; --y: 60%; height: 300vh; position: relative; margin-top: 2rem; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 40rem; display: block; }
-.road { position: absolute; left: 17%; right: 17%; top: calc(var(--y) - 7rem); height: 14rem; }
+.road { position: absolute; left: 24%; right: 16%; top: 34%; height: 19rem; }
 .bed, .fill { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .bed path, .fill path {
   fill: none; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0.1 16; vector-effect: non-scaling-stroke;
 }
 .bed path { stroke: var(--line); }
-.fill { clip-path: inset(0 calc((1 - var(--q)) * 100%) 0 0); }
+.fill { clip-path: inset(-20% calc((1 - var(--q)) * 100%) -20% 0); }
 .fill path { stroke: var(--brand); }
-.car {
-  position: absolute; left: 0; top: 50%; width: 1.8rem; height: 1.8rem; margin: -0.9rem 0 0 -0.9rem;
-  border: 2px solid var(--ink); border-radius: 50%; background: #c0ec5e; box-shadow: 0 3px 0 var(--ink);
-}
 .stops { list-style: none; margin: 0; padding: 0; }
-.stop { position: absolute; left: var(--x); top: var(--y); width: 0; }
+.stop { position: absolute; width: 0; height: 0; }
+
+/* Engeller: patikanın üstünde, parçalardan oluşur; güçle kırılınca parçalar uçar. */
+.ob { position: absolute; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; translate: -50% -100%; pointer-events: none; }
+.ob i {
+  display: block; background: var(--tile); border: 2px solid var(--ink); border-radius: 0.35rem;
+  transition: transform 0.7s var(--ease-out), opacity 0.6s 0.1s var(--ease-out);
+}
+.ob[data-broken="true"] i { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; }
+.rock { width: 1.5rem; } .rock i { width: 1.5rem; height: 1.1rem; border-radius: 0.6rem 0.6rem 0.3rem 0.3rem; }
+.log { width: 3.4rem; } .log i { width: 1.7rem; height: 1rem; }
+.boulder { width: 3.6rem; } .boulder i { width: 1.8rem; height: 1.5rem; border-radius: 0.8rem; }
+.wall { width: 3.4rem; } .wall i { width: 1.7rem; height: 1.15rem; }
+.wall i:nth-child(n+3) { margin-top: 0; }
+
+/* Çubuk adam. Konum JS'ten; güç düzeyi data-power (0 sade, 1 pelerin, 2 aura ve şimşek). */
+.hero { position: absolute; width: 0; height: 0; z-index: 3; }
+.heroInner { position: absolute; left: -2.5rem; top: -4.72rem; width: 5rem; transition: transform 0.12s linear; }
+.fig { display: block; width: 100%; overflow: visible; }
+.fig path, .fig .head { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.fig .head { fill: var(--bg); }
+.fig g { transform-box: fill-box; transform-origin: 50% 0%; }
+.cape { fill: var(--pink-fill, #f6559f) !important; stroke-width: 2.4 !important; opacity: 0; transform: scale(0.4); transform-origin: 24px 18px; transition: opacity 0.4s, transform 0.5s var(--ease-spring); }
+.aura { fill: #c0ec5e !important; stroke: none !important; opacity: 0; transition: opacity 0.4s; }
+.bolts path { stroke: #ef2583; stroke-width: 3; opacity: 0; }
+.hero:not([data-power="0"]) .cape { opacity: 1; transform: scale(1); }
+.hero[data-power="2"] .aura { opacity: 0.55; animation: pulse 0.9s ease-in-out infinite; }
+.hero[data-power="2"] .bolts path { opacity: 1; animation: flick 0.45s steps(2) infinite; }
+.hero[data-power="2"] .head { fill: #c0ec5e; }
+.hero[data-moving="1"] .legR { animation: swing 0.38s ease-in-out infinite alternate; }
+.hero[data-moving="1"] .legL { animation: swing 0.38s ease-in-out infinite alternate-reverse; }
+.hero[data-moving="1"] .armB { animation: swing 0.38s ease-in-out infinite alternate-reverse; }
+.hero[data-moving="1"] .armF { animation: swing 0.38s ease-in-out infinite alternate; }
+.legR { rotate: 14deg; } .legL { rotate: -14deg; } .armB { rotate: -18deg; } .armF { rotate: 22deg; }
+.hero[data-punch="true"] .armF { animation: none; rotate: -100deg; transition: rotate 0.15s; }
+.hero[data-win="true"] .armF, .hero[data-win="true"] .armB { animation: none; rotate: 160deg; }
+.hero[data-win="true"] .armB { rotate: -160deg; }
+@keyframes swing { from { rotate: -32deg; } to { rotate: 32deg; } }
+@keyframes pulse { 0%, 100% { scale: 0.92; } 50% { scale: 1.08; } }
+@keyframes flick { to { transform: translateX(2px); } }
 .node {
   position: absolute; left: -1.5rem; top: -1.5rem; width: 3rem; height: 3rem; display: grid; place-items: center;
   border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); box-shadow: 0 4px 0 var(--ink);
@@ -22,18 +57,18 @@
 }
 .check { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 24; stroke-dashoffset: 24; }
-.org, .role { position: absolute; left: 0; width: 15rem; margin: 0; transform: translateX(-50%); text-align: center; }
-.org { top: 2.4rem; font-family: var(--font-display); font-weight: 720; font-size: 1.35rem; letter-spacing: -0.02em; }
-.role { top: 4.2rem; color: var(--muted); font-size: 0.9rem; }
+.org, .role { position: absolute; left: 2rem; width: 10rem; margin: 0; text-align: left; }
+.org { top: -0.9rem; font-family: var(--font-display); font-weight: 720; font-size: 1.35rem; letter-spacing: -0.02em; }
+.role { top: 0.9rem; color: var(--muted); font-size: 0.9rem; }
 
 .pop {
-  position: absolute; left: 0; bottom: 2.6rem; width: 17rem; translate: -50% 0;
+  position: absolute; left: 0; bottom: 5.2rem; width: 17rem; translate: -60% 0;
   padding: 1rem 1.15rem 1.15rem; background: var(--bg); border: 2px solid var(--ink); border-radius: 1.25rem; box-shadow: 0 5px 0 var(--ink);
   opacity: 0; scale: 0.85; transform-origin: 50% 100%; pointer-events: none;
   transition: opacity 0.35s var(--ease-out), scale 0.5s var(--ease-spring);
 }
 .pop::after {
-  content: ""; position: absolute; left: 50%; bottom: -0.55rem; width: 0.9rem; height: 0.9rem; translate: -50% 0; rotate: 45deg;
+  content: ""; position: absolute; left: 60%; bottom: -0.55rem; width: 0.9rem; height: 0.9rem; translate: -50% 0; rotate: 45deg;
   background: var(--bg); border: solid var(--ink); border-width: 0 2px 2px 0;
 }
 .popLabel { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
