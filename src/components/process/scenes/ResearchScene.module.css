@@ -1,1 +1,176 @@
-.scene { position: absolute; inset: 0; }
+.scene {
+  --s: var(--sp, 1);
+  --pink: #ef2583;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 2cqw;
+  color: var(--ink);
+}
+
+.sample {
+  position: absolute;
+  left: 3cqw;
+  top: 2.5cqw;
+  font: 500 1.4cqw / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.badge {
+  --t: clamp(0, calc((var(--s) - 0.5) / 0.08), 1);
+  position: absolute;
+  right: 3cqw;
+  top: 2cqw;
+  padding: 0.6cqw 1.6cqw;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--brand-ink);
+  font: 600 1.7cqw / 1.2 var(--font-sans);
+  opacity: var(--t);
+  transform: scale(calc(0.7 + var(--t) * 0.3));
+  transform-origin: right center;
+}
+
+.colHead {
+  --t: clamp(0, calc((var(--s) - 0.48) / 0.1), 1);
+  position: absolute;
+  left: 62cqw;
+  top: 8cqw;
+  width: 34cqw;
+  padding-bottom: 0.6cqw;
+  border-bottom: 1px solid var(--line);
+  font: 500 1.4cqw / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: var(--t);
+}
+
+/* kâğıt not */
+.note {
+  --e: clamp(0, calc((var(--s) - var(--a)) / 0.08), 1);
+  --m: 0;
+  position: absolute;
+  left: calc(var(--x) * 1cqw + var(--m) * var(--dx) * 1cqw);
+  top: calc(var(--y) * 1cqw + var(--m) * var(--dy) * 1cqw);
+  width: calc(21cqw + var(--m) * 13cqw);
+  padding: 1.3cqw 1.5cqw;
+  border: 1px solid var(--line);
+  border-radius: 0.6cqw;
+  background: color-mix(in srgb, var(--tile), white calc(var(--m) * 100%));
+  box-shadow: 0 0.5cqw 1.4cqw -0.4cqw rgb(0 0 0 / 0.18);
+  font: 400 2.3cqw / 1.1 var(--font-hand);
+  opacity: var(--e);
+  transform: translateY(calc((1 - var(--e)) * 1.6cqw))
+    rotate(calc(var(--r) * 1deg * (1 - var(--m))));
+}
+
+.keep {
+  --m: clamp(0, calc((var(--s) - 0.52) / 0.14), 1);
+}
+
+.noise {
+  --f: clamp(0, calc((var(--s) - 0.44 - var(--k) * 0.025) / 0.1), 1);
+  opacity: calc(var(--e) * (1 - clamp(0, calc((var(--s) - 0.54 - var(--k) * 0.02) / 0.1), 1)));
+}
+
+.strike {
+  position: absolute;
+  left: 0.8cqw;
+  right: 0.8cqw;
+  top: 50%;
+  height: 0.45cqw;
+  margin-top: -0.2cqw;
+  border-radius: 1cqw;
+  background: var(--pink);
+  transform-origin: left center;
+  transform: scaleX(var(--f)) rotate(-1.5deg);
+}
+
+/* AI yanıt kartı */
+.ai {
+  --t: clamp(0, calc((var(--s) - 0.64) / 0.12), 1);
+  position: absolute;
+  left: 3cqw;
+  top: 37cqw;
+  width: 55cqw;
+  padding: 1.8cqw 2cqw;
+  border: 1px solid var(--line);
+  border-radius: 1.6cqw;
+  background: white;
+  box-shadow: 0 0.8cqw 2.4cqw -0.8cqw rgb(0 0 0 / 0.15);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 2cqw));
+}
+
+.aiHead {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  font: 500 1.4cqw / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dot {
+  width: 1.2cqw;
+  height: 1.2cqw;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.aiText {
+  margin: 1.2cqw 0 0;
+  font: 400 1.9cqw / 1.35 var(--font-sans);
+  clip-path: inset(0 calc((1 - clamp(0, calc((var(--s) - 0.68) / 0.1), 1)) * 100%) 0 0);
+}
+
+.src {
+  --t: clamp(0, calc((var(--s) - 0.78) / 0.08), 1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+  margin-top: 1.4cqw;
+  opacity: var(--t);
+}
+
+.src span {
+  padding: 0.5cqw 1.1cqw;
+  border-radius: var(--radius-pill);
+  background: var(--tile);
+  font: 500 1.4cqw / 1.2 var(--font-mono);
+  color: var(--muted);
+}
+
+/* karar kartı */
+.decision {
+  --t: clamp(0, calc((var(--s) - 0.84) / 0.1), 1);
+  position: absolute;
+  left: 62cqw;
+  top: 41cqw;
+  width: 34cqw;
+  padding: 1.6cqw 1.8cqw;
+  border: 0.3cqw solid var(--brand);
+  border-radius: 1.4cqw;
+  background: white;
+  box-shadow: 0 0.8cqw 2.4cqw -0.8cqw rgb(31 61 255 / 0.35);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 2cqw)) scale(calc(0.96 + var(--t) * 0.04));
+}
+
+.decLabel {
+  display: block;
+  font: 500 1.4cqw / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.decText {
+  display: block;
+  margin-top: 1cqw;
+  font: 600 2.6cqw / 1.15 var(--font-display);
+}

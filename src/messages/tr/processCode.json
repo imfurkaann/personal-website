@@ -1,1 +1,8 @@
-{}
+{
+  "example": "örnek",
+  "promptLabel": "İstem",
+  "prompt": "RAG sorgu fonksiyonu ekle: embedding, top_k=5, kaynaklı yanıt",
+  "reviewer": "Ben",
+  "comment": "Sıralama ters: en yüksek skor başa gelmeli.",
+  "badge": "gözden geçirildi"
+}

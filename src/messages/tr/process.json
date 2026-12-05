@@ -1,1 +1,38 @@
-{}
+{
+  "label": "Süreç",
+  "titleMuted": "Dört adım, tek iş:",
+  "titleInk": "çalışan yazılım.",
+  "stage": "Örnek · örnek veri",
+  "stepsAria": "Süreç adımları",
+  "toolsAria": "Bu adımda kullandığım araçlar",
+  "steps": [
+    {
+      "key": "research",
+      "label": "Araştır",
+      "title": "Önce problemi ve veriyi anlarım.",
+      "text": "Veriyi Jupyter ya da Colab'de keşfeder, eksik ve aykırı değerleri not ederim. Claude Code ile mevcut kodu ve belgeleri okuyup gerçekten neyin gerektiğini çıkarırım.",
+      "chips": ["Jupyter", "Colab", "EDA", "Matplotlib", "Seaborn", "Claude Code"]
+    },
+    {
+      "key": "code",
+      "label": "Kodla",
+      "title": "Küçük, denetlenebilir adımlarla yazarım.",
+      "text": "VS Code'da Claude Code ve Codex ile çalışırım: planı ben kurarım, üretilen her değişikliği okur ve gerekirse düzeltirim. Veri hatları için Python ve SQL, LLM tarafında LangChain ve Llama kullanırım.",
+      "chips": ["Python", "SQL", "Pandas", "NumPy", "scikit-learn", "LangChain", "Llama", "RAG", "VS Code", "Codex"]
+    },
+    {
+      "key": "bug",
+      "label": "Bug çöz",
+      "title": "Hatayı önce yeniden üretir, sonra düzeltirim.",
+      "text": "Hatayı küçük bir örnekle tekrar oluşturur, nedenini bulurum. Modellerde accuracy, precision, recall ve F1 değerlerini karşılaştırır, düzeltmeyi Git'te ayrı bir dalda tutarım.",
+      "chips": ["Git", "Claude Code", "Jupyter", "Model değerlendirme", "Zaman serisi", "Özellik mühendisliği"]
+    },
+    {
+      "key": "deploy",
+      "label": "Yayına al",
+      "title": "Gözden geçirip küçük parçalarla yayına alırım.",
+      "text": "Değişikliği okunabilir commit'lerle birleştiririm. Google Cloud ve MongoDB ile temel düzeyde çalıştım; yayından sonra çıktıyı kontrol ederim.",
+      "chips": ["Git", "Google Cloud (temel)", "MongoDB (temel)", "Vektör arama"]
+    }
+  ]
+}

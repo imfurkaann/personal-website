@@ -1,1 +1,18 @@
-{}
+{
+  "sample": "sample",
+  "meta": "Pull request · sample/app",
+  "title": "feat: RAG query function",
+  "branch": "feature/rag-query",
+  "check1": "Code review",
+  "check2": "Tests",
+  "check2Detail": "16/16 (sample)",
+  "check3": "Security scan",
+  "check4": "Preview deployment",
+  "step1": "Commit",
+  "step2": "Build",
+  "step3": "Test",
+  "step4": "Preview",
+  "step5": "Production",
+  "merge": "Merge → production",
+  "live": "Live"
+}

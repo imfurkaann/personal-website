@@ -1,1 +1,24 @@
-{}
+{
+  "sample": "sample notes",
+  "badge": "3 that matter",
+  "findings": "Findings",
+  "notes": {
+    "n1": "Which vector database?",
+    "n2": "k-NN or classification?",
+    "n3": "What should chunk_size be?",
+    "n4": "Is the data clean?",
+    "n5": "Should we switch frameworks?",
+    "n6": "What do the docs say?",
+    "n7": "Compare the alternatives"
+  },
+  "ai": {
+    "label": "AI answer",
+    "text": "Start chunk_size at 256-512 tokens and keep the overlap small. Measure retrieval quality with real queries.",
+    "src1": "source: documentation",
+    "src2": "source: paper"
+  },
+  "decision": {
+    "label": "Decision",
+    "text": "Measure first, then build"
+  }
+}

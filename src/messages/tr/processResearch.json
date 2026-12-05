@@ -1,1 +1,24 @@
-{}
+{
+  "sample": "örnek notlar",
+  "badge": "3 önemli",
+  "findings": "Bulgular",
+  "notes": {
+    "n1": "Hangi vektör veritabanı?",
+    "n2": "k-NN mi, sınıflandırma mı?",
+    "n3": "chunk_size ne olmalı?",
+    "n4": "Veri temiz mi?",
+    "n5": "Yeni framework'e geçelim mi?",
+    "n6": "Doküman ne diyor?",
+    "n7": "Alternatifleri karşılaştır"
+  },
+  "ai": {
+    "label": "AI yanıtı",
+    "text": "chunk_size için 256-512 token ile başla, örtüşmeyi küçük tut. Gerçek sorgularla geri getirme kalitesini ölç.",
+    "src1": "kaynak: dokümantasyon",
+    "src2": "kaynak: makale"
+  },
+  "decision": {
+    "label": "Karar",
+    "text": "Önce ölç, sonra kur"
+  }
+}

@@ -1,1 +1,8 @@
-{}
+{
+  "example": "sample",
+  "promptLabel": "Prompt",
+  "prompt": "Add a RAG query function: embedding, top_k=5, answer with sources",
+  "reviewer": "Me",
+  "comment": "Order is reversed: highest score should come first.",
+  "badge": "reviewed"
+}

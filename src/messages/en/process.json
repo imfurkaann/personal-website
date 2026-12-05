@@ -1,1 +1,38 @@
-{}
+{
+  "label": "Process",
+  "titleMuted": "Four steps, one job:",
+  "titleInk": "software that works.",
+  "stage": "Example · sample data",
+  "stepsAria": "Process steps",
+  "toolsAria": "Tools I use in this step",
+  "steps": [
+    {
+      "key": "research",
+      "label": "Research",
+      "title": "First I understand the problem and the data.",
+      "text": "I explore the data in Jupyter or Colab and note missing values and outliers. With Claude Code I read the existing code and docs to work out what is actually needed.",
+      "chips": ["Jupyter", "Colab", "EDA", "Matplotlib", "Seaborn", "Claude Code"]
+    },
+    {
+      "key": "code",
+      "label": "Code",
+      "title": "I write in small steps I can review.",
+      "text": "I work in VS Code with Claude Code and Codex: I set the plan, read every generated change and fix it when needed. Python and SQL for data pipelines, LangChain and Llama on the LLM side.",
+      "chips": ["Python", "SQL", "Pandas", "NumPy", "scikit-learn", "LangChain", "Llama", "RAG", "VS Code", "Codex"]
+    },
+    {
+      "key": "bug",
+      "label": "Fix bugs",
+      "title": "I reproduce the bug first, then fix it.",
+      "text": "I recreate the bug with a small example and find the cause. For models I compare accuracy, precision, recall and F1, and keep the fix on its own branch in Git.",
+      "chips": ["Git", "Claude Code", "Jupyter", "Model evaluation", "Time series", "Feature engineering"]
+    },
+    {
+      "key": "deploy",
+      "label": "Deploy",
+      "title": "I review, then ship in small pieces.",
+      "text": "I merge changes as readable commits. I have basic experience with Google Cloud and MongoDB, and I check the output after each release.",
+      "chips": ["Git", "Google Cloud (basic)", "MongoDB (basic)", "Vector search"]
+    }
+  ]
+}

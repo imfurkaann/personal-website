@@ -1,0 +1,127 @@
+/* Süreç bölümü kabuğu: başlık, adım çubuğu, 16:10 pencere (stage) ve adım açıklaması. */
+.section {
+  --soft: 0 1.75rem 3.5rem -1.75rem rgb(20 20 20 / 0.22), 0 0.25rem 0.75rem -0.25rem rgb(20 20 20 / 0.08);
+  --fade: 0.4s;
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+/* Başlık: iki tonlu, solda mavi dört yönlü ok imi. */
+.head { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
+.title {
+  max-width: 22ch;
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.muted { color: var(--grey); }
+.mark {
+  display: inline-grid; place-items: center;
+  width: 0.92em; height: 0.92em; margin-inline-end: 0.22em; vertical-align: -0.08em;
+  border: 2px solid var(--ink); border-radius: 0.24em;
+  background: var(--brand); color: var(--brand-ink);
+  box-shadow: 0 0.06em 0 var(--ink);
+  rotate: -6deg;
+}
+.markIcon { width: 68%; height: 68%; }
+
+/* Adım çubuğu: aktif adım imza hap, diğerleri soluk; aralarında ilerledikçe dolan çizgi. */
+.steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 0.75rem; }
+.stepItem { display: flex; align-items: center; }
+.step { min-height: 2.5rem; padding: 0 0.95rem; font-size: 0.9375rem; white-space: nowrap; }
+.stepIcon { flex: none; font-size: 1.05em; }
+.steps .step:not([aria-current]) {
+  border-color: var(--line); color: var(--muted); box-shadow: none; background: var(--bg);
+}
+.steps .step:not([aria-current]) .stepIcon { color: var(--grey); }
+@media (hover: hover) {
+  .steps .step:not([aria-current]):hover { border-color: var(--ink); color: var(--ink); transform: none; }
+}
+.steps .step { transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.18s var(--ease-out); }
+.line {
+  position: relative; overflow: hidden;
+  width: clamp(1.25rem, 3.4vw, 3.25rem); height: 2px; margin-inline: 0.5rem;
+  background: var(--line); border-radius: var(--radius-pill);
+}
+.line::after {
+  content: ""; position: absolute; inset: 0; background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(clamp(0, calc(var(--p, 0) * var(--n, 4) - var(--i)), 1));
+}
+
+/* Pencere çerçevesi: üstte üç nokta ve küçük başlık, altında 16:10 stage. */
+.frame {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--soft);
+}
+.bar { display: flex; align-items: center; gap: 0.4rem; height: 2.25rem; padding-inline: 0.9rem; border-bottom: 1px solid var(--line); }
+.dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--line); }
+.barTitle { margin-inline-start: auto; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Sahne kapları: yalnızca aktif olan görünür; geçişte kısa çapraz solma.
+   Her kap kendi --sp değerini --p'den türetir: çıkan sahne son hâlinde kalarak söner. */
+.slot {
+  --sp: clamp(0, calc((var(--p, 0) * var(--n, 4) - var(--i)) / 0.85), 1);
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--fade) var(--ease-out), visibility 0s linear var(--fade);
+}
+.slot[data-on="true"] { opacity: 1; visibility: visible; transition: opacity var(--fade) var(--ease-out), visibility 0s; }
+
+/* Açıklama: başlık, 1-2 cümle, araç çipleri. */
+.captions { display: grid; width: 100%; max-width: 44rem; margin-inline: auto; }
+.caption { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+.captions > .caption {
+  grid-area: 1 / 1;
+  opacity: 0; transform: translateY(0.4rem); pointer-events: none;
+  transition: opacity var(--fade) var(--ease-out), transform var(--fade) var(--ease-out);
+}
+.captions > .caption[data-on="true"] { opacity: 1; transform: none; pointer-events: auto; }
+.capTitle { font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -0.015em; line-height: 1.2; }
+.capText { max-width: 38rem; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin-top: 0.25rem; }
+.chip {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5;
+  color: var(--ink); background: var(--tile);
+  border: 1px solid var(--line); border-radius: var(--radius-pill);
+}
+
+/* Küçük ekran, dokunmatik, alçak ekran ya da azaltılmış hareket: alt alta bloklar. */
+.blocks { display: flex; flex-direction: column; gap: clamp(3.5rem, 9vw, 5.5rem); margin-top: clamp(2.5rem, 7vw, 4rem); }
+.block { display: flex; flex-direction: column; gap: 1.25rem; }
+.blockHead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 52rem; width: 100%; margin-inline: auto; }
+.num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+/* Hidrasyondan önceki dar ekran görünümü: pin akışta kalır. */
+.pin { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-inline: var(--gutter); }
+
+/* Sabitlenen sahne: 620vh iz, içinde 100svh yapışkan sahne (4 adım, adım başı yaklaşık 130-150vh). */
+@media (min-width: 900px) and (hover: hover) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .section { padding-block: 0; }
+  .track { height: 620vh; }
+  .pin {
+    position: sticky; top: 0;
+    height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(0.9rem, 2.4vh, 1.75rem);
+    padding: 4.75rem var(--gutter) 1.5rem;
+  }
+  .pin .head { gap: 0.6rem; }
+  .pin .title { font-size: clamp(2rem, min(3.6vw, 5.6vh), 3.5rem); max-width: none; }
+  /* Pencere, başlık + çubuk + açıklama için yer bırakacak kadar küçülür. */
+  .pin .frame { width: min(100%, 52rem, calc((100svh - 25rem) * 1.6)); }
+}

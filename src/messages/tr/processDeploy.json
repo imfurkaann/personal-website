@@ -1,1 +1,18 @@
-{}
+{
+  "sample": "örnek",
+  "meta": "Pull request · örnek/uygulama",
+  "title": "feat: RAG sorgu fonksiyonu",
+  "branch": "feature/rag-sorgu",
+  "check1": "Kod incelemesi",
+  "check2": "Testler",
+  "check2Detail": "16/16 (örnek)",
+  "check3": "Güvenlik taraması",
+  "check4": "Önizleme dağıtımı",
+  "step1": "Commit",
+  "step2": "Build",
+  "step3": "Test",
+  "step4": "Önizleme",
+  "step5": "Üretim",
+  "merge": "Merge → production",
+  "live": "Yayında"
+}
