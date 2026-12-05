@@ -32,7 +32,7 @@ export function SeloveBurst({ onDone }: { onDone: () => void }) {
         </div>
         </div>
         <p className={`${s.word} pill`}>
-          selove
+          for my baby
           <Heart className={s.tail} />
         </p>
         <div className={s.burst}>
