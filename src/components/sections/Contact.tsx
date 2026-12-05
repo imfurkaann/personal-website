@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { profile } from "@/content/profile";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Clocks } from "@/components/contact/Clocks";
 import s from "@/components/contact/Contact.module.css";
 
@@ -39,9 +40,7 @@ export async function Contact() {
             {t("mail")} ↗
           </a>
           <span className={s.spacer} />
-          <a className={`pill ${s.up}`} href="#home">
-            ↑ {t("top")}
-          </a>
+          <BackToTop className={`pill ${s.up}`}>↑ {t("top")}</BackToTop>
         </div>
 
         <span className={`${s.name} display`} aria-hidden="true">

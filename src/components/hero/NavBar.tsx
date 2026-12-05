@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { LocaleSwitch } from "@/components/ui/LocaleSwitch";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { Locale } from "@/lib/i18n/routing";
 import s from "./Nav.module.css";
@@ -101,10 +102,8 @@ export function NavBar({ email, links, locale, text }: Props) {
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    const el = document.getElementById(id);
-    if (!el) return;
+    if (!scrollToSection(id, reduce)) return;
     e.preventDefault();
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
   };
 

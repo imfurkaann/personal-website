@@ -111,9 +111,9 @@
 }
 .check { width: 62%; height: 62%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 24; stroke-dashoffset: 24; }
-.org, .role { position: absolute; left: 2rem; width: 10rem; margin: 0; text-align: left; }
-.org { top: -0.9rem; font-family: var(--font-display); font-weight: 720; font-size: 1.35rem; letter-spacing: -0.02em; }
-.role { top: 0.9rem; color: var(--muted); font-size: 0.9rem; }
+.org, .role { position: absolute; left: -1.5rem; width: 10rem; margin: 0; text-align: left; }
+.org { top: 2.2rem; font-family: var(--font-display); font-weight: 720; font-size: 1.35rem; letter-spacing: -0.02em; }
+.role { top: 4rem; color: var(--muted); font-size: 0.9rem; }
 
 .pop {
   position: absolute; left: 0; bottom: 3.6rem; width: 17rem; translate: -60% 0;
