@@ -1,0 +1,32 @@
+/* deckerj'deki mavi iletişim paneli: sol başlık, sağda saat kartları, düğmeler, dev isim. */
+.panel { --lime-top: #c0ec5e; --lime-bot: #aadf37; overflow: clip; }
+.top { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 900px) { .top { grid-template-columns: 1.1fr 1fr; gap: 3rem; } }
+.title { color: #fff; font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1.04; max-width: 14ch; text-wrap: balance; }
+
+.clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.clock {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--bg); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 1.25rem; box-shadow: 0 4px 0 var(--ink);
+}
+.home { background: radial-gradient(130% 120% at 50% 0%, var(--lime-top), var(--lime-bot) 70%); }
+.tiltL { rotate: -1.5deg; }
+.tiltR { rotate: 1.5deg; }
+.city { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-display); font-weight: 720; font-size: 1.05rem; }
+.code { font-size: 0.8rem; }
+.time { font-family: var(--font-display); font-weight: 720; letter-spacing: -0.03em; line-height: 1; font-size: clamp(2.25rem, 4.2vw, 3.5rem); font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-start; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgb(20 20 20 / 0.07); font-family: var(--font-mono); font-size: 0.75rem; }
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--grey); }
+.status[data-state="working"] .dot { background: var(--success); }
+.status[data-state="offline"] .dot { background: #e0a100; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.spacer { flex: 1; }
+.up { background: rgb(255 255 255 / 0.95); border-color: transparent; box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.35); }
+
+.name { display: block; margin-top: clamp(3rem, 7vw, 6rem); color: #fff; white-space: nowrap; text-align: center;
+  font-family: var(--font-display); font-weight: 720; letter-spacing: -0.05em; line-height: 0.82;
+  font-size: min(14vw, 11rem); }
+.legal { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.3); font-size: 0.875rem; color: rgb(255 255 255 / 0.85); }

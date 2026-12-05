@@ -1,1 +1,15 @@
-{"kicker":"Contact","title":"Let's build something together.","lead":"Write about a project, a role or just to say hi; I read every email myself.","write":"Write","copy":"Copy","copied":"Copied","top":"Back to top","clock":"Local time","signature":"Designed and coded by me."}
+{
+  "title": "Let's build something together.",
+  "github": "GitHub",
+  "linkedin": "LinkedIn",
+  "mail": "Email",
+  "top": "Back to top",
+  "clocksLabel": "Local times",
+  "clocks": {
+    "tr": "Türkiye",
+    "de": "Germany",
+    "working": "working",
+    "offline": "offline",
+    "asleep": "asleep"
+  }
+}

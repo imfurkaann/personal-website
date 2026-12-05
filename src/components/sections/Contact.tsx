@@ -1,45 +1,54 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { profile } from "@/content/profile";
-import { CopyEmail } from "@/components/contact/CopyEmail";
-import { LocalClock } from "@/components/contact/LocalClock";
+import { Clocks } from "@/components/contact/Clocks";
+import s from "@/components/contact/Contact.module.css";
 
-const linkedin = (profile as { linkedin?: string }).linkedin; // TODO: LinkedIn adresi profile.ts'e eklenince görünür
+// TODO: LinkedIn adresi kullanıcıdan gelince profile.ts'e `linkedin` olarak eklenir; düğme o zaman görünür.
+const linkedin = (profile as { linkedin?: string }).linkedin;
 
 export async function Contact() {
   const t = await getTranslations("contact");
-  const locale = await getLocale();
   const year = new Date().getFullYear();
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="rounded-t-[2.5rem] bg-brand text-brand-ink">
+    <section id="contact" aria-labelledby="contact-title" className={`${s.panel} rounded-t-[2.5rem] bg-brand text-brand-ink`}>
       <div className="wrap section">
-        <p className="label" style={{ color: "inherit", opacity: 0.85 }}>{t("kicker")}</p>
-        <h2 id="contact-title" className="h-xl mt-4 max-w-[18ch] text-balance">{t("title")}</h2>
-        <p className="mt-4 max-w-[48ch] text-base">{t("lead")}</p>
-
-        <p className="display mt-10 break-all text-[clamp(1.5rem,5.2vw,3.75rem)]">{profile.email}</p>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a className="pill" href={`mailto:${profile.email}`}>{t("write")}</a>
-          <CopyEmail email={profile.email} copy={t("copy")} copied={t("copied")} />
-          <a className="pill" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          {linkedin ? (
-            <a className="pill" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          ) : null}
+        <div className={s.top}>
+          <h2 id="contact-title" className={`${s.title} display`}>{t("title")}</h2>
+          <Clocks
+            ariaLabel={t("clocksLabel")}
+            labels={{
+              tr: t("clocks.tr"),
+              de: t("clocks.de"),
+              working: t("clocks.working"),
+              offline: t("clocks.offline"),
+              asleep: t("clocks.asleep"),
+            }}
+          />
         </div>
 
-        <footer className="mt-24 border-t border-white/30 pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="display text-lg">
-              {profile.firstName} {profile.lastName} <span className="font-sans text-sm font-normal">© {year}</span>
-            </p>
-            <a href="#home" className="underline underline-offset-4">{t("top")}</a>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <LocalClock locale={locale} label={t("clock")} />
-            <p className="text-sm">{t("signature")}</p>
-          </div>
-        </footer>
+        <div className={s.actions}>
+          <a className="pill pill-tilt-l" href={profile.github} target="_blank" rel="noopener noreferrer">
+            {t("github")} ↗
+          </a>
+          {linkedin ? (
+            <a className="pill pill-tilt-r" href={linkedin} target="_blank" rel="noopener noreferrer">
+              {t("linkedin")} ↗
+            </a>
+          ) : null}
+          <a className="pill pill-tilt-l" href={`mailto:${profile.email}`}>
+            {t("mail")} ↗
+          </a>
+          <span className={s.spacer} />
+          <a className={`pill ${s.up}`} href="#home">
+            ↑ {t("top")}
+          </a>
+        </div>
+
+        <span className={`${s.name} display`} aria-hidden="true">
+          {profile.firstName} {profile.lastName}
+        </span>
+        <p className={s.legal}>© {year} {profile.firstName} {profile.lastName}</p>
       </div>
     </section>
   );
