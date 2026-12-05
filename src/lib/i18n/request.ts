@@ -3,7 +3,7 @@ import { getRequestConfig } from "next-intl/server";
 import { LOCALE_COOKIE, defaultLocale, isLocale } from "./routing";
 
 // Metinler bölüm başına bir dosyada: src/messages/<dil>/<bölüm>.json
-const namespaces = ["meta", "nav", "hero", "about", "experience", "skills", "ai", "contact"] as const;
+const namespaces = ["meta", "nav", "hero", "about", "experience", "process", "processResearch", "processCode", "processBug", "processDeploy", "ai", "contact"] as const;
 
 export default getRequestConfig(async () => {
   const stored = (await cookies()).get(LOCALE_COOKIE)?.value;

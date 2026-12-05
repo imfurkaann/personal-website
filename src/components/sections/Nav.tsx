@@ -3,7 +3,7 @@ import { NavBar } from "@/components/hero/NavBar";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/lib/i18n/routing";
 
-const SECTIONS = ["about", "experience", "skills", "ai", "contact"] as const;
+const SECTIONS = ["about", "experience", "process", "ai", "contact"] as const;
 
 export async function Nav() {
   const t = await getTranslations("nav");
