@@ -15,28 +15,6 @@
   text-wrap: balance;
 }
 
-/* Bağlam satırı: gri, kelime kelime bulanıklıktan belirir. */
-.lead { display: block; font-size: 0.7em; margin-bottom: 0.55em; letter-spacing: -0.02em; color: var(--grey); }
-.tw {
-  display: inline-block;
-  margin-inline: 0.15em;
-  opacity: 0;
-  translate: 0 0.32em;
-  filter: blur(6px);
-  transition: opacity 0.4s var(--ease-out), translate 0.5s var(--ease-out), filter 0.4s var(--ease-out);
-  transition-delay: calc(var(--i) * 45ms);
-}
-.in .tw { opacity: 1; translate: 0 0; filter: none; }
-
-.chip {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 1.2em; padding: 0 0.42em; margin: 0 0.04em; vertical-align: -0.1em;
-  border-radius: var(--radius-pill); background: var(--bg); color: var(--ink);
-  border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
-  rotate: -2deg; font-size: 0.8em; line-height: 1;
-}
-.chipAlt { rotate: 2deg; }
-
 /* Satırlar: önce soluk, yanınca mürekkep. */
 .row { display: block; color: var(--dim); opacity: 0; transform: translateY(0.5em); filter: blur(8px);
   transition: color 0.5s var(--ease-out), opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
@@ -70,7 +48,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tw, .row { opacity: 1; transform: none; translate: 0 0; filter: none; transition: none; }
+  .row { opacity: 1; transform: none; translate: 0 0; filter: none; transition: none; }
   .row { color: var(--ink); }
 }
 @media (max-width: 700px) {

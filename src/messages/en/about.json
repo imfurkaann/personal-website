@@ -1,10 +1,9 @@
 {
   "aria": "About me",
-  "lead": ["I'm a software and AI engineer at", "{{CloudSpark}},", "previously at", "{{CranioCatch}}", "and", "{{Nevisoft}}."],
   "lines": [
-    "I [[measure|blue]] models on real data,",
-    "[[build|pink]] LLM and RAG systems,",
-    "and [[ship|lime]] them to real users,",
-    "[[4|ink]] solutions for hospitality, [[2|ink]] in use."
+    "I [[research|blue]] the problem,",
+    "[[code|pink]] the solution,",
+    "[[fix|lime]] the bugs,",
+    "and [[deploy|ink]] it."
   ]
 }

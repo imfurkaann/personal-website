@@ -3,21 +3,13 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import s from "./Bio.module.css";
 
-type Props = { lead: string[]; lines: string[] };
+type Props = { lines: string[] };
 
-// Metin işaretleri: {{Kurum}} = hap etiketi, [[kelime|renk]] = renkli hap (blue, pink, lime, ink).
-const token = /(\{\{[^}]+\}\}|\[\[[^\]]+\]\])/g;
+// Metin işareti: [[kelime|renk]] = renkli hap (blue, pink, lime, ink).
+const token = /(\[\[[^\]]+\]\])/g;
 
-function parse(text: string, chipTilt = false): ReactNode[] {
+function parse(text: string): ReactNode[] {
   return text.split(token).filter(Boolean).map((part, i) => {
-    if (part.startsWith("{{")) {
-      // TODO(görsel): kurum logoları gelince metin etiketi yerine logo konur
-      return (
-        <span key={i} className={`${s.chip} ${chipTilt ? s.chipAlt : ""}`}>
-          {part.slice(2, -2)}
-        </span>
-      );
-    }
     if (part.startsWith("[[")) {
       const [word, kind] = part.slice(2, -2).split("|");
       return (
@@ -32,8 +24,8 @@ function parse(text: string, chipTilt = false): ReactNode[] {
 
 const sticky = "(min-width: 901px) and (hover: hover) and (min-height: 640px)";
 
-/** Kısa tanıtım: üstte soluk bağlam satırı, altında kaydırdıkça sırayla yanan, renkli hap kelimeli satırlar. */
-export function Bio({ lead, lines }: Props) {
+/** Kısa tanıtım: kaydırdıkça sırayla yanan, renkli hap kelimeli satırlar. */
+export function Bio({ lines }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLHeadingElement>(null);
 
@@ -112,22 +104,10 @@ export function Bio({ lead, lines }: Props) {
     };
   }, []);
 
-  let chipIndex = 0;
   return (
     <div ref={track} className={s.track}>
       <div className="wrap">
         <h2 ref={root} className={s.bio}>
-          <span className={s.lead}>
-            {lead.map((part, i) => {
-              const isChip = part.includes("{{");
-              const tilt = isChip && chipIndex++ % 2 === 1;
-              return (
-                <span key={i} className={s.tw} style={{ "--i": i } as CSSProperties}>
-                  {parse(part, tilt)}
-                </span>
-              );
-            })}
-          </span>
           {lines.map((line, i) => (
             <span key={i} data-row className={s.row} style={{ "--l": i } as CSSProperties}>
               {parse(line)}

@@ -1,10 +1,9 @@
 {
   "aria": "Hakkımda",
-  "lead": ["Yazılım ve yapay zeka mühendisiyim:", "{{CloudSpark}}'ta,", "daha önce", "{{CranioCatch}}", "ve", "{{Nevisoft}}'ta."],
   "lines": [
-    "Modelleri gerçek veride [[ölçerim|blue]],",
-    "LLM ve RAG sistemleri [[kurarım|pink]],",
-    "ve gerçek kullanıcılara [[ulaştırırım|lime]],",
-    "konaklama için [[4|ink]] çözüm, [[2|ink]] tanesi kullanımda."
+    "Önce [[araştırırım|blue]],",
+    "sonra [[kodlarım|pink]],",
+    "bug'ları [[çözerim|lime]],",
+    "ve [[deploy|ink]] ederim."
   ]
 }
