@@ -1,0 +1,6 @@
+/* Geniş, fareli ekranda yatay yol; diğerlerinde alt alta kartlar. */
+.wide { display: none; }
+@media (min-width: 900px) and (hover: hover) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .wide { display: block; }
+  .narrow { display: none; }
+}

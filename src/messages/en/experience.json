@@ -1,12 +1,14 @@
 {
   "title": "Experience",
-  "lead": "Where I have worked and studied.",
+  "lead": "Where I have worked, oldest to newest.",
   "items": [
     {
       "role": "Software and AI Engineer",
       "org": "CloudSpark",
       "date": "Now",
-      "points": ["Details coming soon."]
+      "points": [
+        "Details coming soon."
+      ]
     },
     {
       "role": "AI Developer",
@@ -27,12 +29,7 @@
         "Built a kidney disease classification model on clinical patient data.",
         "Built a model that forecasts production faults from factory sensor data about four hours before the existing process."
       ]
-    },
-    {
-      "role": "Mathematics and Computer Science (BSc)",
-      "org": "Eskişehir Osmangazi University",
-      "date": "Feb 2026",
-      "points": ["President of the AI Club."]
     }
-  ]
+  ],
+  "popupLabel": "What I did"
 }
