@@ -1,1 +1,18 @@
-{}
+{
+  "label": "Ana menü",
+  "home": "Başa dön, Furkan Çelik",
+  "links": {
+    "about": "Hakkımda",
+    "experience": "Deneyim",
+    "skills": "Yetenekler",
+    "ai": "Yapay zeka",
+    "contact": "İletişim"
+  },
+  "copy": "Kopyala",
+  "copyShort": "E-posta",
+  "copyLabel": "E-posta adresimi kopyala",
+  "copied": "Kopyalandı",
+  "copiedLive": "E-posta adresi panoya kopyalandı",
+  "localeLabel": "Switch to English",
+  "localeText": "EN"
+}

@@ -1,1 +1,27 @@
-{}
+{
+  "label": "Skills",
+  "title": "What I work with",
+  "intro": "With a background in mathematics and computer science, I work on everything from data to models. These are the main areas I use.",
+  "cards": [
+    {
+      "title": "Data and machine learning",
+      "text": "Classification and time series models, data cleaning and feature selection.",
+      "tags": ["Python", "Pandas", "NumPy", "scikit-learn", "EDA", "Feature engineering", "Supervised learning", "Time series", "k-NN", "Matplotlib", "Seaborn"]
+    },
+    {
+      "title": "LLM and RAG",
+      "text": "Language model systems that run on your own data, from document to answer.",
+      "tags": ["LLM", "RAG", "LangChain", "Llama", "Prompt engineering", "Embeddings", "Vector search"]
+    },
+    {
+      "title": "Image and generative models",
+      "text": "Image models for synthetic data generation, with pose control.",
+      "tags": ["Stable Diffusion", "ControlNet", "OpenPose"]
+    },
+    {
+      "title": "Tools and cloud",
+      "text": "My daily working environment, plus basic cloud and database knowledge.",
+      "tags": ["Git", "Jupyter", "VS Code", "Claude Code", "Codex", "Colab", "Google Cloud (basic)", "SQL", "MongoDB (basic)"]
+    }
+  ]
+}

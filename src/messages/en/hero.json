@@ -1,1 +1,12 @@
-{}
+{
+  "a1": "I build data-driven software",
+  "a2": "with Python, machine learning and LLMs.",
+  "aSub": "Software and AI Engineer at CloudSpark.",
+  "b1": "I start with the data,",
+  "b2": "then build the model and measure it.",
+  "bSub": "From healthcare simulation to manufacturing, I have built models in different fields.",
+  "note": "hover me, I scatter",
+  "hello": "Hi, I'm Furkan",
+  "portraitAlt": "Portrait of Furkan Çelik drawn with characters",
+  "words": ["import pandas as pd", "model.fit(X, y)", "RAG", "embedding", "top_k=5", "precision", "recall", "F1", "k-NN", "chunk_size", "cosine", "LangChain", "Llama", "ControlNet", "OpenPose", "scikit-learn", "train_test_split", "np.nan", "SELECT *", "vector index", "prompt", "EDA", "y_pred", "def predict():", "Jupyter", "git commit", "time series", "accuracy", "Stable Diffusion", "feature_cols", "{ \"json\": true }", "Σ"]
+}

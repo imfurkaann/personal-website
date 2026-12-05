@@ -1,1 +1,18 @@
-{}
+{
+  "label": "Main menu",
+  "home": "Back to top, Furkan Çelik",
+  "links": {
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "ai": "AI",
+    "contact": "Contact"
+  },
+  "copy": "Copy",
+  "copyShort": "Email",
+  "copyLabel": "Copy my email address",
+  "copied": "Copied",
+  "copiedLive": "Email address copied to clipboard",
+  "localeLabel": "Türkçeye geç",
+  "localeText": "TR"
+}

@@ -1,1 +1,38 @@
-{}
+{
+  "title": "Experience",
+  "lead": "Where I have worked and studied.",
+  "items": [
+    {
+      "role": "Software and AI Engineer",
+      "org": "CloudSpark",
+      "date": "Now",
+      "points": ["Details coming soon."]
+    },
+    {
+      "role": "AI Developer",
+      "org": "CranioCatch",
+      "date": "Jun 2023 – Dec 2023",
+      "points": [
+        "Built a synthetic dataset for sign languages with Stable Diffusion and ControlNet.",
+        "Built a RAG system for dentists: document ingestion, chunking, embeddings, semantic search.",
+        "Built local Llama inference and RAG for language schools; the data stays on-site."
+      ]
+    },
+    {
+      "role": "Data Scientist Intern",
+      "org": "Nevisoft",
+      "date": "Dec 2022 – Jun 2023",
+      "points": [
+        "Built reusable machine learning workflows with Python, Pandas, NumPy and scikit-learn.",
+        "Built a kidney disease classification model on clinical patient data.",
+        "Built a model that forecasts production faults from factory sensor data about four hours before the existing process."
+      ]
+    },
+    {
+      "role": "Mathematics and Computer Science (BSc)",
+      "org": "Eskişehir Osmangazi University",
+      "date": "Feb 2026",
+      "points": ["President of the AI Club."]
+    }
+  ]
+}

@@ -1,1 +1,27 @@
-{}
+{
+  "label": "Yetenekler",
+  "title": "Hangi araçlarla çalışıyorum",
+  "intro": "Matematik ve bilgisayar bilimleri temelimle veriden modele uzanan işlerde çalışıyorum. Aşağıda kullandığım başlıca alanlar var.",
+  "cards": [
+    {
+      "title": "Veri ve makine öğrenmesi",
+      "text": "Sınıflandırma ve zaman serisi modelleri, veri temizleme ve öznitelik seçimi.",
+      "tags": ["Python", "Pandas", "NumPy", "scikit-learn", "EDA", "Özellik mühendisliği", "Denetimli öğrenme", "Zaman serisi", "k-NN", "Matplotlib", "Seaborn"]
+    },
+    {
+      "title": "LLM ve RAG",
+      "text": "Belgeden yanıta uzanan, kendi verisiyle çalışan dil modeli sistemleri.",
+      "tags": ["LLM", "RAG", "LangChain", "Llama", "Prompt engineering", "Embedding", "Vektör arama"]
+    },
+    {
+      "title": "Görüntü ve üretken modeller",
+      "text": "Sentetik veri üretimi için görüntü modelleri ve poz denetimi.",
+      "tags": ["Stable Diffusion", "ControlNet", "OpenPose"]
+    },
+    {
+      "title": "Araçlar ve bulut",
+      "text": "Günlük çalışma ortamım ve temel düzeyde bulut ile veritabanı bilgisi.",
+      "tags": ["Git", "Jupyter", "VS Code", "Claude Code", "Codex", "Colab", "Google Cloud (temel)", "SQL", "MongoDB (temel)"]
+    }
+  ]
+}

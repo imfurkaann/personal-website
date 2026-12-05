@@ -1,0 +1,17 @@
+.wrap { position: relative; margin-top: 3.5rem; }
+.list { padding-left: 2rem; display: grid; gap: 1.25rem; list-style: none; }
+.rail { position: absolute; left: 0.4375rem; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.fill {
+  display: block; width: 100%; background: var(--brand);
+  height: min(100%, calc(60vh * (1 - var(--p, 0)) + 100% * var(--p, 0)));
+}
+.item { position: relative; }
+.dot {
+  position: absolute; left: -2rem; top: 2.25rem; width: 1rem; height: 1rem;
+  border-radius: 999px; background: var(--bg); border: 2px solid var(--brand);
+}
+.point { position: relative; padding-left: 1rem; line-height: 1.5; }
+.point::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 2px; background: var(--grey); }
+@media (prefers-reduced-motion: reduce) {
+  .fill { height: 100%; }
+}

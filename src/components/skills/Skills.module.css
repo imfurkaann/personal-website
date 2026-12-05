@@ -1,0 +1,80 @@
+.head { max-width: 40rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.intro { margin-top: 1rem; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 36rem; }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  display: flex; flex-direction: column;
+  padding: 0.375rem;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.stage {
+  height: 10.625rem;
+  background: var(--bg);
+  border-radius: calc(var(--radius-card) - 0.375rem);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.art { width: 100%; height: 100%; }
+.body { padding: 1.125rem 0.75rem 0.875rem; display: flex; flex-direction: column; gap: 0.625rem; flex: 1; }
+.title { font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 680; }
+.text { font-size: 0.84375rem; line-height: 1.5; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: auto; padding-top: 0.5rem; list-style: none; }
+.tag {
+  font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1;
+  padding: 0.375rem 0.625rem; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+}
+
+/* Çizimler: kart görünüme girince (Reveal `is-in` ekler) bir kez oynar. */
+.art * { transform-box: fill-box; transform-origin: center; }
+
+/* 1. Veri noktaları -> sınıflandırma çizgisi */
+.dot { opacity: 0; fill: var(--grey); }
+.card:global(.is-in) .dot { animation: pop 0.5s var(--ease-spring) both; animation-delay: calc(0.35s + var(--i) * 70ms); }
+.card:global(.is-in) .dotB { animation: pop 0.5s var(--ease-spring) both, recolor 0.4s ease both; animation-delay: calc(0.35s + var(--i) * 70ms), 1.9s; }
+.split { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.card:global(.is-in) .split { animation: draw 0.9s var(--ease-out) 1s both; }
+
+/* 2. Belge -> parça -> vektör */
+.doc { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+.docLine { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
+.chunk { fill: var(--tile); stroke: var(--ink); stroke-width: 1.5; opacity: 0; }
+.card:global(.is-in) .chunk { animation: slide 0.7s var(--ease-out) both; animation-delay: calc(0.5s + var(--i) * 160ms); }
+.vec { fill: var(--brand); opacity: 0; }
+.card:global(.is-in) .vec { animation: pop 0.4s var(--ease-out) both; animation-delay: calc(1.3s + var(--i) * 60ms); }
+.link { stroke: var(--grey); stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+
+/* 3. Poz iskeleti */
+.bone { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.card:global(.is-in) .bone { animation: draw 0.6s var(--ease-out) both; animation-delay: calc(0.4s + var(--i) * 140ms); }
+.joint { fill: var(--brand); opacity: 0; }
+.card:global(.is-in) .joint { animation: pop 0.4s var(--ease-spring) both; animation-delay: calc(1.2s + var(--i) * 50ms); }
+
+/* 4. Terminal satırları */
+.win { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+.winDot { fill: var(--line); }
+.prompt { stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.row { fill: var(--ink); transform: scaleX(0); transform-origin: left center !important; }
+.rowMuted { fill: var(--grey); }
+.card:global(.is-in) .row { animation: type 0.6s steps(10, end) both; animation-delay: calc(0.4s + var(--i) * 550ms); }
+.caret { fill: var(--brand); opacity: 0; }
+.card:global(.is-in) .caret { animation: blink 0.8s steps(1, end) 4 both; animation-delay: 1.9s; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes recolor { from { fill: var(--grey); } to { fill: var(--brand); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes slide { from { opacity: 0; transform: translateX(-2.25rem); } to { opacity: 1; transform: none; } }
+@keyframes type { to { transform: scaleX(1); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .chunk, .vec, .joint, .caret { opacity: 1; }
+  .split, .bone { stroke-dashoffset: 0; }
+  .row { transform: none; }
+  .dotB { fill: var(--brand); }
+}

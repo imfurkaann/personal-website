@@ -1,1 +1,38 @@
-{}
+{
+  "title": "Deneyim",
+  "lead": "Çalıştığım yerler ve eğitimim.",
+  "items": [
+    {
+      "role": "Software and AI Engineer",
+      "org": "CloudSpark",
+      "date": "Şimdi",
+      "points": ["Ayrıntılar yakında."]
+    },
+    {
+      "role": "AI Developer",
+      "org": "CranioCatch",
+      "date": "Haz 2023 – Ara 2023",
+      "points": [
+        "Stable Diffusion ve ControlNet ile işaret dilleri için sentetik veri seti ürettim.",
+        "Diş hekimleri için RAG sistemi kurdum: belge alımı, chunking, embedding, anlamsal arama.",
+        "Dil okulları için Llama tabanlı yerel çıkarım ve RAG kurdum; veri yerelde kalır."
+      ]
+    },
+    {
+      "role": "Data Scientist Intern",
+      "org": "Nevisoft",
+      "date": "Ara 2022 – Haz 2023",
+      "points": [
+        "Python, Pandas, NumPy ve scikit-learn ile yeniden kullanılabilir makine öğrenmesi iş akışları kurdum.",
+        "Klinik hasta verisiyle böbrek hastalığı sınıflandırma modeli geliştirdim.",
+        "Fabrika sensör verisiyle üretim hatalarını mevcut süreçten yaklaşık dört saat önce tahmin eden model kurdum."
+      ]
+    },
+    {
+      "role": "Matematik ve Bilgisayar Bilimleri (Lisans)",
+      "org": "Eskişehir Osmangazi Üniversitesi",
+      "date": "Şub 2026",
+      "points": ["Yapay Zeka Kulübü Başkanı."]
+    }
+  ]
+}
