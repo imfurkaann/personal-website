@@ -17,7 +17,7 @@ const FILE: Tok[][] = [
   [], // line 9: reviewed line (rendered separately)
   [["k", "    return"], ["p", " [chunks[i] "], ["k", "for"], ["p", " i "], ["k", "in"], ["p", " best]"]],
   [],
-  [["k", "def"], ["f", " answer"], ["p", "(query: "], ["f", "str"], ["p", ") -> "], ["f", "dict"], ["p", ":"]],
+  [["k", "def"], ["f", " selove"], ["p", "(query: "], ["f", "str"], ["p", ") -> "], ["f", "dict"], ["p", ":"]],
   [["p", "    hits = "], ["f", "search"], ["p", "(query)"]],
   [["p", "    reply = "], ["f", "llm"], ["p", "(build_prompt(query, hits))"]],
   [["p", "    sources = [h["], ["s", '"id"'], ["p", "] "], ["k", "for"], ["p", " h "], ["k", "in"], ["p", " hits]"]],
