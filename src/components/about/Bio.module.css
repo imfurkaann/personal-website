@@ -5,6 +5,7 @@
   padding-block: clamp(5rem, 14vh, 9rem);
 }
 .bio {
+  width: 100%;
   margin-inline: auto;
   max-width: 62rem;
   text-align: center;
@@ -43,8 +44,8 @@
 
 /* Geniş, yüksek ve fareli ekranda sahne sabitlenir; satırlar kaydırmayla yanar. */
 @media (min-width: 901px) and (hover: hover) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .track { min-height: 165vh; padding-block: 12vh 18vh; }
-  .track > :global(.wrap) { position: sticky; top: 15vh; }
+  .track { min-height: 190vh; padding-block: 0; }
+  .track > :global(.wrap) { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
