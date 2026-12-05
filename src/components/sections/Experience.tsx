@@ -8,17 +8,15 @@ export async function Experience() {
   // TODO: CloudSpark başlangıç tarihi ve ayrıntıları kullanıcıdan gelecek.
   const items = (t.raw("items") as TimelineItem[]).slice().reverse(); // eskiden yeniye
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section">
-      <div className="wrap">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <h2 id="experience-title" className="h-xl">{t("title")}</h2>
-          <p className="max-w-xl text-muted">{t("lead")}</p>
-        </div>
-      </div>
+    <section id="experience" aria-label={t("title")} className={`section ${s.sec}`}>
       <div className={s.wide}>
-        <Road items={items} popupLabel={t("popupLabel")} />
+        <Road items={items} popupLabel={t("popupLabel")} title={t("title")} />
       </div>
       <div className={`wrap ${s.narrow}`}>
+        <div className="flex flex-col items-center gap-3 text-center">
+          <h2 className="h-xl">{t("title")}</h2>
+          <p className="max-w-xl text-muted">{t("lead")}</p>
+        </div>
         <Timeline items={items} />
       </div>
     </section>
