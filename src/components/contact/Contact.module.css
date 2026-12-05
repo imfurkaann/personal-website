@@ -20,7 +20,7 @@
 .status { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-start; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgb(20 20 20 / 0.07); font-family: var(--font-mono); font-size: 0.75rem; }
 .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--grey); }
 .status[data-state="working"] .dot { background: var(--success); }
-.status[data-state="offline"] .dot { background: #e0a100; }
+.status[data-state="free"] .dot { background: #e0a100; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
 .spacer { flex: 1; }

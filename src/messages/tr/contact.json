@@ -9,7 +9,16 @@
     "tr": "Türkiye",
     "de": "Almanya",
     "working": "çalışıyor",
-    "offline": "çevrimdışı",
-    "asleep": "uyuyor"
+    "asleep": "uyuyor",
+    "activities": [
+      "kahve içiyor",
+      "spor yapıyor",
+      "kitap okuyor",
+      "yemek yapıyor",
+      "yürüyüşte",
+      "oyun oynuyor",
+      "film izliyor",
+      "müzik dinliyor"
+    ]
   }
 }

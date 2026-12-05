@@ -4,5 +4,5 @@ export const profile = {
   siteUrl: "https://imfurkaann.com",
   email: "imfurkaann@gmail.com",
   github: "https://github.com/imfurkaann",
-  // TODO: LinkedIn adresi kullanıcıdan alınacak
+  linkedin: "https://www.linkedin.com/in/imfurkaann",
 } as const;

@@ -9,7 +9,16 @@
     "tr": "Türkiye",
     "de": "Germany",
     "working": "working",
-    "offline": "offline",
-    "asleep": "asleep"
+    "asleep": "asleep",
+    "activities": [
+      "having coffee",
+      "working out",
+      "reading",
+      "cooking",
+      "out for a walk",
+      "gaming",
+      "watching a film",
+      "listening to music"
+    ]
   }
 }

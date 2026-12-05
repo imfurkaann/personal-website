@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import s from "./Contact.module.css";
 
-type Labels = { tr: string; de: string; working: string; offline: string; asleep: string };
+type Labels = { tr: string; de: string; working: string; asleep: string; activities: string[] };
 type Props = { labels: Labels; ariaLabel: string };
 
 const zones = [
@@ -17,10 +17,12 @@ function parts(now: Date, zone: string) {
   return { text, hour: Number(text.slice(0, 2)) };
 }
 
-function status(hour: number): "working" | "offline" | "asleep" {
-  if (hour >= 9 && hour < 18) return "working";
-  if (hour >= 7 && hour < 23) return "offline";
-  return "asleep";
+/** 9–18 çalışıyor, 00–08 uyuyor; kalan saatlerde saate bağlı sabit bir etkinlik. */
+function status(hour: number, labels: Labels, zoneIndex: number): { state: "working" | "asleep" | "free"; text: string } {
+  if (hour >= 9 && hour < 18) return { state: "working", text: labels.working };
+  if (hour < 8) return { state: "asleep", text: labels.asleep };
+  const list = labels.activities;
+  return { state: "free", text: list[(hour * 3 + zoneIndex * 5) % list.length] };
 }
 
 /** İki saat kartı. Sunucu ile istemci farklı yazmasın diye saat yalnızca bağlandıktan sonra gösterilir. */
@@ -37,7 +39,7 @@ export function Clocks({ labels, ariaLabel }: Props) {
     <ul className={s.clocks} aria-label={ariaLabel}>
       {zones.map((z, i) => {
         const p = now ? parts(now, z.zone) : null;
-        const st = p ? status(p.hour) : null;
+        const st = p ? status(p.hour, labels, i) : null;
         return (
           <li key={z.key} className={`${s.clock} ${z.home ? s.home : ""} ${i === 0 ? s.tiltL : s.tiltR}`}>
             <div className={s.city}>
@@ -45,9 +47,9 @@ export function Clocks({ labels, ariaLabel }: Props) {
               <span className={s.code}>{z.code}</span>
             </div>
             <time className={s.time} suppressHydrationWarning>{p ? p.text : "--:--"}</time>
-            <span className={s.status} data-state={st ?? "none"}>
+            <span className={s.status} data-state={st?.state ?? "none"}>
               <i className={s.dot} aria-hidden="true" />
-              {st ? labels[st] : "\u00a0"}
+              {st ? st.text : "\u00a0"}
             </span>
           </li>
         );

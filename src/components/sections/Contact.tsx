@@ -3,8 +3,7 @@ import { profile } from "@/content/profile";
 import { Clocks } from "@/components/contact/Clocks";
 import s from "@/components/contact/Contact.module.css";
 
-// TODO: LinkedIn adresi kullanıcıdan gelince profile.ts'e `linkedin` olarak eklenir; düğme o zaman görünür.
-const linkedin = (profile as { linkedin?: string }).linkedin;
+const linkedin = profile.linkedin;
 
 export async function Contact() {
   const t = await getTranslations("contact");
@@ -21,7 +20,7 @@ export async function Contact() {
               tr: t("clocks.tr"),
               de: t("clocks.de"),
               working: t("clocks.working"),
-              offline: t("clocks.offline"),
+              activities: t.raw("clocks.activities") as string[],
               asleep: t("clocks.asleep"),
             }}
           />
