@@ -48,6 +48,9 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let t0 = 0;
     let dpr = 1;
     let slot = 0;
+    let quality = 1; // çizilen/hesaplanan parçacık oranı (kare süresine göre kendiliğinden ayarlanır)
+    let ema = 0;
+    let frames = 0;
     let radius = 80;
     let atlas: HTMLCanvasElement | null = null;
     let n = 0;
@@ -81,12 +84,12 @@ export function StippleCanvas({ src, alt, className }: Props) {
       }
     };
 
-    const draw = (t: number) => {
+    const draw = (t: number, count = n) => {
       if (!atlas) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const half = slot / 2;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < count; i++) {
         if (t < delay[i]) continue;
         const row = (blue[i] > 0.35 ? SIZES : 0) + size[i];
         ctx.drawImage(atlas, glyph[i] * slot, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
@@ -97,7 +100,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const W = canvas.clientWidth;
       const H = canvas.clientHeight;
       if (!W || !H || !img.naturalWidth) return;
-      dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2);
+      dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       const cell = (W < 420 ? 4 : 3) + (lowPower ? 1 : 0);
@@ -133,7 +136,18 @@ export function StippleCanvas({ src, alt, className }: Props) {
         }
       }
 
-      n = keep.length / 3;
+      // Rastgele karıştır: ilk k parçacık her zaman portrenin düzgün bir örneğidir; üst sınırı aşanlar atılır.
+      const total = keep.length / 3;
+      for (let i = total - 1; i > 0; i--) {
+        const j = (rand() * (i + 1)) | 0;
+        for (let k = 0; k < 3; k++) {
+          const tmp = keep[i * 3 + k];
+          keep[i * 3 + k] = keep[j * 3 + k];
+          keep[j * 3 + k] = tmp;
+        }
+      }
+      const cap = lowPower ? 3600 : W < 420 ? 4200 : 7500;
+      n = Math.min(total, cap);
       hx = new Float32Array(n); hy = new Float32Array(n);
       x = new Float32Array(n); y = new Float32Array(n);
       vx = new Float32Array(n); vy = new Float32Array(n);
@@ -184,8 +198,9 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const damp = Math.pow(DAMPING, dt);
       const { x: px, y: py, active } = pointer;
       const r2 = radius * radius;
+      const ne = Math.max(1, (n * quality) | 0);
       let moving = false;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < ne; i++) {
         if (t < delay[i]) {
           moving = true;
           continue;
@@ -212,8 +227,18 @@ export function StippleCanvas({ src, alt, className }: Props) {
         if (blue[i] > 0) blue[i] = Math.max(0, blue[i] - 0.012 * dt);
         if (!moving && (blue[i] > 0 || Math.abs(vx[i]) + Math.abs(vy[i]) > 0.02 || Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]) > 0.3)) moving = true;
       }
-      draw(t);
-      if (performance.now() - start > 14) radius = Math.max(40, radius * 0.92);
+      draw(t, ne);
+      const cost = performance.now() - start;
+      if (cost > 14) radius = Math.max(40, radius * 0.92);
+      // Kare bütçesi: ağırsa parçacık sayısını düşür, rahatsa yavaşça geri artır.
+      ema = ema ? ema * 0.9 + cost * 0.1 : cost;
+      if (cost > 16) {
+        quality = Math.max(0.35, quality * 0.85);
+        frames = 0;
+      } else if (++frames > 90 && ema < 4 && quality < 1) {
+        quality = Math.min(1, quality * 1.1);
+        frames = 0;
+      }
       if (moving) schedule();
     };
 
@@ -240,10 +265,10 @@ export function StippleCanvas({ src, alt, className }: Props) {
 
     // Boşta: birkaç karakteri ara ara değiştir.
     const flicker = window.setInterval(() => {
-      if (!ready || !visible || reduce || !n) return;
-      for (let j = 0; j < 8; j++) glyph[(rand() * n) | 0] = (rand() * GLYPHS.length) | 0;
-      if (!raf) draw(Infinity);
-    }, 180);
+      if (!ready || !visible || reduce || !n || document.hidden) return;
+      for (let j = 0; j < 6; j++) glyph[(rand() * n) | 0] = (rand() * GLYPHS.length) | 0;
+      if (!raf) draw(Infinity, Math.max(1, (n * quality) | 0));
+    }, 500);
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;

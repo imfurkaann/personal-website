@@ -89,9 +89,9 @@
   max-width: 92vw;
   transform: translateX(-50%) scale(calc(1 - var(--s) * 0.06));
   transform-origin: 50% 100%;
-  filter: blur(calc(var(--s) * 0.875rem));
   opacity: calc(1 - var(--s));
 }
+.track[data-fx="1"] .stage { filter: blur(calc(var(--s) * 0.875rem)); }
 .canvas { display: block; width: 100%; height: 100%; }
 
 .note {

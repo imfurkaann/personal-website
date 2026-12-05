@@ -154,26 +154,28 @@
 .hero[data-win="true"] .love { animation: loveUp 1.6s 0.3s var(--ease-spring) forwards; }
 @keyframes loveUp { 0% { opacity: 0; scale: 0.3; translate: 0 0.8rem; } 25% { opacity: 1; scale: 1.15; } 40% { scale: 0.95; } 100% { opacity: 1; scale: 1; translate: 0 -0.4rem; } }
 
-/* Telefon ve dar ekran: kartlar düğmelerin üstüne değil, sahnenin altına tek bir açıklama olarak gelir. */
-.caps { display: none; }
+.popOrg, .popRole { display: none; }
+
+/* Telefon ve dar ekran: yukarıdan aşağı inen dikey patika; bilgi kartları düğmelerin sağında açılır. */
 @media (max-width: 899px) {
-  .road { left: 12%; right: 12%; top: 31%; height: 12rem; translate: 0 0; }
-  .title { top: 5rem; }
-  .pop, .org, .role { display: none; }
-  .node { left: -1.15rem; top: -1.15rem; width: 2.3rem; height: 2.3rem; box-shadow: 0 3px 0 var(--ink); }
+  .road { left: 0; right: 0; top: 17%; height: 72%; translate: 0 0; }
+  .title { top: 4.75rem; }
+  .fill { clip-path: inset(-5% -20% calc((1 - var(--q)) * 100%) -20%); }
+  .org, .role { display: none; }
+  .node { left: -1.1rem; top: -1.1rem; width: 2.2rem; height: 2.2rem; box-shadow: 0 3px 0 var(--ink); }
   .heroInner { left: -2.1rem; top: -3.97rem; width: 4.2rem; }
-  .cloud { scale: calc(var(--cs) * 0.7); }
-  .caps { display: block; position: absolute; left: 1.25rem; right: 1.25rem; bottom: 2.25rem; height: 0; }
-  .cap {
-    position: absolute; inset: auto 0 0 0; padding: 1rem 1.15rem; background: var(--bg); border: 2px solid var(--ink); border-radius: 1.25rem; box-shadow: 0 5px 0 var(--ink);
-    opacity: 0; translate: 0 1rem; scale: 0.96; pointer-events: none; overflow: hidden;
-    transition: opacity 0.35s var(--ease-out), translate 0.5s var(--ease-spring), scale 0.5s var(--ease-spring);
+  .cloud { scale: calc(var(--cs) * 0.65); }
+  .ob { scale: 0.72; transform-origin: 50% 88%; }
+  .pop {
+    left: calc((44 - var(--nx)) * 1vw); bottom: auto; top: -0.9rem; width: calc(56vw - 1.25rem); translate: 0 0; padding: 0.7rem 0.8rem 0.8rem;
+    transform-origin: 0 20%; border-radius: 1rem; box-shadow: 0 4px 0 var(--ink);
   }
-  .capOrg { margin: 0; font-family: var(--font-display); font-weight: 720; font-size: 1.3rem; letter-spacing: -0.02em; }
-  .capRole { margin: 0.1rem 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
-  .cap ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.82rem; line-height: 1.35; }
-  .cap li { position: relative; padding-left: 0.9rem; }
-  .cap li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.4rem; height: 2px; background: var(--brand); }
-  .track[data-reached="1"] .cap[data-i="1"], .track[data-reached="2"] .cap[data-i="2"], .track[data-reached="3"] .cap[data-i="3"] { opacity: 1; translate: 0 0; scale: 1; }
+  .pop::after { left: -0.5rem; bottom: auto; top: 1.15rem; translate: 0 0; border-width: 0 0 2px 2px; }
+  .stop[data-last="true"] .pop { top: -0.5rem; }
+  .popOrg, .popRole { display: block; margin: 0; }
+  .popOrg { font-family: var(--font-display); font-weight: 720; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .popRole { margin-bottom: 0.4rem; color: var(--muted); font-size: 0.72rem; }
+  .popLabel { display: none; }
+  .pop ul { gap: 0.3rem; font-size: 0.7rem; line-height: 1.3; }
   .confetti b { --d: 2.4rem; }
 }

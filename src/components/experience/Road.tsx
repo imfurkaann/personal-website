@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import type { TimelineItem } from "./Timeline";
 import { Heart } from "@/components/ui/Heart";
 import s from "./Road.module.css";
@@ -17,6 +17,26 @@ const NODES: [number, number][] = [
   [50, 47.85],
   [100, 5],
 ];
+
+// Dar ekran: yukarıdan aşağı inen, kıvrımlı dikey patika (viewBox 600x1000, y tek yönlü artar).
+const PATH_V = "M70,0 C70,125 190,125 190,250 C190,375 110,375 110,500 C110,625 200,625 200,750 C200,875 100,875 100,1000";
+const NODES_V: [number, number][] = [
+  [11.67, 0],
+  [18.33, 50],
+  [16.67, 100],
+];
+const OB_V: [number, number][] = [
+  [20.86, 12],
+  [31.55, 27],
+  [22.98, 60],
+  [32.26, 80],
+];
+const NARROW = "(max-width: 899px)";
+function subscribeNarrow(cb: () => void) {
+  const m = window.matchMedia(NARROW);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
 
 type Shard = { d: string; fx: number; fy: number; r: number };
 type Ob = { x: number; y: number; kind: "rock" | "log" | "boulder" | "wall"; mode: "hop" | "smash"; h: number; vb: string; w: string; shards: Shard[]; extra?: string };
@@ -68,6 +88,11 @@ export function Road({ items, popupLabel, title }: Props) {
   const path = useRef<SVGPathElement>(null);
   const hero = useRef<HTMLDivElement>(null);
   const n = items.length;
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
+  const geo = narrow
+    ? { path: PATH_V, nodes: NODES_V, vbw: 600, vbh: 1000, vertical: true }
+    : { path: PATH, nodes: NODES, vbw: 1000, vbh: 300, vertical: false };
+  const obPos = (o: Ob, i: number) => (narrow ? { x: OB_V[i][0], y: OB_V[i][1], p: [0.12, 0.27, 0.6, 0.8][i] } : { x: o.x * 100, y: o.y, p: o.x });
 
   useEffect(() => {
     const el = track.current;
@@ -88,13 +113,13 @@ export function Road({ items, popupLabel, title }: Props) {
       let q = k;
       if (pa && h) {
         const pt = pa.getPointAtLength(k * pa.getTotalLength());
-        q = pt.x / 1000;
-        h.style.left = `${q * 100}%`;
-        h.style.top = `${(pt.y / 300) * 100}%`;
+        q = geo.vertical ? pt.y / geo.vbh : pt.x / geo.vbw;
+        h.style.left = `${(pt.x / geo.vbw) * 100}%`;
+        h.style.top = `${(pt.y / geo.vbh) * 100}%`;
         let lift = 0;
         let punch = false;
-        OBSTACLES.forEach((o) => {
-          const d = Math.abs(q - o.x);
+        OBSTACLES.forEach((o, oi) => {
+          const d = Math.abs(q - obPos(o, oi).p);
           if (o.mode === "hop" && d < 0.055) lift = Math.max(lift, o.h * (1 - (d / 0.055) ** 2));
           if (o.mode === "smash" && d < 0.05 && q >= o.x - 0.05) punch = true;
         });
@@ -117,7 +142,7 @@ export function Road({ items, popupLabel, title }: Props) {
       let broken = 0;
       obs.forEach((o, i) => {
         const def = OBSTACLES[i];
-        const b = def.mode === "smash" && q >= def.x - 0.01;
+        const b = def.mode === "smash" && q >= obPos(def, i).p - 0.01;
         if (b) broken++;
         o.dataset.broken = String(b);
       });
@@ -147,7 +172,8 @@ export function Road({ items, popupLabel, title }: Props) {
       window.clearTimeout(idle);
       window.clearTimeout(shakeT);
     };
-  }, [items, n]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, n, narrow]);
 
   return (
     <div ref={track} className={s.track} data-reached="0" data-done="false">
@@ -159,6 +185,7 @@ export function Road({ items, popupLabel, title }: Props) {
           <i className={s.cloud} style={{ "--cx": "82%", "--cy": "42%", "--cs": "0.85", "--par": "-3rem" } as CSSProperties} />
         </div>
         <div ref={road} className={s.road} data-shake="0">
+          {!narrow ? (
           <svg className={s.land} viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="hillFade" x1="0" y1="0" x2="0" y2="1">
@@ -173,20 +200,21 @@ export function Road({ items, popupLabel, title }: Props) {
             <path d={FAR} fill="url(#farFade)" />
             <path d={HILL} fill="url(#hillFade)" />
           </svg>
-          <svg className={s.bed} viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d={PATH} />
+          ) : null}
+          <svg className={s.bed} viewBox={`0 0 ${geo.vbw} ${geo.vbh}`} preserveAspectRatio="none" aria-hidden="true">
+            <path d={geo.path} />
           </svg>
-          <svg className={s.fill} viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-            <path ref={path} d={PATH} />
+          <svg className={s.fill} viewBox={`0 0 ${geo.vbw} ${geo.vbh}`} preserveAspectRatio="none" aria-hidden="true">
+            <path ref={path} d={geo.path} />
           </svg>
 
-          {OBSTACLES.map((o) => (
+          {OBSTACLES.map((o, oi) => (
             <div
               key={o.kind}
               data-ob
               data-broken="false"
               className={`${s.ob} ${s[o.kind]}`}
-              style={{ left: `${o.x * 100}%`, top: `${o.y}%`, width: o.w }}
+              style={{ left: `${obPos(o, oi).x}%`, top: `${obPos(o, oi).y}%`, width: o.w }}
               aria-hidden="true"
             >
               <svg viewBox={o.vb} className={s.obArt}>
@@ -264,9 +292,11 @@ export function Road({ items, popupLabel, title }: Props) {
                 className={s.stop}
                 data-i={i + 1}
                 data-last={i === n - 1}
-                style={{ left: `${NODES[i][0]}%`, top: `${NODES[i][1]}%` }}
+                style={{ left: `${geo.nodes[i][0]}%`, top: `${geo.nodes[i][1]}%`, "--nx": geo.nodes[i][0] } as CSSProperties}
               >
                 <div className={s.pop}>
+                  <p className={s.popOrg}>{it.org}</p>
+                  <p className={s.popRole}>{it.role}</p>
                   <p className={s.popLabel}>{popupLabel}</p>
                   <ul>
                     {it.points.map((p) => (
@@ -291,19 +321,6 @@ export function Road({ items, popupLabel, title }: Props) {
               </li>
             ))}
           </ol>
-        </div>
-        <div className={s.caps}>
-          {items.map((it, i) => (
-            <div key={it.org} className={s.cap} data-i={i + 1}>
-              <p className={s.capOrg}>{it.org}</p>
-              <p className={s.capRole}>{it.role}</p>
-              <ul>
-                {it.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
       </div>
     </div>
