@@ -104,6 +104,14 @@ export function NavBar({ email, links, locale, text }: Props) {
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
+  // Sürpriz gif'i önceden indir ki üç tıkta hemen görünsün.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      new window.Image().src = "/gifs/rose-cat.gif";
+    }, 3000);
+    return () => window.clearTimeout(id);
+  }, []);
+
   // Logoya 1,2 saniye içinde üç kez tıklanırsa küçük bir sürpriz.
   const tapLogo = () => {
     const now = Date.now();
