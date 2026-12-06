@@ -63,7 +63,11 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let n = 0;
     let hx = new Float32Array(0), hy = hx, x = hx, y = hx, vx = hx, vy = hx, blue = hx, delay = hx;
     let size = new Uint8Array(0);
-    const pointer = { x: 0, y: 0, active: false };
+    const pointer = { x: 0, y: 0, active: false, t: 0 };
+    // İmlecin ince nokta katmanında açtığı iz: küçük bir alfa maskesi, zamanla kendiliğinden kapanır.
+    const DMG = 6;
+    let damage: HTMLCanvasElement | null = null;
+    let heat = 0;
 
     const buildAtlas = (cell: number) => {
       const css = getComputedStyle(canvas);
@@ -95,6 +99,13 @@ export function StippleCanvas({ src, alt, className }: Props) {
       if (wash) {
         g.globalAlpha = t < introEnd ? Math.max(0, Math.min(1, (t - 0.15) / 0.9)) : 1;
         g.drawImage(wash, Math.round(washRect[0] * dpr), Math.round(washRect[1] * dpr));
+        if (damage && heat > 0) {
+          g.globalAlpha = 1;
+          g.globalCompositeOperation = "destination-out";
+          g.imageSmoothingEnabled = true;
+          g.drawImage(damage, 0, 0, canvas.width, canvas.height);
+          g.globalCompositeOperation = "source-over";
+        }
         g.globalAlpha = 0.45;
       }
       const half = slot / 2;
@@ -105,7 +116,9 @@ export function StippleCanvas({ src, alt, className }: Props) {
           if (p <= 0) continue;
           if (p < 1) sz = (sz * p + 0.5) | 0;
         }
-        const row = (blue[i] > 0.35 ? SIZES : 0) + sz;
+        const hot = blue[i] > 0.35;
+        const row = (hot ? SIZES : 0) + sz;
+        if (hot !== (g.globalAlpha === 1)) g.globalAlpha = hot ? 1 : 0.45;
         g.drawImage(atlas, 0, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
       }
       g.globalAlpha = 1;
@@ -179,6 +192,10 @@ export function StippleCanvas({ src, alt, className }: Props) {
           tctx.fillStyle = ink;
           tctx.fillRect(0, 0, fw, fh);
           wash = tc;
+          damage = document.createElement("canvas");
+          damage.width = Math.max(1, Math.ceil(W / DMG));
+          damage.height = Math.max(1, Math.ceil(H / DMG));
+          heat = 0;
           washRect = [ox, oy, dw, dh];
         }
       }
@@ -287,6 +304,31 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const r2 = radius * radius;
       const ne = Math.max(1, (n * quality) | 0);
       let moving = t < introEnd;
+      if (damage) {
+        const dctx = damage.getContext("2d");
+        if (dctx) {
+          if (heat > 0) {
+            dctx.globalCompositeOperation = "destination-out";
+            dctx.fillStyle = `rgba(0,0,0,${Math.min(1, 0.035 * dt)})`;
+            dctx.fillRect(0, 0, damage.width, damage.height);
+            heat = Math.max(0, heat - 0.012 * dt);
+          }
+          if (active && now - pointer.t < 120) {
+            const gx = px / DMG;
+            const gy = py / DMG;
+            const gr = radius / DMG;
+            const grad = dctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+            grad.addColorStop(0, "rgba(0,0,0,0.85)");
+            grad.addColorStop(0.6, "rgba(0,0,0,0.5)");
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            dctx.globalCompositeOperation = "source-over";
+            dctx.fillStyle = grad;
+            dctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+            heat = 1;
+          }
+          if (heat > 0) moving = true;
+        }
+      }
       for (let i = 0; i < ne; i++) {
         let ax = (hx[i] - x[i]) * SPRING;
         let ay = (hy[i] - y[i]) * SPRING;
@@ -336,6 +378,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const k = canvas.clientWidth / (rect.width || 1);
       pointer.x = (e.clientX - rect.left) * k;
       pointer.y = (e.clientY - rect.top) * k;
+      pointer.t = performance.now();
       const pad = radius;
       pointer.active =
         pointer.x > -pad && pointer.y > -pad && pointer.x < canvas.clientWidth + pad && pointer.y < canvas.clientHeight + pad;
