@@ -79,10 +79,10 @@ const OBSTACLES: Ob[] = [
 
 const CONFETTI = ["#c0ec5e", "#f6559f", "#1f3dff", "#141414", "#aadf37", "#ef2583", "#c0ec5e", "#1f3dff"];
 
-type Props = { items: TimelineItem[]; popupLabel: string; title: string };
+type Props = { items: TimelineItem[]; title: string };
 
 /** Sabitlenen yatay patika: çubuk adam noktaların üstünde ilerler, engelleri aşar, her durakta daha güçlenir. */
-export function Road({ items, popupLabel, title }: Props) {
+export function Road({ items, title }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const road = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
@@ -297,12 +297,6 @@ export function Road({ items, popupLabel, title }: Props) {
                 <div className={s.pop}>
                   <p className={s.popOrg}>{it.org}</p>
                   <p className={s.popRole}>{it.role}</p>
-                  <p className={s.popLabel}>{popupLabel}</p>
-                  <ul>
-                    {it.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
                 </div>
                 <span className={s.node}>
                   <svg viewBox="0 0 24 24" className={s.check} aria-hidden="true">

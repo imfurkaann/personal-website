@@ -125,3 +125,9 @@
   /* Pencere, başlık + çubuk + açıklama için yer bırakacak kadar küçülür. */
   .pin .frame { width: min(100%, 52rem, calc((100svh - 25rem) * 1.6)); }
 }
+
+/* Telefon: açıklama ve çipler gizlenir, kod penceresi boşalan yeri alır. */
+@media (max-width: 899px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .pin .captions { display: none; }
+  .pin .frame { width: 100%; }
+}

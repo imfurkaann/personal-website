@@ -17,11 +17,6 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               <time className={s.date}>{it.date}</time>
             </header>
             <h3 className={s.role}>{it.role}</h3>
-            <ul className={s.points}>
-              {it.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
           </article>
         </Reveal>
       ))}

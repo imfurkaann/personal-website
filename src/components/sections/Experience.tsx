@@ -10,7 +10,7 @@ export async function Experience() {
   return (
     <section id="experience" aria-label={t("title")} className={`section ${s.sec}`}>
       <div className={s.wide}>
-        <Road items={items} popupLabel={t("popupLabel")} title={t("title")} />
+        <Road items={items} title={t("title")} />
       </div>
       <div className={`wrap ${s.narrow}`}>
         <div className="flex flex-col items-center gap-3 text-center">

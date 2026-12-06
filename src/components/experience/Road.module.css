@@ -125,10 +125,6 @@
   content: ""; position: absolute; left: 60%; bottom: -0.55rem; width: 0.9rem; height: 0.9rem; translate: -50% 0; rotate: 45deg;
   background: var(--bg); border: solid var(--ink); border-width: 0 2px 2px 0;
 }
-.popLabel { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
-.pop ul { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.4; }
-.pop li { position: relative; padding-left: 1rem; }
-.pop li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 2px; background: var(--brand); }
 
 /* Duraklara varıldıkça: kart açılır, düğüm dolar; sondaki düğüm yeşile döner ve tik çizilir. */
 .track[data-reached="1"] .stop[data-i="1"] .pop, .track[data-reached="2"] .stop[data-i="1"] .pop, .track[data-reached="3"] .stop[data-i="1"] .pop,
@@ -154,12 +150,12 @@
 .hero[data-win="true"] .love { animation: loveUp 1.6s 0.3s var(--ease-spring) forwards; }
 @keyframes loveUp { 0% { opacity: 0; scale: 0.3; translate: 0 0.8rem; } 25% { opacity: 1; scale: 1.15; } 40% { scale: 0.95; } 100% { opacity: 1; scale: 1; translate: 0 -0.4rem; } }
 
-.popOrg, .popRole { display: none; }
+.pop { display: none; }
 
 /* Telefon ve dar ekran: yukarıdan aşağı inen dikey patika; bilgi kartları düğmelerin sağında açılır. */
 @media (max-width: 899px) {
-  .road { left: 0; right: 0; top: 17%; height: 72%; translate: 0 0; }
-  .title { top: 4.75rem; }
+  .road { left: 0; right: 0; top: 21%; height: 70%; translate: 0 0; }
+  .title { top: 5.5rem; }
   .fill { clip-path: inset(-5% -20% calc((1 - var(--q)) * 100%) -20%); }
   .org, .role { display: none; }
   .node { left: -1.1rem; top: -1.1rem; width: 2.2rem; height: 2.2rem; box-shadow: 0 3px 0 var(--ink); }
@@ -172,10 +168,9 @@
   }
   .pop::after { left: -0.5rem; bottom: auto; top: 1.15rem; translate: 0 0; border-width: 0 0 2px 2px; }
   .stop[data-last="true"] .pop { top: -0.5rem; }
-  .popOrg, .popRole { display: block; margin: 0; }
+  .pop { display: block; }
+  .popOrg, .popRole { margin: 0; }
   .popOrg { font-family: var(--font-display); font-weight: 720; font-size: 1.1rem; letter-spacing: -0.02em; }
-  .popRole { margin-bottom: 0.4rem; color: var(--muted); font-size: 0.72rem; }
-  .popLabel { display: none; }
-  .pop ul { gap: 0.3rem; font-size: 0.7rem; line-height: 1.3; }
+  .popRole { margin-top: 0.1rem; color: var(--muted); font-size: 0.72rem; }
   .confetti b { --d: 2.4rem; }
 }
