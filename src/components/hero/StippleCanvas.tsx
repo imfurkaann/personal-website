@@ -61,7 +61,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const css = getComputedStyle(canvas);
       const ink = css.getPropertyValue("--ink").trim() || "black";
       const brand = css.getPropertyValue("--brand").trim() || "blue";
-      const minR = cell * 0.24;
+      const minR = cell * 0.34;
       const maxR = cell * 0.62;
       slot = Math.ceil(maxR * 2 * dpr + 3);
       atlas = document.createElement("canvas");
@@ -99,7 +99,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      const cell = Math.max(2, W / 230) * (lowPower ? 1.5 : 1);
+      const cell = Math.max(1.5, W / 420) * (lowPower ? 1.5 : 1);
       radius = Math.max(48, W * 0.22);
       buildAtlas(cell);
 
@@ -111,24 +111,57 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const oy = H - dh;
       const cols = Math.floor(dw / cell);
       const rows = Math.floor(dh / cell);
+      // Kaynağı kademeli küçült (örtüşme olmasın), sonra hücre başına bir ton değeri al.
+      let src: CanvasImageSource = img;
+      let sw = img.naturalWidth;
+      let sh = img.naturalHeight;
+      while (sw / 2 >= cols * 1.5) {
+        sw = Math.round(sw / 2);
+        sh = Math.round(sh / 2);
+        const step = document.createElement("canvas");
+        step.width = sw;
+        step.height = sh;
+        const sctx = step.getContext("2d");
+        if (!sctx) return;
+        sctx.imageSmoothingQuality = "high";
+        sctx.drawImage(src, 0, 0, sw, sh);
+        src = step;
+      }
       const off = document.createElement("canvas");
       off.width = cols;
       off.height = rows;
       const octx = off.getContext("2d", { willReadFrequently: true });
       if (!octx || !cols || !rows) return;
-      octx.drawImage(img, 0, 0, cols, rows);
+      octx.imageSmoothingQuality = "high";
+      octx.drawImage(src, 0, 0, cols, rows);
       const data = octx.getImageData(0, 0, cols, rows).data;
 
+      // Floyd-Steinberg hata yayılımı: ton -> nokta yerleşimi (yüz çizgileri gürültüsüz okunur).
+      const err = new Float32Array(cols * rows);
+      const alphaOf = (k: number) => data[k * 4 + 3] / 255;
+      for (let k = 0; k < cols * rows; k++) {
+        const lum = (0.299 * data[k * 4] + 0.587 * data[k * 4 + 1] + 0.114 * data[k * 4 + 2]) / 255;
+        err[k] = (1 - lum) * alphaOf(k);
+      }
+      const tones = Float32Array.from(err);
       const keep: number[] = [];
       for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const k = (r * cols + c) * 4;
-          const alpha = data[k + 3] / 255;
-          if (alpha < 0.05) continue;
-          const lum = (0.299 * data[k] + 0.587 * data[k + 1] + 0.114 * data[k + 2]) / 255;
-          const tone = (1 - lum) * alpha;
-          if (rand() > Math.min(1, 0.04 + tone ** 0.7 * 1.1) * alpha) continue;
-          keep.push(c, r, tone);
+        const dir = r % 2 === 0 ? 1 : -1;
+        for (let q = 0; q < cols; q++) {
+          const c = dir === 1 ? q : cols - 1 - q;
+          const k = r * cols + c;
+          if (alphaOf(k) < 0.05) continue;
+          const v = err[k];
+          const on = v > 0.5;
+          if (on) keep.push(c, r, tones[k]);
+          const e = v - (on ? 1 : 0);
+          const c2 = c + dir;
+          if (c2 >= 0 && c2 < cols) err[k + dir] += (e * 7) / 16;
+          if (r + 1 < rows) {
+            if (c - dir >= 0 && c - dir < cols) err[k + cols - dir] += (e * 3) / 16;
+            err[k + cols] += (e * 5) / 16;
+            if (c2 >= 0 && c2 < cols) err[k + cols + dir] += e / 16;
+          }
         }
       }
 
@@ -142,7 +175,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
           keep[j * 3 + k] = tmp;
         }
       }
-      const cap = lowPower ? 9000 : W < 420 ? 14000 : 26000;
+      const cap = lowPower ? 22000 : W < 420 ? 30000 : 48000;
       n = Math.min(total, cap);
       hx = new Float32Array(n); hy = new Float32Array(n);
       x = new Float32Array(n); y = new Float32Array(n);
@@ -152,9 +185,9 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const intro = firstBuild && !reduce;
       for (let i = 0; i < n; i++) {
         const tone = keep[i * 3 + 2];
-        hx[i] = ox + (keep[i * 3] + 0.5 + (rand() - 0.5) * 0.6) * cell;
-        hy[i] = oy + (keep[i * 3 + 1] + 0.5 + (rand() - 0.5) * 0.6) * cell;
-        size[i] = Math.min(SIZES - 1, Math.max(0, Math.round(tone * (SIZES - 1) + (rand() - 0.5) * 1.5)));
+        hx[i] = ox + (keep[i * 3] + 0.5 + (rand() - 0.5) * 0.4) * cell;
+        hy[i] = oy + (keep[i * 3 + 1] + 0.5 + (rand() - 0.5) * 0.4) * cell;
+        size[i] = Math.min(SIZES - 1, Math.max(0, Math.round(tone * (SIZES - 1) + (rand() - 0.5))));
         if (intro) {
           const ang = rand() * Math.PI * 2;
           const dist = 40 + rand() * 220;

@@ -84,12 +84,12 @@
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: 0;
-  height: min(60svh, 40rem);
+  top: 60%;
+  height: min(62svh, 46rem);
   aspect-ratio: 4 / 5;
   max-width: 92vw;
-  transform: translateX(-50%) scale(calc(1 - var(--s) * 0.06));
-  transform-origin: 50% 100%;
+  transform: translate(-50%, -50%) scale(calc(1 - var(--s) * 0.06));
+  transform-origin: 50% 50%;
   opacity: calc(1 - var(--s));
 }
 .track[data-fx="1"] .stage { filter: blur(calc(var(--s) * 0.875rem)); }
@@ -110,23 +110,45 @@
   transform: rotate(-5deg);
   opacity: calc(1 - var(--s));
 }
-/* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur. */
+/* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur.
+   Konum/boyut portre görselinden ölçüldü (portrait.png 870x958; stage genişliği = görsel genişliği, alta hizalı).
+   --eye-x/--eye-y: iki göz bebeği orta noktası (stage yüzdesi), --eye-gap: göz bebekleri arası mesafe (stage genişliği %),
+   --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir. */
 .glasses {
+  --eye-x: 54.1%;
+  --eye-y: 52.2%;
+  --eye-gap: 26.56%;
+  --tilt: -2.16deg;
+  --frame-hi: #3b3c44;
+  --frame-mid: #17171b;
+  --frame-lo: #060607;
+  --rivet: #8a8d96;
   position: absolute;
-  left: 49.5%;
-  top: calc(49.7% - var(--g) * 48%);
-  width: 54%;
+  left: var(--eye-x);
+  top: calc(var(--eye-y) - var(--g) * 48%);
+  width: calc(var(--eye-gap) * 2.16);
   height: auto;
   translate: -50% -50%;
-  rotate: calc(var(--g) * -16deg);
+  rotate: calc(var(--tilt) + var(--g) * -8deg + sin(calc(var(--g) * 9.4)) * var(--g) * 2.4deg);
+  scale: calc(1 + var(--g) * 0.04);
   opacity: calc(1 - clamp(0, (var(--g) - 0.82) / 0.18, 1));
   pointer-events: none;
-  filter: drop-shadow(0 0.2rem 0.3rem rgb(0 0 0 / 0.14));
+  overflow: visible;
+  filter: drop-shadow(0 0.18rem 0.22rem rgb(0 0 0 / 0.3));
 }
-.lens { fill: url(#lens); stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; }
-.arm, .bridge { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
-.shine { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
-.rivet { fill: #fff; }
+.stHi { stop-color: var(--frame-hi); }
+.stMid { stop-color: var(--frame-mid); }
+.stLo { stop-color: var(--frame-lo); }
+.stBlue { stop-color: var(--brand); }
+.stWhite { stop-color: #fff; }
+.stRivet { stop-color: var(--rivet); }
+.frame { fill: var(--frame-mid); }
+.edge { fill: var(--frame-lo); }
+.innerShadow { fill: none; stroke: #000; stroke-opacity: 0.4; stroke-width: 3; }
+.rimLight { fill: none; stroke: #fff; stroke-opacity: 0.16; stroke-width: 0.5; }
+.hiTop { fill: none; stroke: #fff; stroke-opacity: 0.22; stroke-width: 0.9; stroke-linecap: round; }
+.hiSpec { fill: none; stroke: #fff; stroke-opacity: 0.45; stroke-width: 0.8; stroke-linecap: round; }
+.rivetRing { fill: var(--frame-lo); stroke: #fff; stroke-opacity: 0.25; stroke-width: 0.3; }
 
 /* "be its me btw": gözlük çıkınca belirir, portreyle birlikte kaybolur. */
 .itsMe { --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
