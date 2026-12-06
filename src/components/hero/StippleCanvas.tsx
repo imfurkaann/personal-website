@@ -271,6 +271,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       firstBuild = false;
       t0 = performance.now();
       ready = true;
+      canvas.dataset.ready = "1";
       if (reduce) draw(Infinity);
       else schedule();
     };

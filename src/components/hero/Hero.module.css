@@ -184,3 +184,6 @@
   .word { animation: none; opacity: 0.6; transform: translate(-50%, -50%); will-change: auto; }
   .layer { transform: none; }
 }
+
+/* Portre çizilmeden gözlük tek başına havada görünmesin. */
+.stage:not(:has(.canvas[data-ready])) .glasses { visibility: hidden; }
