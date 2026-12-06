@@ -6,7 +6,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 type Props = { src: string; alt: string; className?: string };
 
 // Parçacıklar ince noktalar olarak çizilir (boyut ton ile artar).
-const WASH = 0.5; // ton katmanının en koyu yerdeki opaklığı
+const FINE = 1.6; // ince nokta katmanında ton eğrisinin üssü (büyüdükçe tenler açılır)
 const SIZES = 7;
 const SPRING = 0.085;
 const DAMPING = 0.74;
@@ -57,7 +57,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let frames = 0;
     let radius = 80;
     let atlas: HTMLCanvasElement | null = null;
-    // Noktaların altındaki yumuşak ton katmanı: büyük boyutta da yüzün hacmini taşır.
+    // İnce nokta katmanı: ekran pikseli başına bir olasılıkla 1 piksellik noktalar (portrenin asıl görüntüsü).
     let wash: HTMLCanvasElement | null = null;
     let washRect = [0, 0, 0, 0];
     let n = 0;
@@ -69,8 +69,8 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const css = getComputedStyle(canvas);
       const ink = css.getPropertyValue("--ink").trim() || "black";
       const brand = css.getPropertyValue("--brand").trim() || "blue";
-      const minR = cell * 0.3;
-      const maxR = cell * 0.72;
+      const minR = Math.min(cell * 0.3, 0.45);
+      const maxR = Math.min(cell * 0.5, 0.95);
       slot = Math.ceil(maxR * 2 * dpr + 3);
       atlas = document.createElement("canvas");
       atlas.width = slot;
@@ -94,10 +94,8 @@ export function StippleCanvas({ src, alt, className }: Props) {
       g.clearRect(0, 0, canvas.width, canvas.height);
       if (wash) {
         g.globalAlpha = t < introEnd ? Math.max(0, Math.min(1, (t - 0.15) / 0.9)) : 1;
-        g.imageSmoothingEnabled = true;
-        g.imageSmoothingQuality = "high";
-        g.drawImage(wash, washRect[0] * dpr, washRect[1] * dpr, washRect[2] * dpr, washRect[3] * dpr);
-        g.globalAlpha = 1;
+        g.drawImage(wash, Math.round(washRect[0] * dpr), Math.round(washRect[1] * dpr));
+        g.globalAlpha = 0.45;
       }
       const half = slot / 2;
       for (let i = 0; i < count; i++) {
@@ -110,6 +108,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
         const row = (blue[i] > 0.35 ? SIZES : 0) + sz;
         g.drawImage(atlas, 0, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
       }
+      g.globalAlpha = 1;
     };
 
     const build = () => {
@@ -119,7 +118,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      const cell = Math.max(1.5, W / 420) * (lowPower ? 1.5 : 1);
+      const cell = Math.max(2.2, W / 260) * (lowPower ? 1.4 : 1);
       radius = Math.max(48, W * 0.22);
       buildAtlas(cell);
 
@@ -156,33 +155,30 @@ export function StippleCanvas({ src, alt, className }: Props) {
       octx.drawImage(src, 0, 0, cols, rows);
       const data = octx.getImageData(0, 0, cols, rows).data;
 
-      // Ton katmanı: tonu mürekkep renginde alfa maskesine çevir, daha küçük ölçüye indirip (yumuşatıp) sakla.
+      // İnce nokta katmanı: tonu ekran çözünürlüğünde örnekle, her piksel ton olasılığıyla mürekkep olur.
       {
-        const mask = document.createElement("canvas");
-        mask.width = cols;
-        mask.height = rows;
-        const mctx = mask.getContext("2d");
+        const fw = Math.max(1, Math.round(dw * dpr));
+        const fh = Math.max(1, Math.round(dh * dpr));
+        const tc = document.createElement("canvas");
+        tc.width = fw;
+        tc.height = fh;
+        const tctx = tc.getContext("2d", { willReadFrequently: true });
         const ink = getComputedStyle(canvas).getPropertyValue("--ink").trim() || "black";
-        if (mctx) {
-          const md = mctx.createImageData(cols, rows);
-          for (let k = 0; k < cols * rows; k++) {
-            const lum = (0.299 * data[k * 4] + 0.587 * data[k * 4 + 1] + 0.114 * data[k * 4 + 2]) / 255;
-            md.data[k * 4 + 3] = Math.min(255, (1 - lum) ** 0.9 * (data[k * 4 + 3] / 255) * WASH * 255);
+        if (tctx) {
+          tctx.imageSmoothingQuality = "high";
+          tctx.drawImage(img, 0, 0, fw, fh);
+          const td = tctx.getImageData(0, 0, fw, fh);
+          const px = td.data;
+          for (let k = 0; k < px.length; k += 4) {
+            const a = px[k + 3] / 255;
+            const tone = (1 - (0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2]) / 255) * a;
+            px[k + 3] = a > 0.05 && rand() < tone ** FINE * 0.95 ? 255 : 0;
           }
-          mctx.putImageData(md, 0, 0);
-          mctx.globalCompositeOperation = "source-in";
-          mctx.fillStyle = ink;
-          mctx.fillRect(0, 0, cols, rows);
-          const wc = Math.max(8, Math.round(cols / 3));
-          const wr = Math.max(8, Math.round(rows / 3));
-          wash = document.createElement("canvas");
-          wash.width = wc;
-          wash.height = wr;
-          const wctx = wash.getContext("2d");
-          if (wctx) {
-            wctx.imageSmoothingQuality = "high";
-            wctx.drawImage(mask, 0, 0, wc, wr);
-          } else wash = null;
+          tctx.putImageData(td, 0, 0);
+          tctx.globalCompositeOperation = "source-in";
+          tctx.fillStyle = ink;
+          tctx.fillRect(0, 0, fw, fh);
+          wash = tc;
           washRect = [ox, oy, dw, dh];
         }
       }
@@ -226,7 +222,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
           keep[j * 3 + k] = tmp;
         }
       }
-      const cap = lowPower ? 22000 : W < 420 ? 28000 : 44000;
+      const cap = lowPower ? 7000 : W < 420 ? 10000 : 16000;
       n = Math.min(total, cap);
       hx = new Float32Array(n); hy = new Float32Array(n);
       x = new Float32Array(n); y = new Float32Array(n);
