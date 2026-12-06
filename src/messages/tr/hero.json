@@ -6,6 +6,7 @@
   "b2": "sonra modeli ölçerek kurarım.",
   "bSub": "Sağlık simülasyonundan imalata, farklı alanlarda modeller geliştirdim.",
   "note": "üstüne gel, dağılsın",
+  "itsMe": "be its me btw",
   "hello": "Merhaba, ben Furkan",
   "portraitAlt": "Furkan Çelik'in karakterlerden oluşan portresi",
   "words": ["import pandas as pd", "model.fit(X, y)", "RAG", "embedding", "top_k=5", "precision", "recall", "F1", "k-NN", "chunk_size", "cosine", "LangChain", "Llama", "ControlNet", "OpenPose", "scikit-learn", "train_test_split", "np.nan", "SELECT *", "vector index", "prompt", "EDA", "y_pred", "def predict():", "Jupyter", "git commit", "zaman serisi", "accuracy", "Stable Diffusion", "feature_cols", "{ \"json\": true }", "Σ"]

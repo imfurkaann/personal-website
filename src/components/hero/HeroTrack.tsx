@@ -17,7 +17,7 @@ export function HeroTrack({ id, className, children }: Props) {
     const update = () => {
       raf = 0;
       const p = parseFloat(el.style.getPropertyValue("--p") || "0");
-      const on = p > 0.05 ? "1" : "0";
+      const on = p > 0.78 ? "1" : "0";
       if (el.dataset.fx !== on) el.dataset.fx = on;
     };
     const onScroll = () => {
