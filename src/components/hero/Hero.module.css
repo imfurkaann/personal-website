@@ -2,7 +2,7 @@
 .track {
   --p: 0;
   position: relative;
-  height: 340vh;
+  height: 260vh;
 }
 .pin {
   position: sticky;
@@ -14,8 +14,7 @@
 /* Kaydırma dilimleri: seg(p, a, b) = clamp(0, (p - a) / (b - a), 1) */
 .words { --s: clamp(0, calc(var(--p) / 0.08), 1); }
 .note, .bubble { --s: clamp(0, calc((var(--p) - 0.1) / 0.1), 1); }
-.copyA { --s: clamp(0, calc((var(--p) - 0.28) / 0.1), 1); }
-.copyB { --s: clamp(0, calc((var(--p) - 0.38) / 0.12), 1); }
+.copyA { --s: clamp(0, calc((var(--p) - 0.8) / 0.18), 1); }
 .stage { --s: clamp(0, calc((var(--p) - 0.8) / 0.18), 1); }
 .glasses { --g: clamp(0, calc((var(--p) - 0.12) / 0.4), 1); }
 
@@ -62,9 +61,7 @@
   text-align: center;
   pointer-events: none;
 }
-.copyA, .copyB { grid-area: 1 / 1; }
 .copyA { opacity: calc(1 - var(--s)); transform: translateY(calc(var(--s) * -1.5rem)); }
-.copyB { opacity: var(--s); transform: translateY(calc((1 - var(--s)) * 1.5rem)); }
 .title {
   margin: 0 auto;
   max-width: 30ch;
@@ -134,7 +131,7 @@
 }
 
 /* "be its me btw": gözlük çıkınca belirir, portreyle birlikte kaybolur. */
-.itsMe { --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
+.itsMe { top: 34%; --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
 .arrow { width: 3.5rem; height: auto; margin-right: -2.5rem; }
 
 .bubble {
@@ -166,7 +163,7 @@
 }
 
 @media (max-width: 700px) {
-  .track { height: 300vh; }
+  .track { height: 230vh; }
   .title { font-size: min(7.2vw, 2.25rem); letter-spacing: -0.03em; }
   .sub { font-size: 0.8125rem; }
   .stage { height: min(50svh, 100vw); max-width: 84vw; }

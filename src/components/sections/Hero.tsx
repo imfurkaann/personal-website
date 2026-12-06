@@ -60,13 +60,6 @@ export async function Hero() {
             </h1>
             <p className={s.sub}>{t("aSub")}</p>
           </div>
-          <div className={s.copyB}>
-            <h2 className={s.title}>
-              <span className={s.line}>{t("b1")}</span>
-              <span className={`${s.line} ${s.grey}`}>{t("b2")}</span>
-            </h2>
-            <p className={s.sub}>{t("bSub")}</p>
-          </div>
         </div>
 
         <div className={s.stage}>
