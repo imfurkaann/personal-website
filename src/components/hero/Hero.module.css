@@ -111,7 +111,7 @@
   opacity: calc(1 - var(--s));
 }
 /* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur.
-   Konum/boyut portre görselinden ölçüldü (portrait.png 870x958; stage genişliği = görsel genişliği, alta hizalı).
+   Konum/boyut portre görselinden ölçüldü (portrait.webp 1400x1519, baş ve omuzlar; stage genişliği = görsel genişliği, alta hizalı).
    --eye-x/--eye-y: iki göz bebeği orta noktası (stage yüzdesi), --eye-gap: göz bebekleri arası mesafe (stage genişliği %),
    --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir.
    Görsel: public/images/glasses.webp (render ile üretilmiş raster; lens merkezleri arası = göz aralığı, genişlik = aralık x 2.16). */
