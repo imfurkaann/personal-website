@@ -5,8 +5,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 
 type Props = { src: string; alt: string; className?: string };
 
-// Parçacıklar kod karakteri olarak çizilir (dekoratif glif atlası).
-const GLYPHS = "01{}[]<>/=+*;:#%&|~^$";
+// Parçacıklar ince noktalar olarak çizilir (boyut ton ile artar).
 const SIZES = 7;
 const SPRING = 0.085;
 const DAMPING = 0.74;
@@ -55,31 +54,28 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let atlas: HTMLCanvasElement | null = null;
     let n = 0;
     let hx = new Float32Array(0), hy = hx, x = hx, y = hx, vx = hx, vy = hx, blue = hx, delay = hx;
-    let glyph = new Uint8Array(0), size = glyph;
+    let size = new Uint8Array(0);
     const pointer = { x: 0, y: 0, active: false };
 
     const buildAtlas = (cell: number) => {
       const css = getComputedStyle(canvas);
       const ink = css.getPropertyValue("--ink").trim() || "black";
       const brand = css.getPropertyValue("--brand").trim() || "blue";
-      const mono = getComputedStyle(document.documentElement).getPropertyValue("--f-mono").trim() || "monospace";
-      const minFont = cell * 0.9;
-      const maxFont = cell * 2.6;
-      slot = Math.ceil(maxFont * dpr * 1.25);
+      const minR = cell * 0.24;
+      const maxR = cell * 0.62;
+      slot = Math.ceil(maxR * 2 * dpr + 3);
       atlas = document.createElement("canvas");
-      atlas.width = slot * GLYPHS.length;
+      atlas.width = slot;
       atlas.height = slot * SIZES * 2;
       const a = atlas.getContext("2d");
       if (!a) return;
-      a.textAlign = "center";
-      a.textBaseline = "middle";
       for (let c = 0; c < 2; c++) {
         a.fillStyle = c ? brand : ink;
         for (let s = 0; s < SIZES; s++) {
-          a.font = `600 ${(minFont + (s / (SIZES - 1)) * (maxFont - minFont)) * dpr}px ${mono}`;
-          for (let g = 0; g < GLYPHS.length; g++) {
-            a.fillText(GLYPHS[g], g * slot + slot / 2, (c * SIZES + s) * slot + slot / 2);
-          }
+          const r = (minR + (s / (SIZES - 1)) * (maxR - minR)) * dpr;
+          a.beginPath();
+          a.arc(slot / 2, (c * SIZES + s) * slot + slot / 2, r, 0, Math.PI * 2);
+          a.fill();
         }
       }
     };
@@ -92,7 +88,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       for (let i = 0; i < count; i++) {
         if (t < delay[i]) continue;
         const row = (blue[i] > 0.35 ? SIZES : 0) + size[i];
-        ctx.drawImage(atlas, glyph[i] * slot, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
+        ctx.drawImage(atlas, 0, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
       }
     };
 
@@ -103,7 +99,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      const cell = (W < 420 ? 4 : 3) + (lowPower ? 1 : 0);
+      const cell = Math.max(2, W / 230) * (lowPower ? 1.5 : 1);
       radius = Math.max(48, W * 0.22);
       buildAtlas(cell);
 
@@ -131,7 +127,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
           if (alpha < 0.05) continue;
           const lum = (0.299 * data[k] + 0.587 * data[k + 1] + 0.114 * data[k + 2]) / 255;
           const tone = (1 - lum) * alpha;
-          if (rand() > Math.min(1, 0.1 + tone * 1.1) * alpha) continue;
+          if (rand() > Math.min(1, 0.04 + tone ** 0.7 * 1.1) * alpha) continue;
           keep.push(c, r, tone);
         }
       }
@@ -146,19 +142,18 @@ export function StippleCanvas({ src, alt, className }: Props) {
           keep[j * 3 + k] = tmp;
         }
       }
-      const cap = lowPower ? 3600 : W < 420 ? 4200 : 7500;
+      const cap = lowPower ? 9000 : W < 420 ? 14000 : 26000;
       n = Math.min(total, cap);
       hx = new Float32Array(n); hy = new Float32Array(n);
       x = new Float32Array(n); y = new Float32Array(n);
       vx = new Float32Array(n); vy = new Float32Array(n);
       blue = new Float32Array(n); delay = new Float32Array(n);
-      glyph = new Uint8Array(n); size = new Uint8Array(n);
+      size = new Uint8Array(n);
       const intro = firstBuild && !reduce;
       for (let i = 0; i < n; i++) {
         const tone = keep[i * 3 + 2];
         hx[i] = ox + (keep[i * 3] + 0.5 + (rand() - 0.5) * 0.6) * cell;
         hy[i] = oy + (keep[i * 3 + 1] + 0.5 + (rand() - 0.5) * 0.6) * cell;
-        glyph[i] = (rand() * GLYPHS.length) | 0;
         size[i] = Math.min(SIZES - 1, Math.max(0, Math.round(tone * (SIZES - 1) + (rand() - 0.5) * 1.5)));
         if (intro) {
           const ang = rand() * Math.PI * 2;
@@ -216,7 +211,6 @@ export function StippleCanvas({ src, alt, className }: Props) {
             const f = 1 - d / radius;
             ax += (dx / d) * f * f * PUSH;
             ay += (dy / d) * f * f * PUSH;
-            if (blue[i] < 0.2) glyph[i] = (rand() * GLYPHS.length) | 0;
             blue[i] = 1;
           }
         }
@@ -263,13 +257,6 @@ export function StippleCanvas({ src, alt, className }: Props) {
       if (!e.relatedTarget) pointer.active = false;
     };
 
-    // Boşta: birkaç karakteri ara ara değiştir.
-    const flicker = window.setInterval(() => {
-      if (!ready || !visible || reduce || !n || document.hidden) return;
-      for (let j = 0; j < 6; j++) glyph[(rand() * n) | 0] = (rand() * GLYPHS.length) | 0;
-      if (!raf) draw(Infinity, Math.max(1, (n * quality) | 0));
-    }, 500);
-
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (!visible) {
@@ -304,7 +291,6 @@ export function StippleCanvas({ src, alt, className }: Props) {
       disposed = true;
       cancelAnimationFrame(raf);
       cancelAnimationFrame(resizeRaf);
-      window.clearInterval(flicker);
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);

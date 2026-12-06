@@ -78,17 +78,21 @@ export async function Hero() {
             </svg>
           </div>
           <p className={s.bubble}>{t("hello")}</p>
-          <svg viewBox="0 0 200 80" className={s.glasses} aria-hidden="true">
+          <svg viewBox="0 0 220 90" className={s.glasses} aria-hidden="true">
             <defs>
               <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="var(--brand)" stopOpacity="0.75" />
-                <stop offset="1" stopColor="var(--brand)" stopOpacity="0.15" />
+                <stop offset="0" stopColor="var(--brand)" stopOpacity="0.85" />
+                <stop offset="0.7" stopColor="var(--brand)" stopOpacity="0.22" />
+                <stop offset="1" stopColor="var(--brand)" stopOpacity="0.05" />
               </linearGradient>
             </defs>
-            <path className={s.arm} d="M8 30 L0 24 M192 30 L200 24" />
-            <rect className={s.lens} x="8" y="12" width="84" height="56" rx="22" />
-            <rect className={s.lens} x="108" y="12" width="84" height="56" rx="22" />
-            <path className={s.bridge} d="M92 32 Q100 24 108 32" />
+            <path className={s.arm} d="M10 34 L2 30 M210 34 L218 30" />
+            <path className={s.bridge} d="M98 36 Q110 26 122 36" />
+            <rect className={s.lens} x="10" y="14" width="88" height="62" rx="24" />
+            <rect className={s.lens} x="122" y="14" width="88" height="62" rx="24" />
+            <path className={s.shine} d="M26 30 Q30 24 40 22 M138 30 Q142 24 152 22" />
+            <circle className={s.rivet} cx="14" cy="26" r="2" />
+            <circle className={s.rivet} cx="206" cy="26" r="2" />
           </svg>
           <div className={`${s.note} ${s.itsMe}`} aria-hidden="true">
             <span>{t("itsMe")}</span>

@@ -113,18 +113,20 @@
 /* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur. */
 .glasses {
   position: absolute;
-  left: 47.5%;
-  top: calc(46.2% - var(--g) * 42%);
-  width: 34%;
+  left: 49.5%;
+  top: calc(49.7% - var(--g) * 48%);
+  width: 54%;
   height: auto;
   translate: -50% -50%;
   rotate: calc(var(--g) * -16deg);
   opacity: calc(1 - clamp(0, (var(--g) - 0.82) / 0.18, 1));
   pointer-events: none;
-  filter: drop-shadow(0 0.25rem 0.4rem rgb(0 0 0 / 0.18));
+  filter: drop-shadow(0 0.2rem 0.3rem rgb(0 0 0 / 0.14));
 }
-.lens { fill: url(#lens); stroke: var(--ink); stroke-width: 7; }
-.arm, .bridge { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.lens { fill: url(#lens); stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; }
+.arm, .bridge { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.shine { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
+.rivet { fill: #fff; }
 
 /* "be its me btw": gözlük çıkınca belirir, portreyle birlikte kaybolur. */
 .itsMe { --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
