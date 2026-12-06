@@ -6,6 +6,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 type Props = { src: string; alt: string; className?: string };
 
 // Parçacıklar ince noktalar olarak çizilir (boyut ton ile artar).
+const WASH = 0.5; // ton katmanının en koyu yerdeki opaklığı
 const SIZES = 7;
 const SPRING = 0.085;
 const DAMPING = 0.74;
@@ -56,6 +57,9 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let frames = 0;
     let radius = 80;
     let atlas: HTMLCanvasElement | null = null;
+    // Noktaların altındaki yumuşak ton katmanı: büyük boyutta da yüzün hacmini taşır.
+    let wash: HTMLCanvasElement | null = null;
+    let washRect = [0, 0, 0, 0];
     let n = 0;
     let hx = new Float32Array(0), hy = hx, x = hx, y = hx, vx = hx, vy = hx, blue = hx, delay = hx;
     let size = new Uint8Array(0);
@@ -88,6 +92,13 @@ export function StippleCanvas({ src, alt, className }: Props) {
       if (!atlas) return;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, canvas.width, canvas.height);
+      if (wash) {
+        g.globalAlpha = t < introEnd ? Math.max(0, Math.min(1, (t - 0.15) / 0.9)) : 1;
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = "high";
+        g.drawImage(wash, washRect[0] * dpr, washRect[1] * dpr, washRect[2] * dpr, washRect[3] * dpr);
+        g.globalAlpha = 1;
+      }
       const half = slot / 2;
       for (let i = 0; i < count; i++) {
         let sz = size[i];
@@ -144,6 +155,37 @@ export function StippleCanvas({ src, alt, className }: Props) {
       octx.imageSmoothingQuality = "high";
       octx.drawImage(src, 0, 0, cols, rows);
       const data = octx.getImageData(0, 0, cols, rows).data;
+
+      // Ton katmanı: tonu mürekkep renginde alfa maskesine çevir, daha küçük ölçüye indirip (yumuşatıp) sakla.
+      {
+        const mask = document.createElement("canvas");
+        mask.width = cols;
+        mask.height = rows;
+        const mctx = mask.getContext("2d");
+        const ink = getComputedStyle(canvas).getPropertyValue("--ink").trim() || "black";
+        if (mctx) {
+          const md = mctx.createImageData(cols, rows);
+          for (let k = 0; k < cols * rows; k++) {
+            const lum = (0.299 * data[k * 4] + 0.587 * data[k * 4 + 1] + 0.114 * data[k * 4 + 2]) / 255;
+            md.data[k * 4 + 3] = Math.min(255, (1 - lum) ** 0.9 * (data[k * 4 + 3] / 255) * WASH * 255);
+          }
+          mctx.putImageData(md, 0, 0);
+          mctx.globalCompositeOperation = "source-in";
+          mctx.fillStyle = ink;
+          mctx.fillRect(0, 0, cols, rows);
+          const wc = Math.max(8, Math.round(cols / 3));
+          const wr = Math.max(8, Math.round(rows / 3));
+          wash = document.createElement("canvas");
+          wash.width = wc;
+          wash.height = wr;
+          const wctx = wash.getContext("2d");
+          if (wctx) {
+            wctx.imageSmoothingQuality = "high";
+            wctx.drawImage(mask, 0, 0, wc, wr);
+          } else wash = null;
+          washRect = [ox, oy, dw, dh];
+        }
+      }
 
       // Floyd-Steinberg hata yayılımı: ton -> nokta yerleşimi (yüz çizgileri gürültüsüz okunur).
       const err = new Float32Array(cols * rows);
