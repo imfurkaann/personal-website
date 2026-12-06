@@ -230,8 +230,8 @@ export function StippleCanvas({ src, alt, className }: Props) {
       blue = new Float32Array(n); delay = new Float32Array(n);
       size = new Uint8Array(n);
       const intro = firstBuild && !reduce;
-      const cx = ox + dw * 0.494;
-      const cy = oy + dh * 0.46;
+      const cx = ox + dw * 0.529;
+      const cy = oy + dh * 0.332;
       const reach = dh * 0.5;
       for (let i = 0; i < n; i++) {
         const tone = keep[i * 3 + 2];

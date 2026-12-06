@@ -84,8 +84,8 @@
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 60%;
-  height: min(62svh, 46rem);
+  top: 61%;
+  height: min(70svh, 52rem);
   aspect-ratio: 4 / 5;
   max-width: 92vw;
   transform: translate(-50%, -50%) scale(calc(1 - var(--s) * 0.06));
@@ -116,9 +116,9 @@
    --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir.
    Görsel: public/images/glasses.webp (render ile üretilmiş raster; lens merkezleri arası = göz aralığı, genişlik = aralık x 2.16). */
 .glasses {
-  --eye-x: 54.1%;
-  --eye-y: 52.2%;
-  --eye-gap: 26.56%;
+  --eye-x: 52.94%;
+  --eye-y: 42.05%;
+  --eye-gap: 19.02%;
   --tilt: -2.16deg;
   position: absolute;
   left: var(--eye-x);
