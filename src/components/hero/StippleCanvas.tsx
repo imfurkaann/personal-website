@@ -10,6 +10,9 @@ const SIZES = 7;
 const SPRING = 0.085;
 const DAMPING = 0.74;
 const PUSH = 7.5;
+// Giriş: parçacıklar yüzün ortasından dışa doğru, yerlerinde küçükten tam boyuta büyür.
+const GROW = 0.45;
+const SPREAD = 0.75;
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -41,6 +44,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
     let loaded = false;
     let firstBuild = true;
     let lowPower = false;
+    let introEnd = 0;
     let visible = true;
     let raf = 0;
     let last = 0;
@@ -61,8 +65,8 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const css = getComputedStyle(canvas);
       const ink = css.getPropertyValue("--ink").trim() || "black";
       const brand = css.getPropertyValue("--brand").trim() || "blue";
-      const minR = cell * 0.34;
-      const maxR = cell * 0.62;
+      const minR = cell * 0.3;
+      const maxR = cell * 0.72;
       slot = Math.ceil(maxR * 2 * dpr + 3);
       atlas = document.createElement("canvas");
       atlas.width = slot;
@@ -80,15 +84,20 @@ export function StippleCanvas({ src, alt, className }: Props) {
       }
     };
 
-    const draw = (t: number, count = n) => {
+    const draw = (t: number, count = n, g: CanvasRenderingContext2D = ctx) => {
       if (!atlas) return;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, canvas.width, canvas.height);
       const half = slot / 2;
       for (let i = 0; i < count; i++) {
-        if (t < delay[i]) continue;
-        const row = (blue[i] > 0.35 ? SIZES : 0) + size[i];
-        ctx.drawImage(atlas, 0, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
+        let sz = size[i];
+        if (t < introEnd) {
+          const p = (t - delay[i]) / GROW;
+          if (p <= 0) continue;
+          if (p < 1) sz = (sz * p + 0.5) | 0;
+        }
+        const row = (blue[i] > 0.35 ? SIZES : 0) + sz;
+        g.drawImage(atlas, 0, row * slot, slot, slot, (x[i] * dpr - half + 0.5) | 0, (y[i] * dpr - half + 0.5) | 0, slot, slot);
       }
     };
 
@@ -175,7 +184,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
           keep[j * 3 + k] = tmp;
         }
       }
-      const cap = lowPower ? 22000 : W < 420 ? 30000 : 48000;
+      const cap = lowPower ? 22000 : W < 420 ? 28000 : 44000;
       n = Math.min(total, cap);
       hx = new Float32Array(n); hy = new Float32Array(n);
       x = new Float32Array(n); y = new Float32Array(n);
@@ -183,31 +192,42 @@ export function StippleCanvas({ src, alt, className }: Props) {
       blue = new Float32Array(n); delay = new Float32Array(n);
       size = new Uint8Array(n);
       const intro = firstBuild && !reduce;
+      const cx = ox + dw * 0.494;
+      const cy = oy + dh * 0.46;
+      const reach = dh * 0.5;
       for (let i = 0; i < n; i++) {
         const tone = keep[i * 3 + 2];
         hx[i] = ox + (keep[i * 3] + 0.5 + (rand() - 0.5) * 0.4) * cell;
         hy[i] = oy + (keep[i * 3 + 1] + 0.5 + (rand() - 0.5) * 0.4) * cell;
         size[i] = Math.min(SIZES - 1, Math.max(0, Math.round(tone * (SIZES - 1) + (rand() - 0.5))));
+        x[i] = hx[i];
+        y[i] = hy[i];
         if (intro) {
-          const ang = rand() * Math.PI * 2;
-          const dist = 40 + rand() * 220;
-          x[i] = hx[i] + Math.cos(ang) * dist;
-          y[i] = hy[i] + Math.sin(ang) * dist;
-          delay[i] = (hy[i] / H) * 0.9 + rand() * 0.9;
-        } else {
-          x[i] = hx[i];
-          y[i] = hy[i];
+          const d = Math.hypot(hx[i] - cx, (hy[i] - cy) * 0.9) / reach;
+          delay[i] = Math.min(1, d) * SPREAD + rand() * 0.05;
         }
       }
+      introEnd = intro ? SPREAD + 0.05 + GROW : 0;
 
       // İlk kare denetimi: tam çizim pahalıysa düşük güç moduna geç.
+      // Ölçüm ekran dışı tuvalde yapılır; karar görünür çizimden önce, tek seferde verilir.
       if (firstBuild && !lowPower) {
-        const s = performance.now();
-        draw(Infinity);
-        if (performance.now() - s > 9) {
-          lowPower = true;
-          build();
-          return;
+        const trial = document.createElement("canvas");
+        trial.width = canvas.width;
+        trial.height = canvas.height;
+        const tctx = trial.getContext("2d");
+        if (tctx) {
+          const saved = introEnd;
+          introEnd = 0;
+          draw(0, Math.min(n, 4000), tctx);
+          const s = performance.now();
+          draw(0, n, tctx);
+          introEnd = saved;
+          if (performance.now() - s > 9) {
+            lowPower = true;
+            build();
+            return;
+          }
         }
       }
       firstBuild = false;
@@ -227,12 +247,8 @@ export function StippleCanvas({ src, alt, className }: Props) {
       const { x: px, y: py, active } = pointer;
       const r2 = radius * radius;
       const ne = Math.max(1, (n * quality) | 0);
-      let moving = false;
+      let moving = t < introEnd;
       for (let i = 0; i < ne; i++) {
-        if (t < delay[i]) {
-          moving = true;
-          continue;
-        }
         let ax = (hx[i] - x[i]) * SPRING;
         let ay = (hy[i] - y[i]) * SPRING;
         if (active) {

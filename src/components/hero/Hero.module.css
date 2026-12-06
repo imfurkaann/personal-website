@@ -113,16 +113,13 @@
 /* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur.
    Konum/boyut portre görselinden ölçüldü (portrait.png 870x958; stage genişliği = görsel genişliği, alta hizalı).
    --eye-x/--eye-y: iki göz bebeği orta noktası (stage yüzdesi), --eye-gap: göz bebekleri arası mesafe (stage genişliği %),
-   --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir. */
+   --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir.
+   Görsel: public/images/glasses.webp (render ile üretilmiş raster; lens merkezleri arası = göz aralığı, genişlik = aralık x 2.16). */
 .glasses {
   --eye-x: 54.1%;
   --eye-y: 52.2%;
   --eye-gap: 26.56%;
   --tilt: -2.16deg;
-  --frame-hi: #3b3c44;
-  --frame-mid: #17171b;
-  --frame-lo: #060607;
-  --rivet: #8a8d96;
   position: absolute;
   left: var(--eye-x);
   top: calc(var(--eye-y) - var(--g) * 48%);
@@ -133,22 +130,8 @@
   scale: calc(1 + var(--g) * 0.04);
   opacity: calc(1 - clamp(0, (var(--g) - 0.82) / 0.18, 1));
   pointer-events: none;
-  overflow: visible;
-  filter: drop-shadow(0 0.18rem 0.22rem rgb(0 0 0 / 0.3));
+  user-select: none;
 }
-.stHi { stop-color: var(--frame-hi); }
-.stMid { stop-color: var(--frame-mid); }
-.stLo { stop-color: var(--frame-lo); }
-.stBlue { stop-color: var(--brand); }
-.stWhite { stop-color: #fff; }
-.stRivet { stop-color: var(--rivet); }
-.frame { fill: var(--frame-mid); }
-.edge { fill: var(--frame-lo); }
-.innerShadow { fill: none; stroke: #000; stroke-opacity: 0.4; stroke-width: 3; }
-.rimLight { fill: none; stroke: #fff; stroke-opacity: 0.16; stroke-width: 0.5; }
-.hiTop { fill: none; stroke: #fff; stroke-opacity: 0.22; stroke-width: 0.9; stroke-linecap: round; }
-.hiSpec { fill: none; stroke: #fff; stroke-opacity: 0.45; stroke-width: 0.8; stroke-linecap: round; }
-.rivetRing { fill: var(--frame-lo); stroke: #fff; stroke-opacity: 0.25; stroke-width: 0.3; }
 
 /* "be its me btw": gözlük çıkınca belirir, portreyle birlikte kaybolur. */
 .itsMe { --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
