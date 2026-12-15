@@ -127,7 +127,7 @@ export function NavBar({ email, links, locale, text }: Props) {
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (!scrollToSection(id, reduce)) return;
     e.preventDefault();
-    history.replaceState(null, "", `#${id}`);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
   };
 
   const copy = async () => {

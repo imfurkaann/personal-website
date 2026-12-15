@@ -13,7 +13,7 @@ export function BackToTop({ className, children }: { className?: string; childre
       onClick={(e) => {
         if (scrollToSection("home", reduce)) {
           e.preventDefault();
-          history.replaceState(null, "", "#home");
+          history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       }}
     >
