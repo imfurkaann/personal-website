@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StepIcon, type StepKey } from "./ProcessIcons";
 import s from "./Process.module.css";
 
-export type ProcessStep = { key: StepKey; label: string; title: string; text: string; chips: string[] };
+export type ProcessStep = { key: StepKey; label: string; chips: string[] };
 
 type Props = {
   heading: ReactNode;
@@ -13,7 +13,7 @@ type Props = {
   scenes: ReactNode[];
   stageTitle: string;
   stepsLabel: string;
-  toolsLabel: string;
+  toolsTitle: string;
 };
 
 // Sabitlenen sahne yalnızca geniş, yeterince yüksek, fareli ekranda ve hareket açıkken. CSS'teki sorguyla aynı.
@@ -47,12 +47,11 @@ function Frame({ title, children, style, stageRef }: { title: string; children: 
   );
 }
 
-function Caption({ step, toolsLabel }: { step: ProcessStep; toolsLabel: string }) {
+function Caption({ step, toolsTitle }: { step: ProcessStep; toolsTitle: string }) {
   return (
     <>
-      <h3 className={s.capTitle}>{step.title}</h3>
-      <p className={s.capText}>{step.text}</p>
-      <ul className={s.chips} aria-label={toolsLabel}>
+      <h3 className={s.capTitle}>{toolsTitle}</h3>
+      <ul className={s.chips}>
         {step.chips.map((c) => (
           <li key={c} className={s.chip}>
             {c}
@@ -63,7 +62,7 @@ function Caption({ step, toolsLabel }: { step: ProcessStep; toolsLabel: string }
   );
 }
 
-function Pinned({ heading, steps, scenes, stageTitle, stepsLabel, toolsLabel }: Props) {
+function Pinned({ heading, steps, scenes, stageTitle, stepsLabel, toolsTitle }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLOListElement>(null);
@@ -155,7 +154,7 @@ function Pinned({ heading, steps, scenes, stageTitle, stepsLabel, toolsLabel }: 
         <div className={s.captions}>
           {steps.map((step, i) => (
             <div key={step.key} className={s.caption} data-on={i === active}>
-              <Caption step={step} toolsLabel={toolsLabel} />
+              <Caption step={step} toolsTitle={toolsTitle} />
             </div>
           ))}
         </div>
@@ -164,7 +163,7 @@ function Pinned({ heading, steps, scenes, stageTitle, stepsLabel, toolsLabel }: 
   );
 }
 
-function Stacked({ heading, steps, scenes, stageTitle, toolsLabel }: Props) {
+function Stacked({ heading, steps, scenes, stageTitle, toolsTitle }: Props) {
   return (
     <div className="wrap">
       {heading}
@@ -185,7 +184,7 @@ function Stacked({ heading, steps, scenes, stageTitle, toolsLabel }: Props) {
                 {scenes[i]}
               </Frame>
               <div className={s.caption} data-on="true">
-                <Caption step={step} toolsLabel={toolsLabel} />
+                <Caption step={step} toolsTitle={toolsTitle} />
               </div>
             </Reveal>
           </li>

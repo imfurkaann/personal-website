@@ -17,11 +17,11 @@ const FILE: Tok[][] = [
   [], // line 9: reviewed line (rendered separately)
   [["k", "    return"], ["p", " [chunks[i] "], ["k", "for"], ["p", " i "], ["k", "in"], ["p", " best]"]],
   [],
-  [["k", "def"], ["f", " selove"], ["p", "(query: "], ["f", "str"], ["p", ") -> "], ["f", "dict"], ["p", ":"]],
-  [["p", "    hits = "], ["f", "search"], ["p", "(query)"]],
-  [["p", "    reply = "], ["f", "llm"], ["p", "(build_prompt(query, hits))"]],
-  [["p", "    sources = [h["], ["s", '"id"'], ["p", "] "], ["k", "for"], ["p", " h "], ["k", "in"], ["p", " hits]"]],
-  [["k", "    return"], ["p", " {"], ["s", '"text"'], ["p", ": reply, "], ["s", '"sources"'], ["p", ": sources}"]],
+  [["k", "def"], ["f", " run_agent"], ["p", "(task: "], ["f", "str"], ["p", ", max_steps: "], ["f", "int"], ["p", " = "], ["n", "5"], ["p", "):"]],
+  [["p", "    ctx = "], ["f", "search"], ["p", "(task)"]],
+  [["k", "    for"], ["p", " _ "], ["k", "in"], ["p", " range(max_steps):"]],
+  [["p", "        step = "], ["f", "llm"], ["p", "(prompt(task, ctx))"]],
+  [["k", "        if"], ["p", " step.done: "], ["k", "return"], ["p", " step.answer"]],
 ];
 const OLD: Tok[] = [["p", "    best = np."], ["f", "argsort"], ["p", "(scores)[:top_k]"]];
 const NEW: Tok[] = [["p", "    best = np."], ["f", "argsort"], ["p", "(-scores)[:top_k]"]];
@@ -31,9 +31,9 @@ const TERM: { t: number; cls?: string; text: string }[] = [
   { t: 0.76, cls: "cmd", text: "$ pytest -q" },
   { t: 0.79, cls: "ok", text: "3 passed" },
   { t: 0.82, cls: "cmd", text: "$ git add ." },
-  { t: 0.86, cls: "cmd", text: '$ git commit -m "feat: add RAG query"' },
-  { t: 0.9, text: "[feature/rag-query] feat: add RAG query" },
-  { t: 0.92, cls: "ok", text: "3 files changed, +48 \u22126" },
+  { t: 0.86, cls: "cmd", text: '$ git commit -m "feat: agent loop"' },
+  { t: 0.9, text: "[feature/agent-loop] feat: agent loop" },
+  { t: 0.92, cls: "ok", text: "2 files changed, +41 \u22123" },
 ];
 
 function Toks({ toks, c }: { toks: Tok[]; c: Record<string, string> }) {
@@ -52,7 +52,7 @@ export async function CodeScene() {
     <div className={s.scene} data-scene="code" aria-hidden="true">
       <div className={s.editor}>
         <div className={s.bar}>
-          <span className={s.tab}>rag.py</span>
+          <span className={s.tab}>agent.py</span>
           <span className={s.badge}>
             <span className={s.check}>{"\u2713"}</span> {t("badge")}
           </span>

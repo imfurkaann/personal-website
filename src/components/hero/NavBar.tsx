@@ -19,6 +19,7 @@ const HIDE_AFTER = 70;
 const SHOW_AFTER = 24;
 const ALWAYS_VISIBLE = 80;
 const COPY_RESET_MS = 1600;
+const TAPS_NEEDED = 5;
 
 export function NavBar({ email, links, locale, text }: Props) {
   const reduce = useReducedMotion();
@@ -104,7 +105,7 @@ export function NavBar({ email, links, locale, text }: Props) {
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
-  // Sürpriz gif'i önceden indir ki üç tıkta hemen görünsün.
+  // Sürpriz gif'i önceden indir ki beş tıkta hemen görünsün.
   useEffect(() => {
     const id = window.setTimeout(() => {
       new window.Image().src = "/gifs/rose-cat.gif";
@@ -113,11 +114,11 @@ export function NavBar({ email, links, locale, text }: Props) {
     return () => window.clearTimeout(id);
   }, []);
 
-  // Logoya 1,2 saniye içinde üç kez tıklanırsa küçük bir sürpriz.
+  // Logoya 2 saniye içinde beş kez tıklanırsa küçük bir sürpriz.
   const tapLogo = () => {
     const now = Date.now();
-    taps.current = [...taps.current.filter((x) => now - x < 1200), now];
-    if (taps.current.length >= 3) {
+    taps.current = [...taps.current.filter((x) => now - x < 2000), now];
+    if (taps.current.length >= TAPS_NEEDED) {
       taps.current = [];
       setLove(true);
     }

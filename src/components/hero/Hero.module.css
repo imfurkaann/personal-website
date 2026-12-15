@@ -2,7 +2,7 @@
 .track {
   --p: 0;
   position: relative;
-  height: 260vh;
+  height: 175vh;
 }
 .pin {
   position: sticky;
@@ -14,9 +14,8 @@
 /* Kaydırma dilimleri: seg(p, a, b) = clamp(0, (p - a) / (b - a), 1) */
 .words { --s: clamp(0, calc(var(--p) / 0.08), 1); }
 .note, .bubble { --s: clamp(0, calc((var(--p) - 0.1) / 0.1), 1); }
-.copyA { --s: clamp(0, calc((var(--p) - 0.8) / 0.18), 1); }
-.stage { --s: clamp(0, calc((var(--p) - 0.8) / 0.18), 1); }
-.glasses { --g: clamp(0, calc((var(--p) - 0.12) / 0.4), 1); }
+.copyA { --s: clamp(0, calc((var(--p) - 0.5) / 0.4), 1); }
+.stage { --s: clamp(0, calc((var(--p) - 0.5) / 0.4), 1); }
 
 /* Yüzen kelimeler: 3 derinlik katmanı, yüzün olduğu alan maskeyle boş kalır. */
 .words {
@@ -107,37 +106,13 @@
   transform: rotate(-5deg);
   opacity: calc(1 - var(--s));
 }
-/* Gözlük: gözlerin üstünde başlar, kaydırdıkça alna ve oradan yukarı çıkıp kaybolur.
-   Konum/boyut portre görselinden ölçüldü (portrait.webp 1400x1519, baş ve omuzlar; stage genişliği = görsel genişliği, alta hizalı).
-   --eye-x/--eye-y: iki göz bebeği orta noktası (stage yüzdesi), --eye-gap: göz bebekleri arası mesafe (stage genişliği %),
-   --tilt: gözleri birleştiren çizginin eğimi. Portre değişirse yalnızca bu dört değer güncellenir.
-   Görsel: public/images/glasses.webp (render ile üretilmiş raster; lens merkezleri arası = göz aralığı, genişlik = aralık x 2.16). */
-.glasses {
-  --eye-x: 52.94%;
-  --eye-y: 42.05%;
-  --eye-gap: 19.02%;
-  --tilt: -2.16deg;
-  position: absolute;
-  left: var(--eye-x);
-  top: calc(var(--eye-y) - var(--g) * 48%);
-  width: calc(var(--eye-gap) * 2.16);
-  height: auto;
-  translate: -50% -50%;
-  rotate: calc(var(--tilt) + var(--g) * -8deg + sin(calc(var(--g) * 9.4)) * var(--g) * 2.4deg);
-  scale: calc(1 + var(--g) * 0.04);
-  opacity: calc(1 - clamp(0, (var(--g) - 0.82) / 0.18, 1));
-  pointer-events: none;
-  user-select: none;
-}
-
-/* "be its me btw": gözlük çıkınca belirir, portreyle birlikte kaybolur. */
-.itsMe { top: 34%; --s: clamp(0, calc((var(--p) - 0.5) / 0.1), 1); opacity: calc(var(--s) * (1 - clamp(0, (var(--p) - 0.8) / 0.18, 1))); }
 .arrow { width: 3.5rem; height: auto; margin-right: -2.5rem; }
 
 .bubble {
   position: absolute;
-  left: 80%;
-  top: 30%;
+  left: 84%;
+  top: 9%;
+  cursor: default;
   display: inline-flex;
   align-items: center;
   height: 3.25rem;
@@ -155,15 +130,24 @@
   rotate: 3deg;
   opacity: calc(1 - var(--s));
 }
+/* Üzerine gelince titrer. */
+.bubble:hover { animation: shake 0.32s linear infinite; }
+@keyframes shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -3px 2px; }
+  40% { translate: 3px -2px; }
+  60% { translate: -2px -2px; }
+  80% { translate: 2px 2px; }
+}
 
 @media (max-width: 760px) {
   .note { right: auto; left: -0.25rem; top: 0; font-size: 1.5rem; }
   .arrow { width: 2.75rem; margin-right: 0; }
-  .bubble { left: auto; right: -0.5rem; top: 20%; height: 2.5rem; padding: 0 0.9rem; font-size: 0.875rem; }
+  .bubble { left: auto; right: -0.75rem; top: 4%; height: 2.5rem; padding: 0 0.9rem; font-size: 0.875rem; }
 }
 
 @media (max-width: 700px) {
-  .track { height: 230vh; }
+  .track { height: 160vh; }
   .title { font-size: min(7.2vw, 2.25rem); letter-spacing: -0.03em; }
   .sub { font-size: 0.8125rem; }
   .stage { height: min(50svh, 100vw); max-width: 84vw; }
@@ -178,9 +162,8 @@
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; }
   .pin { position: relative; }
+  .bubble:hover { animation: none; }
   .word { animation: none; opacity: 0.6; transform: translate(-50%, -50%); will-change: auto; }
   .layer { transform: none; }
 }
 
-/* Portre çizilmeden gözlük tek başına havada görünmesin. */
-.stage:not(:has(.canvas[data-ready])) .glasses { visibility: hidden; }

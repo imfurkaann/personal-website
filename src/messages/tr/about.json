@@ -1,9 +1,9 @@
 {
   "aria": "Hakkımda",
   "lines": [
-    "Önce [[araştırırım|blue]],",
-    "sonra [[kodlarım|pink]],",
-    "bug'ları [[çözerim|lime]],",
-    "ve [[deploy|ink]] ederim."
+    "[[Bağlam odaklı|blue]] LLM'ler,",
+    "[[otonom|pink]] yapay zekâ ajanları,",
+    "[[maliyet verimli|lime]] mimari,",
+    "[[üretim|ink]] için geliştirilmiş."
   ]
 }

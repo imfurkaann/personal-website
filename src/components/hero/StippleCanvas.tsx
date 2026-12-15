@@ -8,9 +8,9 @@ type Props = { src: string; alt: string; className?: string };
 // Parçacıklar ince noktalar olarak çizilir (boyut ton ile artar).
 const FINE = 1.6; // ince nokta katmanında ton eğrisinin üssü (büyüdükçe tenler açılır)
 const SIZES = 7;
-const SPRING = 0.085;
-const DAMPING = 0.74;
-const PUSH = 7.5;
+const SPRING = 0.045;
+const DAMPING = 0.8;
+const PUSH = 15;
 // Giriş: parçacıklar yüzün ortasından dışa doğru, yerlerinde küçükten tam boyuta büyür.
 const GROW = 0.45;
 const SPREAD = 0.75;
@@ -132,7 +132,7 @@ export function StippleCanvas({ src, alt, className }: Props) {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       const cell = Math.max(2.2, W / 260) * (lowPower ? 1.4 : 1);
-      radius = Math.max(48, W * 0.22);
+      radius = Math.max(56, W * 0.3);
       buildAtlas(cell);
 
       // Görseli "contain" ile alta hizala, hücre başına bir örnek al.
@@ -309,17 +309,17 @@ export function StippleCanvas({ src, alt, className }: Props) {
         if (dctx) {
           if (heat > 0) {
             dctx.globalCompositeOperation = "destination-out";
-            dctx.fillStyle = `rgba(0,0,0,${Math.min(1, 0.035 * dt)})`;
+            dctx.fillStyle = `rgba(0,0,0,${Math.min(1, 0.02 * dt)})`;
             dctx.fillRect(0, 0, damage.width, damage.height);
-            heat = Math.max(0, heat - 0.012 * dt);
+            heat = Math.max(0, heat - 0.006 * dt);
           }
           if (active && now - pointer.t < 120) {
             const gx = px / DMG;
             const gy = py / DMG;
             const gr = radius / DMG;
             const grad = dctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-            grad.addColorStop(0, "rgba(0,0,0,0.85)");
-            grad.addColorStop(0.6, "rgba(0,0,0,0.5)");
+            grad.addColorStop(0, "rgba(0,0,0,1)");
+            grad.addColorStop(0.6, "rgba(0,0,0,0.9)");
             grad.addColorStop(1, "rgba(0,0,0,0)");
             dctx.globalCompositeOperation = "source-over";
             dctx.fillStyle = grad;
@@ -348,12 +348,12 @@ export function StippleCanvas({ src, alt, className }: Props) {
         vy[i] = (vy[i] + ay * dt) * damp;
         x[i] += vx[i] * dt;
         y[i] += vy[i] * dt;
-        if (blue[i] > 0) blue[i] = Math.max(0, blue[i] - 0.012 * dt);
+        if (blue[i] > 0) blue[i] = Math.max(0, blue[i] - 0.008 * dt);
         if (!moving && (blue[i] > 0 || Math.abs(vx[i]) + Math.abs(vy[i]) > 0.02 || Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]) > 0.3)) moving = true;
       }
       draw(t, ne);
       const cost = performance.now() - start;
-      if (cost > 14) radius = Math.max(40, radius * 0.92);
+      if (cost > 14) radius = Math.max(48, radius * 0.95);
       // Kare bütçesi: ağırsa parçacık sayısını düşür, rahatsa yavaşça geri artır.
       ema = ema ? ema * 0.9 + cost * 0.1 : cost;
       if (cost > 16) {

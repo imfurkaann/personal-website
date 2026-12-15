@@ -90,14 +90,14 @@
   transition: opacity var(--fade) var(--ease-out), transform var(--fade) var(--ease-out);
 }
 .captions > .caption[data-on="true"] { opacity: 1; transform: none; pointer-events: auto; }
-.capTitle { font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -0.015em; line-height: 1.2; }
-.capText { max-width: 38rem; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin-top: 0.25rem; }
+.capTitle { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .chip {
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5;
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.4;
   color: var(--ink); background: var(--tile);
-  border: 1px solid var(--line); border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink); border-radius: 0.625rem;
+  box-shadow: 0 2px 0 var(--ink);
 }
 
 /* Küçük ekran, dokunmatik, alçak ekran ya da azaltılmış hareket: alt alta bloklar. */
@@ -123,11 +123,13 @@
   .pin .head { gap: 0.6rem; }
   .pin .title { font-size: clamp(2rem, min(3.6vw, 5.6vh), 3.5rem); max-width: none; }
   /* Pencere, başlık + çubuk + açıklama için yer bırakacak kadar küçülür. */
-  .pin .frame { width: min(100%, 52rem, calc((100svh - 25rem) * 1.6)); }
+  .pin .frame { width: min(100%, 52rem, calc((100svh - 21rem) * 1.6)); }
 }
 
-/* Telefon: açıklama ve çipler gizlenir, kod penceresi boşalan yeri alır. */
+/* Telefon: pencere tüm genişliği alır, çipler küçülür. */
 @media (max-width: 899px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .pin .captions { display: none; }
+  .pin { padding-top: 4.25rem; gap: 0.75rem; }
   .pin .frame { width: 100%; }
+  .chips { gap: 0.375rem; }
+  .chip { padding: 0.25rem 0.6rem; font-size: 0.75rem; }
 }

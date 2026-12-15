@@ -253,7 +253,6 @@ export function Road({ items, title }: Props) {
                   ))}
                 </g>
                 <circle className={s.aura} cx="24" cy="28" r="26" />
-                <path className={s.cape} d="M24,19 C12,22 4,34 0,52 C10,46 18,44 24,38 Z" />
                 <g className={s.legB}>
                   <path d="M24,38 L24,48" />
                   <g className={s.shinB}><path d="M24,48 L24,58" /></g>
@@ -269,7 +268,6 @@ export function Road({ items, title }: Props) {
                 </g>
                 <circle className={s.head} cx="24" cy="9" r="6.5" />
                 <circle className={s.eye} cx="27" cy="8.4" r="1.1" />
-                <path className={s.band} d="M18,6.5 C23,5 26,5 30,6.5 M18,6.5 C12,4 8,8 4,6 M18,6.5 C12,8 9,12 5,12" />
                 <g className={s.armF}>
                   <path d="M24,21 L24,29" />
                   <g className={s.foreF}><path d="M24,29 L24,37" /></g>

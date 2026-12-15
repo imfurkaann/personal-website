@@ -3,22 +3,22 @@
   "badge": "3 önemli",
   "findings": "Bulgular",
   "notes": {
-    "n1": "Hangi vektör veritabanı?",
-    "n2": "k-NN mi, sınıflandırma mı?",
-    "n3": "chunk_size ne olmalı?",
-    "n4": "Veri temiz mi?",
-    "n5": "Yeni framework'e geçelim mi?",
-    "n6": "Doküman ne diyor?",
-    "n7": "Alternatifleri karşılaştır"
+    "n1": "Fine-tune mu, RAG mi?",
+    "n2": "Hangi arayüz framework'ü?",
+    "n3": "Sorgu başına ne kadar bağlam?",
+    "n4": "Yetecek en ucuz model hangisi?",
+    "n5": "Tüm altyapıyı baştan mı yazalım?",
+    "n6": "Ajan neyi hatırlamalı?",
+    "n7": "Vektör depolarını karşılaştır"
   },
   "ai": {
     "label": "AI yanıtı",
-    "text": "chunk_size için 256-512 token ile başla, örtüşmeyi küçük tut. Gerçek sorgularla geri getirme kalitesini ölç.",
+    "text": "Tüm belge yerine en iyi 5 parçayı getir. Küçük istemler token maliyetini düşürür ve yanıtı kaynağa bağlı tutar.",
     "src1": "kaynak: dokümantasyon",
-    "src2": "kaynak: makale"
+    "src2": "kaynak: kıyaslama"
   },
   "decision": {
     "label": "Karar",
-    "text": "Önce ölç, sonra kur"
+    "text": "Önce yanıt başına maliyeti ölç"
   }
 }

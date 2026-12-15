@@ -31,7 +31,7 @@ export async function Process() {
         scenes={[<ResearchScene key="research" />, <CodeScene key="code" />, <BugScene key="bug" />, <DeployScene key="deploy" />]}
         stageTitle={t("stage")}
         stepsLabel={t("stepsAria")}
-        toolsLabel={t("toolsAria")}
+        toolsTitle={t("toolsTitle")}
       />
     </section>
   );

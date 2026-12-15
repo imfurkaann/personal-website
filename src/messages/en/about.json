@@ -1,9 +1,9 @@
 {
   "aria": "About me",
   "lines": [
-    "I [[research|blue]] the problem,",
-    "[[code|pink]] the solution,",
-    "[[fix|lime]] the bugs,",
-    "and [[deploy|ink]] it."
+    "[[Context-driven|blue]] LLMs,",
+    "[[autonomous|pink]] AI agents,",
+    "[[cost-efficient|lime]] architecture,",
+    "built for [[production|ink]]."
   ]
 }

@@ -1,7 +1,7 @@
 {
   "example": "sample",
   "promptLabel": "Prompt",
-  "prompt": "Add a RAG query function: embedding, top_k=5, answer with sources",
+  "prompt": "Build an agent loop: retrieve context, call the LLM, stop when done",
   "reviewer": "Me",
   "comment": "Order is reversed: highest score should come first.",
   "badge": "reviewed"

@@ -3,22 +3,22 @@
   "badge": "3 that matter",
   "findings": "Findings",
   "notes": {
-    "n1": "Which vector database?",
-    "n2": "k-NN or classification?",
-    "n3": "What should chunk_size be?",
-    "n4": "Is the data clean?",
-    "n5": "Should we switch frameworks?",
-    "n6": "What do the docs say?",
-    "n7": "Compare the alternatives"
+    "n1": "Fine-tune or RAG?",
+    "n2": "Which UI framework?",
+    "n3": "How much context per query?",
+    "n4": "Cheapest model that passes?",
+    "n5": "Rewrite the whole stack?",
+    "n6": "What must the agent remember?",
+    "n7": "Compare vector stores"
   },
   "ai": {
     "label": "AI answer",
-    "text": "Start chunk_size at 256-512 tokens and keep the overlap small. Measure retrieval quality with real queries.",
+    "text": "Retrieve the top 5 chunks instead of whole documents. Smaller prompts cut token cost and keep answers grounded.",
     "src1": "source: documentation",
-    "src2": "source: paper"
+    "src2": "source: benchmark"
   },
   "decision": {
     "label": "Decision",
-    "text": "Measure first, then build"
+    "text": "Measure cost per answer first"
   }
 }

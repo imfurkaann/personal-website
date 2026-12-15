@@ -14,6 +14,8 @@ export function ScrollGovernor() {
 
     let target = window.scrollY;
     let raf = 0;
+    let lockUntil = 0;
+    let lockDir = 0;
     const max = () => document.documentElement.scrollHeight - window.innerHeight;
 
     const tick = () => {
@@ -27,8 +29,21 @@ export function ScrollGovernor() {
       raf = requestAnimationFrame(tick);
     };
 
+    // Programlı kaydırma (başa dön, menü) başlarken eski hedef bırakılır; atalet olayları sayfayı geri çekmesin.
+    const onProgrammatic = (e: Event) => {
+      lockDir = (e as CustomEvent<number>).detail;
+      lockUntil = performance.now() + 1200;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      target = window.scrollY;
+    };
+
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.defaultPrevented) return;
+      if (performance.now() < lockUntil && Math.sign(e.deltaY) !== lockDir) {
+        e.preventDefault();
+        return;
+      }
       const el = e.target as HTMLElement | null;
       if (el?.closest("textarea, [data-native-scroll]")) return;
       e.preventDefault();
@@ -46,9 +61,11 @@ export function ScrollGovernor() {
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("programmatic-scroll", onProgrammatic);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("programmatic-scroll", onProgrammatic);
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };

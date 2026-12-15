@@ -6,7 +6,7 @@ Bir yazılımcının kişisel sitesi: kendini tanıtır, portföy projelerini g�
 
 - Next.js (App Router) + TypeScript (strict) + Tailwind CSS
 - Varsayılan olarak Server Component; `"use client"` yalnızca etkileşim gereken en küçük bileşende
-- İki dil: Türkçe ve İngilizce (`next-intl`; URL'de dil öneki yok; dil `NEXT_LOCALE` çerezinde, varsayılan `tr`)
+- İki dil: Türkçe ve İngilizce (`next-intl`; URL'de dil öneki yok; dil `NEXT_LOCALE` çerezinde, varsayılan `en`)
 - İçerik Supabase'de tutulur ve `/admin` paneli ile yönetilir. Supabase yapılandırılmamışsa `content/` altındaki veri kullanılır
 - Yayın: Vercel (GitHub'a push ile otomatik)
 

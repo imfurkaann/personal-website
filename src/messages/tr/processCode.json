@@ -1,7 +1,7 @@
 {
   "example": "örnek",
   "promptLabel": "İstem",
-  "prompt": "RAG sorgu fonksiyonu ekle: embedding, top_k=5, kaynaklı yanıt",
+  "prompt": "Ajan döngüsü kur: bağlamı getir, LLM'i çağır, iş bitince dur",
   "reviewer": "Ben",
   "comment": "Sıralama ters: en yüksek skor başa gelmeli.",
   "badge": "gözden geçirildi"

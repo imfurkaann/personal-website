@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { HeroTrack } from "@/components/hero/HeroTrack";
 import { Parallax } from "@/components/hero/Parallax";
@@ -72,10 +71,6 @@ export async function Hero() {
             </svg>
           </div>
           <p className={s.bubble}>{t("hello")}</p>
-          <Image src="/images/glasses.webp" alt="" width={1200} height={624} sizes="(max-width: 700px) 50vw, 300px" loading="eager" decoding="async" aria-hidden="true" className={s.glasses} />
-          <div className={`${s.note} ${s.itsMe}`} aria-hidden="true">
-            <span>{t("itsMe")}</span>
-          </div>
         </div>
       </div>
     </HeroTrack>
