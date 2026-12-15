@@ -4,6 +4,6 @@
   "aSub": "Cost-efficient architecture. Software and AI Engineer at CloudSpark.",
   "note": "hover me, I scatter",
   "hello": "Hi, I'm Furkan",
-  "portraitAlt": "Portrait of Furkan Çelik drawn with characters",
+  "sphereAlt": "Rotating sphere made of blue particles",
   "words": ["import pandas as pd", "model.fit(X, y)", "RAG", "embedding", "top_k=5", "precision", "recall", "F1", "k-NN", "chunk_size", "cosine", "LangChain", "Llama", "ControlNet", "OpenPose", "scikit-learn", "train_test_split", "np.nan", "SELECT *", "vector index", "prompt", "EDA", "y_pred", "def predict():", "Jupyter", "git commit", "time series", "accuracy", "Stable Diffusion", "feature_cols", "{ \"json\": true }", "Σ"]
 }

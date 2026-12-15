@@ -2,8 +2,7 @@ import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { HeroTrack } from "@/components/hero/HeroTrack";
 import { Parallax } from "@/components/hero/Parallax";
-import { StippleCanvas } from "@/components/hero/StippleCanvas";
-import { PORTRAIT_SRC } from "@/components/hero/portrait";
+import { SphereCanvas } from "@/components/hero/SphereCanvas";
 import s from "@/components/hero/Hero.module.css";
 
 const LAYERS = 3;
@@ -62,7 +61,7 @@ export async function Hero() {
         </div>
 
         <div className={s.stage}>
-          <StippleCanvas src={PORTRAIT_SRC} alt={t("portraitAlt")} className={s.canvas} />
+          <SphereCanvas alt={t("sphereAlt")} className={s.canvas} />
           <div className={s.note} aria-hidden="true">
             <span>{t("note")}</span>
             <svg viewBox="0 0 60 48" className={s.arrow}>
